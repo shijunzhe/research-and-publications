@@ -1,0 +1,38 @@
+id: connected-bus-reliability
+title: Cybersecurity of Hybrid Electric City Bus With V2C Connectivity
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Jingbo
+  family: Wu
+- given: Bin
+  family: Xu
+- given: Ziyou
+  family: Song
+status: journal
+year: 2024
+venue: IEEE Transactions on Intelligent Vehicles
+citekey: shi2024connectedbusreliability
+doi: 10.1109/tiv.2023.3281032
+volume: '9'
+issue: '2'
+page: 4070-4084
+links:
+  paper: https://doi.org/10.1109/tiv.2023.3281032
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:_FxGoFyzp5QC
+topics:
+- connected buses
+- service availability
+- energy management
+- vehicle-to-cloud communication
+note:
+  path: publications/connected-bus-reliability/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: How much of a city bus’s energy management performance depends on cloud availability?
+  summary: A bus can use route updates from a remote service to plan how it draws power. The study
+    follows a disruption from the availability of those updates to their effect on energy use and battery
+    life. The reported performance comparison concerns a device that retained service. A fleet operator
+    can pair that result with the share of buses still receiving updates to assess both service quality
+    and coverage.

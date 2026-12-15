@@ -1,0 +1,46 @@
+id: charging-time
+title: Electric vehicle battery remaining charging time estimation considering charging accuracy and charging profile
+  prediction
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Min
+  family: Tian
+- given: Sangwoo
+  family: Han
+- given: Tung-Yan
+  family: Wu
+- given: Yifan
+  family: Tang
+status: journal
+year: 2022
+venue: Journal of Energy Storage
+citekey: shi2022chargingtime
+doi: 10.1016/j.est.2022.104132
+volume: '49'
+article-number: '104132'
+links:
+  paper: https://doi.org/10.1016/j.est.2022.104132
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UeHWp8X0CEIC
+  preprint: https://arxiv.org/abs/2012.05352v1
+arxiv: '2012.05352'
+arxiv_doi: 10.48550/arXiv.2012.05352
+primary_class: eess.SY
+versions:
+  v1: '2020-12-09'
+topics:
+- electric vehicles
+- remaining charging time
+- charging current
+- voltage control
+note:
+  path: publications/charging-time/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Why does the charging countdown become unreliable near the end of a session?
+  summary: A charger can deliver less current than a battery requests, and the battery can also draw less
+    current by design as it fills. The method uses the charging stage to interpret the drop in current.
+    It tracks the shortfall while the requested current is steady and learns how current tapers once the
+    voltage is held constant. Compared with the traditional method in the study, the error rate for time
+    remaining fell by 73.6% during constant-current charging and 84.4% during constant-voltage charging.

@@ -1,0 +1,15 @@
+events:
+- date: '2025-11-04'
+  type: online
+  description: The publisher released the article online.
+  source: https://doi.org/10.1177/09544070251387214
+- date: 2026-09
+  type: issue
+  description: 'The paper appears in Proceedings of the Institution of Mechanical Engineers, Part D: Journal of
+    Automobile Engineering.'
+  source: https://doi.org/10.1177/09544070251387214
+- type: citation
+  date: '2026'
+  description: OpenAlex lists this work as a citation. Adaptive stability boundary-based model predictive control
+    for vehicle lateral stability under low-adhesion conditions.
+  source: https://doi.org/10.1177/09544070261503024

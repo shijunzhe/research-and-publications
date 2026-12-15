@@ -1,0 +1,26 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The physical model uses parameters that change with charge level. Its internal states guide a neural
+    network that learns behavior omitted from the physical description. The combined output is terminal voltage.
+  scope: The physical parameters and learning examples must cover the charge levels and current histories of interest.
+  source: https://doi.org/10.23919/acc60939.2024.10644590
+  version: 2024 American Control Conference (ACC), 2024
+  locator: Abstract, fractional dynamics and neural network
+- id: E2
+  kind: reported result
+  statement: The conference paper reports better voltage prediction accuracy and lower computational cost than the
+    comparison models in its experimental validation.
+  scope: Accurate voltage prediction is a forward modeling result. Recovering charge from voltage also depends on
+    whether different charge states produce distinguishable signals.
+  source: https://doi.org/10.23919/acc60939.2024.10644590
+  version: 2024 American Control Conference (ACC), 2024
+  locator: Abstract, experimental terminal voltage comparison
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4402264153
+  comparison: Terminal voltage error and computational cost on a common test trace
+  evidence_identified: Original experimental comparison
+  direct_replications_identified: []

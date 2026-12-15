@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: During constant-current charging, the algorithm updates its assessment of charger accuracy from incoming
+    observations. During constant-voltage charging, a radial basis function network combines responses centered
+    on similar operating points to estimate battery resistance and predict the current profile.
+  scope: The procedure needs aligned current observations, a target charge and a way to recognize which charging
+    stage is active.
+  source: https://arxiv.org/abs/2012.05352v1
+  version: arXiv 2012.05352v1
+  locator: Abstract, constant-current and constant-voltage methods
+- id: E2
+  kind: reported result
+  statement: The paper reports improvements in its remaining-time error rate of 73.6% in the constant-current stage
+    and 84.4% in the constant-voltage stage relative to the traditional method used in the study.
+  scope: The percentages measure reductions in the error of the predicted time remaining. Each stage uses the
+    error of the traditional method in that stage as its baseline.
+  source: https://arxiv.org/abs/2012.05352v1
+  version: arXiv 2012.05352v1
+  locator: Abstract, stage-specific error comparisons
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Study and references linked in the guide
+  comparison: Remaining-time errors in the two charging stages against the same baseline
+  evidence_identified: Original charging study
+  direct_replications_identified: []

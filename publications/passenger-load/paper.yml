@@ -1,0 +1,45 @@
+id: passenger-load
+title: A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger load
+  prediction
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Bin
+  family: Xu
+- given: Xingyu
+  family: Zhou
+- given: Jun
+  family: Hou
+status: journal
+year: 2022
+venue: Journal of Energy Storage
+citekey: shi2022passengerload
+doi: 10.1016/j.est.2021.103749
+volume: '45'
+article-number: '103749'
+links:
+  paper: https://doi.org/10.1016/j.est.2021.103749
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:eQOLeE2rZwMC
+  preprint: https://arxiv.org/abs/2010.15239v2
+arxiv: '2010.15239'
+arxiv_doi: 10.48550/arXiv.2010.15239
+primary_class: eess.SY
+versions:
+  v1: '2020-10-28'
+  v2: '2023-02-07'
+topics:
+- passenger load
+- electric city buses
+- energy management
+- dynamic programming
+- cloud computing
+note:
+  path: publications/passenger-load/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: What can a bus do differently if it knows how many passengers will board?
+  summary: Predicting how many passengers will board a bus can change how much it costs to run the route.
+    The study uses the forecast to plan when the battery should supply power and when a supercapacitor, a
+    device that stores and releases energy quickly, should help. The bus follows a rule derived from the
+    plan as it travels.

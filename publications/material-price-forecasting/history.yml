@@ -1,0 +1,24 @@
+events:
+- date: '2025-12-10'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2512.09360v1
+- date: '2026-11-02'
+  type: online
+  description: The publisher released the journal article online.
+  source: https://ascelibrary.org/doi/pdf/10.1061/JCEMD4.COENG-18794#page=1
+- date: '2026-11-04'
+  type: preprint-v2
+  description: 'The arXiv title for v2 is “A Granular Framework for Construction Material Price Forecasting: Econometric
+    and Machine-Learning Approaches”.'
+  source: https://arxiv.org/abs/2512.09360v2
+- type: citation
+  date: '2026'
+  description: 'OpenAlex lists this work as a citation. Comparative Evaluation of Statistical, Machine-Learning,
+    and Deep-Learning Models for Construction Sand and Gravel Price Forecasting: A Synthetic-Data, Simulation-Based
+    Benchmark.'
+  source: https://doi.org/10.1002/eng2.70976
+- date: 2027-01
+  type: scheduled-issue
+  description: The journal assigns the article to its January 2027 issue.
+  source: https://doi.org/10.1061/jcemd4.coeng-18794

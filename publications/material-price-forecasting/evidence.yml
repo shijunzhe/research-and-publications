@@ -1,0 +1,32 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The authors compare five forecasting methods with material histories alone and with additional
+    commodity and macroeconomic indicators. A long short-term memory network learns which past changes
+    to retain. The statistical comparison includes a model that predicts changes from earlier values and
+    earlier forecast errors.
+  scope: The section mapping must remain consistent over time. An explanatory series must have been available
+    on the date of the estimate.
+  source: https://doi.org/10.1061/jcemd4.coeng-18794
+  version: Journal abstract, Journal of Construction Engineering and Management (2027)
+  locator: Abstract, price series and forecasting designs
+- id: E2
+  kind: reported result
+  statement: The authors report the lowest errors in their comparison for the fine-tuned long short-term
+    memory network. In Division 06 (Wood, Plastics and Composites), they measured each material category
+    separately. The median of the category-level mean absolute percentage errors was 1.60%, and the average
+    was 2.36%. For root mean squared error, which gives more weight to large misses, the median was 4.19
+    price index points and the average was 7.47.
+  scope: Each category has its own error over time. The table then reports the median and mean across
+    categories. Quantities and purchase dates determine how a price error affects a project budget.
+  source: https://arxiv.org/pdf/2512.09360v2#page=13
+  version: Journal article, public copy at arXiv 2512.09360v2
+  locator: Page 13, Table 2, Division 06, fine-tuned long short-term memory row, median and mean columns
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4417290348
+  comparison: Section forecasts using information available on the forecast date
+  evidence_identified: Original study, Table 2
+  direct_replications_identified: []

@@ -1,0 +1,39 @@
+id: bus-driving-patterns
+title: Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Bin
+  family: Xu
+- given: Yimin
+  family: Shen
+- given: Jingbo
+  family: Wu
+status: journal
+year: 2022
+venue: Energy
+citekey: shi2022busdrivingpatterns
+doi: 10.1016/j.energy.2021.122752
+volume: '243'
+article-number: '122752'
+links:
+  paper: https://doi.org/10.1016/j.energy.2021.122752
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:YsMSGLbcyi4C
+topics:
+- electric city buses
+- driving patterns
+- clustering
+- battery wear
+- supercapacitors
+note:
+  path: publications/bus-driving-patterns/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: How can a bus use a different power rule for stop-and-go traffic without solving a full trip plan on
+    board?
+  summary: A bus can adapt to changing traffic without planning the entire trip on board. The method
+    groups similar driving patterns in advance and prepares a rule for sharing power between a battery
+    and a supercapacitor, which handles short bursts of power. The bus selects a rule from its recent
+    speed and acceleration. In simulation, the combined cost of electricity and battery aging fell by
+    13.89% relative to the conventional rule used for comparison.

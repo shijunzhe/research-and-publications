@@ -1,0 +1,28 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: An adaptive Kalman filter updates model parameters from measurements. A neural network uses the resulting
+    information and a final Kalman filter combines estimates over time according to their uncertainty.
+  scope: The online parameter update needs informative operating variation, and the learned mapping must cover the
+    relevant cell behavior.
+  source: https://doi.org/10.1016/j.ifacol.2023.12.012
+  version: IFAC-PapersOnLine, 2023
+  locator: Abstract, three estimation layers
+- id: E2
+  kind: reported result
+  statement: The paper reports a root mean square charge error of 2.248% with a current bias of 0.2 amperes and
+    random noise of 5 milliamperes and 5 millivolts. The error measure squares deviations before averaging, so larger
+    deviations have greater influence.
+  scope: The 0.2 ampere value describes the imposed current measurement bias. The percentage describes the resulting
+    charge estimation error.
+  source: https://doi.org/10.1016/j.ifacol.2023.12.012
+  version: IFAC-PapersOnLine, 2023
+  locator: Abstract, current bias and random noise case
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4390017971
+  comparison: Layered estimation under the stated current bias and measurement noise
+  evidence_identified: Original bias and noise test
+  direct_replications_identified: []

@@ -1,0 +1,19 @@
+events:
+- date: '2025-07-01'
+  type: preprint-v1
+  description: The arXiv title for v1 is “An Adaptive Estimation Approach based on Fisher Information to Overcome
+    the Challenges of LFP Battery SOC Estimation”.
+  source: https://arxiv.org/abs/2507.01173v1
+- date: '2026-02-11'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W7128594514
+- date: 2026-05
+  type: issue
+  description: The paper appears in Energy and AI.
+  source: https://doi.org/10.1016/j.egyai.2026.100693
+- type: citation
+  date: '2026'
+  description: OpenAlex lists this work as a citation. State of charge estimation of real-world lithium iron phosphate
+    battery packs combining model-based and data-driven approaches.
+  source: https://doi.org/10.1016/j.apenergy.2026.128380

@@ -1,0 +1,45 @@
+events:
+- date: '2021'
+  type: prior work
+  description: Fan and colleagues presented FloorPlanCAD for symbol spotting.
+  source: https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf
+- date: '2022-02-14'
+  type: prior work
+  description: Akyon, Altinuc and Temizel posted their slicing method for small-object detection.
+  source: https://arxiv.org/abs/2202.06934v1
+- date: '2023-12-21'
+  type: prior work
+  description: Wu and Xie posted guided visual search.
+  source: https://arxiv.org/abs/2312.14135v1
+- date: '2025-09-28'
+  type: prior work
+  description: Liu and colleagues posted their study of background interference in zooming.
+  source: https://arxiv.org/abs/2510.00054v1
+- date: '2026-10-07'
+  type: first preprint
+  description: Why VLMs Miss Small Objects, and When Zooming In Is Safe appeared as a preprint.
+  source: https://arxiv.org/abs/2610.09313v1
+- date: '2026-10-18'
+  type: companion preprint
+  description: The same authors posted From Seeing to Reporting.
+  source: https://arxiv.org/abs/2610.25503v1
+- date: '2026-10-19'
+  type: revision
+  description: The second version appeared under the same title.
+  source: https://arxiv.org/abs/2610.09313v2
+- date: '2026-10-30'
+  type: revision
+  description: The third version expanded the measurements and is the basis of this article.
+  source: https://arxiv.org/abs/2610.09313v3
+- date: '2026-10-30'
+  type: research release
+  description: The repository update includes the third manuscript, code, annotations and model answers.
+  source: https://github.com/shijunzhe/vlm-small-objects/commit/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
+- date: '2026-11-17'
+  type: citation
+  description: Vohra and Xu cited the paper in their study of zooming on real photographs.
+  source: https://arxiv.org/abs/2611.22709v1
+- date: '2026-12-01'
+  type: related mechanism
+  description: Andrews tested the effect of enlargement in a different task, visual question answering.
+  source: https://arxiv.org/abs/2612.08138v1

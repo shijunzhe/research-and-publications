@@ -1,0 +1,1 @@
+List every geometric shape in this image with its center, then counts by type. Respond with JSON only.

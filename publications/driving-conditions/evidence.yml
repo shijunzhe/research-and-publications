@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The authors compare twelve supervised methods trained on labeled driving patterns. One combination
+    assigns different weights to the outputs. Another lets the models vote. A separate held-out set checks recognition
+    away from the training examples.
+  scope: The labeled cycles must represent the intended use, and the downstream controller must have a defined response
+    to each label.
+  source: https://doi.org/10.1109/tte.2021.3127194
+  version: IEEE Transactions on Transportation Electrification, 2022
+  locator: Abstract, supervised classifiers and combinations
+- id: E2
+  kind: reported result
+  statement: The leading individual tree method reached 90.26% recognition accuracy. Weighted averaging reached
+    90.43% and voting reached 91.76%. In the plug-in hybrid simulation, the paper reports fuel economy improvements
+    of 3.88% to 5.82% against its baseline.
+  scope: Recognition accuracy counts correctly classified cases. Fuel economy measures travel per unit of fuel in
+    the simulated vehicle.
+  source: https://doi.org/10.1109/tte.2021.3127194
+  version: IEEE Transactions on Transportation Electrification, 2022
+  locator: Abstract, recognition accuracy and vehicle simulation
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W3214035158
+  comparison: Fuel economy for the same driving cycles and control rules
+  evidence_identified: Original vehicle simulation
+  direct_replications_identified: []

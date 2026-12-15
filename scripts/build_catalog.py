@@ -1,30 +1,52 @@
-"""Build publication indexes from publications/*/paper.yml (Python 3 + PyYAML).
+"""Generate navigation, reader indexes and citations from publications/*/paper.yml with PyYAML.
 
-Run python3 scripts/build_catalog.py after editing a record. Add --check to
-report drift without writing. The first entry is a preprint. Add a renderer
-for a new publication type before indexing it.
+Use --check to compare the local files without writing them.
 """
 from argparse import ArgumentParser
 from pathlib import Path
 import re
 import yaml
 
+from navigation import pages
+
 ROOT = Path(__file__).resolve().parents[1]
+TYPES = {
+    "journal": "article", "conference": "inproceedings",
+    "preprint": "misc",
+    "software": "misc", "working-paper": "misc",
+}
+
+
+def tex(value):
+    return str(value).replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
 
 
 def citation(record):
-    if record["status"] != "preprint" or not record.get("arxiv"):
-        raise ValueError(f"Unsupported reference type for {record['id']}")
+    status = record["status"]
+    if status not in TYPES:
+        raise ValueError(f"Unknown publication type for {record['id']}")
     names = " and ".join(f"{a['family']}, {a['given']}" for a in record["authors"])
     title = re.sub(r"\bVLMs\b", "{VLMs}", record["title"])
-    fields = {
-        "title": title, "author": names, "year": record["year"],
-        "eprint": record["arxiv"], "archivePrefix": "arXiv",
-        "primaryClass": record["primary_class"], "doi": record["arxiv_doi"],
-        "url": record["links"]["paper"],
-    }
+    if status != "preprint" or "{VLMs}" not in title:
+        title = "{" + title.replace("LiNi x Mn y Co z O2", r"LiNi$_x$Mn$_y$Co$_z$O$_2$") + "}"
+    fields = {"title": tex(title).replace(r"\_", "_"), "author": tex(names), "year": record["year"]}
+    if status == "preprint":
+        fields.update(eprint=record["arxiv"], archivePrefix="arXiv",
+                      primaryClass=record["primary_class"], doi=record["arxiv_doi"])
+    else:
+        place = {"journal": "journal", "conference": "booktitle"}
+        fields[place.get(status, "howpublished")] = tex(record["venue"])
+        for key, target in (("volume", "volume"), ("issue", "number"), ("page", "pages"),
+                            ("article-number", "pages"), ("publication_stage", "note"),
+                            ("version", "version"), ("doi", "doi")):
+            if record.get(key):
+                val = record[key]
+                if key in {"page", "issue"}:
+                    val = re.sub(r"(?<=\d)-(?=\d)", "--", val)
+                fields[target] = val
+    fields["url"] = record["links"]["paper"]
     body = ",\n".join(f"  {key:13} = {{{value}}}" for key, value in fields.items())
-    return f"@misc{{{record['citekey']},\n{body}\n}}\n"
+    return f"@{TYPES[status]}{{{record['citekey']},\n{body}\n}}\n"
 
 
 def outputs():
@@ -46,6 +68,7 @@ def outputs():
         "# Generated from publications/*/paper.yml by scripts/build_catalog.py\n"
         + yaml.safe_dump(records, allow_unicode=True, sort_keys=False, width=100)
     )
+    files.update(pages(records))
     return files
 
 
@@ -59,6 +82,7 @@ if __name__ == "__main__":
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 stale.append(str(path.relative_to(ROOT)))
         else:
+            path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text(content, encoding="utf-8")
     if stale:
         raise SystemExit("Regenerate " + ", ".join(stale))

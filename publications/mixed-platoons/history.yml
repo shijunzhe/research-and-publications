@@ -1,0 +1,14 @@
+events:
+- date: '2024-09-17'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4402567898
+- date: 2025-01
+  type: issue
+  description: The paper appears in Applied Energy.
+  source: https://doi.org/10.1016/j.apenergy.2024.124448
+- type: citation
+  date: '2025'
+  description: OpenAlex lists this work as a citation. Integrated power and thermal management for enhancing energy
+    efficiency and battery life in connected and automated electric vehicles.
+  source: https://doi.org/10.1016/j.apenergy.2025.126213

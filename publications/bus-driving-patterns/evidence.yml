@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The study represents driving segments with ten features and groups them into sixteen patterns using
+    a clustering method that assigns similar observations to a common center. Dynamic programming supplies power
+    decisions from which the authors extract rules for the battery and supercapacitor.
+  scope: The group centers must cover the operating patterns encountered on the route. The power rules also depend
+    on the characteristics of the storage devices.
+  source: https://doi.org/10.1016/j.energy.2021.122752
+  version: Energy, 2022
+  locator: Abstract and Figure 1, pattern recognition and rule extraction
+- id: E2
+  kind: reported result
+  statement: The simulation reports a 13.89% reduction in combined electricity and battery aging cost relative
+    to the conventional rule-based method. The comparison includes both the recognition step and the rules used
+    after recognition.
+  scope: The 13.89% saving combines the cost of electricity and the value assigned to battery aging. The comparison
+    uses the conventional rule as its baseline.
+  source: https://doi.org/10.1016/j.energy.2021.122752
+  version: Energy, 2022
+  locator: Highlights and abstract, conventional rule comparison
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W3215576994
+  comparison: Combined electricity and battery aging cost relative to conventional control
+  evidence_identified: Original vehicle simulation
+  direct_replications_identified: []

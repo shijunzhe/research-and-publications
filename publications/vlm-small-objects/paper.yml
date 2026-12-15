@@ -1,41 +1,47 @@
 id: vlm-small-objects
-title: "Why VLMs Miss Small Objects, and When Zooming In Is Safe"
+title: Why VLMs Miss Small Objects, and When Zooming In Is Safe
 authors:
-  - given: Junzhe
-    family: Shi
-    orcid: "0000-0003-2337-231X"
-  - given: Yuan
-    family: Gan
-  - given: Shida
-    family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Yuan
+  family: Gan
+- given: Shida
+  family: Jiang
 status: preprint
 year: 2026
 citekey: shi2026zoomin
-arxiv: "2610.09313"
-arxiv_doi: "10.48550/arXiv.2610.09313"
+arxiv: '2610.09313'
+arxiv_doi: 10.48550/arXiv.2610.09313
 primary_class: cs.CV
 versions:
-  v1: "2026-10-07"
-  v2: "2026-10-19"
-  v3: "2026-10-30"
+  v1: '2026-10-07'
+  v2: '2026-10-19'
+  v3: '2026-10-30'
 links:
   paper: https://arxiv.org/abs/2610.09313
-  scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC"
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC
   code: https://github.com/shijunzhe/vlm-small-objects
+  html: https://arxiv.org/html/2610.09313v3
+  preprint: https://arxiv.org/abs/2610.09313v3
 topics:
-  - vision-language models
-  - small-object detection
-  - visual search
-  - image tiling
-  - engineering drawings
+- vision-language models
+- small-object detection
+- visual search
+- image tiling
+- engineering drawings
+- visual counting
+- visual reasoning
+- model evaluation
 note:
   path: publications/vlm-small-objects/README.md
-  reviewed_on: "2026-12-12"
+  reviewed_on: '2026-12-14'
   paper_version: v3
   planner_commit: 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
-  question: When does splitting an image protect recall, and what does it cost?
-  summary: >-
-    The paper distinguishes target scale from the amount of content per call.
-    Under two monotonicity assumptions, sufficiently overlapping views that preserve
-    target scale can protect expected hit recall. The worked example in this note
-    measures planned token cost, independently of any model response.
+  question: When does zooming in recover more symbols but give a worse count?
+  summary: A vision-language model can miss a small symbol because it sees too little detail or has too
+    much of the drawing to search at once. A closer view can change both conditions. The paper separates
+    these effects and uses them to plan overlapping views before the first model call. On the LegendSpot
+    drawings, the planned views improved mean matched recall for Gemini 3.8. The archived examples show
+    why a more complete search can still give a worse count.
+venue: arXiv

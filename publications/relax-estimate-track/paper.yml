@@ -1,0 +1,43 @@
+id: relax-estimate-track
+title: 'Relax, Estimate, and Track: a Simple Battery State-of-charge and State-of-health Estimation Method'
+authors:
+- given: Shida
+  family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Scott
+  family: Moura
+status: preprint
+year: 2024
+venue: arXiv
+citekey: jiang2024relaxestimatetrack
+links:
+  paper: https://arxiv.org/abs/2408.01127
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:5nxA0vEk-isC
+  preprint: https://arxiv.org/abs/2408.01127v3
+  html: https://arxiv.org/html/2408.01127v3
+  code: https://berkeley.box.com/s/jz1w6po2iqzzfy7irxd9ok47ku3tr86j
+  data: https://berkeley.box.com/s/jz1w6po2iqzzfy7irxd9ok47ku3tr86j
+  related_record: https://doi.org/10.2139/ssrn.5295539
+arxiv: '2408.01127'
+arxiv_doi: 10.48550/arXiv.2408.01127
+primary_class: eess.SY
+versions:
+  v1: '2024-08-02'
+  v2: '2024-09-29'
+  v3: '2025-06-06'
+topics:
+- voltage relaxation
+- state of health
+- state of charge
+- battery tracking
+note:
+  path: publications/relax-estimate-track/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: v3
+  question: What can a short pause during charging reveal about battery health?
+  summary: A brief pause during charging can reveal both how much charge a battery holds now and how much
+    it can hold when full. The method estimates charge and health from the way voltage settles after the
+    current stops. When charging resumes, the estimate at the end of the pause gives the system a fresh
+    starting point for tracking charge.

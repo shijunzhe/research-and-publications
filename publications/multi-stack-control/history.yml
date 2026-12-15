@@ -1,0 +1,23 @@
+events:
+- date: '2023-10-20'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2310.13208v1
+- date: '2025-06-18'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4411460558
+- date: '2025-06-23'
+  type: preprint-v2
+  description: The arXiv title for v2 is “Online energy management system for a fuel cell/battery hybrid system
+    with multiple fuel cell stacks”.
+  source: https://arxiv.org/abs/2310.13208v2
+- date: 2025-11
+  type: issue
+  description: The paper appears in Applied Energy.
+  source: https://doi.org/10.1016/j.apenergy.2025.126257
+- type: citation
+  date: '2026'
+  description: OpenAlex lists this work as a citation. SOH-Disparity-Aware Energy Management for Multistack Fuel
+    Cells Using Enhanced Soft Actor-Critic Reinforcement Learning.
+  source: https://doi.org/10.1109/tte.2026.3710578

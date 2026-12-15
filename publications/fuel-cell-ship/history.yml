@@ -1,0 +1,10 @@
+events:
+- date: '2024-06-25'
+  type: issue
+  description: The paper appears in 2024 European Control Conference (ECC).
+  source: https://doi.org/10.23919/ecc64448.2024.10591110
+- type: related-work
+  date: '2025'
+  description: The companion study addresses a related question. Health-aware energy management for multiple stack
+    hydrogen fuel cell and battery hybrid systems.
+  source: https://doi.org/10.1016/j.apenergy.2025.126257

@@ -1,0 +1,10 @@
+events:
+- date: '2024-07-10'
+  type: issue
+  description: The paper appears in 2024 American Control Conference (ACC).
+  source: https://doi.org/10.23919/acc60939.2024.10644628
+- type: citation
+  date: '2025'
+  description: OpenAlex lists this work as a citation. A Novel Method for Estimating the State of Health of Lithium-Ion
+    Batteries Based on Physics-Informed Neural Network.
+  source: https://doi.org/10.3390/batteries11020049

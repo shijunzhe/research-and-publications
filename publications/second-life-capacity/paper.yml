@@ -1,0 +1,57 @@
+id: second-life-capacity
+title: Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via deep generative
+  transfer learning
+authors:
+- given: Shengyu
+  family: Tao
+- given: Ruohan
+  family: Guo
+- given: Jaewoong
+  family: Lee
+- given: Scott
+  family: Moura
+- given: Lluc Canals
+  family: Casals
+- given: Shida
+  family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Stephen
+  family: Harris
+- given: Tongda
+  family: Zhang
+- given: Chi Yung
+  family: Chung
+- given: Guangmin
+  family: Zhou
+- given: Jinpeng
+  family: Tian
+- given: Xuan
+  family: Zhang
+status: journal
+year: 2025
+venue: Energy & Environmental Science
+citekey: tao2025secondlifecapacity
+doi: 10.1039/d5ee02217g
+volume: '18'
+issue: '15'
+page: 7413-7426
+links:
+  paper: https://doi.org/10.1039/d5ee02217g
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:ULOm3_A8WrAC
+  source: https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g
+topics:
+- second-life batteries
+- capacity screening
+- pulse response
+- generative transfer learning
+note:
+  path: publications/second-life-capacity/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: How can a buyer estimate a retired battery’s capacity from a short voltage response?
+  summary: A short pulse of current can help a buyer estimate the capacity of a used battery even when
+    its starting charge is unknown. The model learns from voltage responses in cylindrical cells. To
+    adapt it to cells in flexible pouches, the researchers use examples with measured capacities. It
+    estimates the initial charge before predicting how much capacity the cell retains.

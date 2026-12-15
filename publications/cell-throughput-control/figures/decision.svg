@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
+<title id="title">Routing more work through healthier cells can help a pack deliver more energy before a cell reaches its limit.</title>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Cell health and charge. Route more work to healthier cells. Preserve usable discharge energy.</desc>
+<rect width="640" height="345" rx="12" fill="#f3f6f2"/>
+<path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<circle cx="32" cy="55" r="11" fill="#19665d"/>
+<text x="61" y="33" fill="#1b645c" font-size="20" font-weight="bold">STARTING POINT</text>
+<text x="61" y="65" font-size="25" fill="#162e38">Cell health and charge</text>
+<circle cx="32" cy="170" r="11" fill="#19665d"/>
+<text x="61" y="148" fill="#1b645c" font-size="20" font-weight="bold">DECISION</text>
+<text x="61" y="180" font-size="25" fill="#162e38">Route more work to healthier cells</text>
+<circle cx="32" cy="285" r="11" fill="#19665d"/>
+<text x="61" y="263" fill="#1b645c" font-size="20" font-weight="bold">OUTCOME</text>
+<text x="61" y="295" font-size="25" fill="#162e38">Preserve usable discharge energy</text>
+</g></svg>

@@ -1,0 +1,18 @@
+events:
+- date: '2020-10-27'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2010.14115v1
+- date: '2021-04-22'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W3153223281
+- date: 2021-08
+  type: issue
+  description: The paper appears in Energy.
+  source: https://doi.org/10.1016/j.energy.2021.120705
+- type: citation
+  date: '2024'
+  description: OpenAlex lists this work as a citation. Energy sources durability energy management for
+    fuel cell hybrid electric bus based on deep reinforcement learning considering future terrain information.
+  source: https://doi.org/10.1016/j.ijhydene.2023.05.311

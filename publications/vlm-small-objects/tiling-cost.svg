@@ -4,7 +4,7 @@
   <rect width="960" height="502" fill="#f6f7f3"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#123437">
     <text x="38" y="39" font-size="15" font-weight="bold" letter-spacing="2.1" fill="#1b6a66">WORKED EXAMPLE   /   IMAGE TOKEN COST</text>
-    <text x="36" y="84" font-size="34" font-weight="bold">One extra column adds 20% to the plan</text>
+    <text x="36" y="84" font-size="34" font-weight="bold">A sixth column raises image cost by 20%</text>
     <line x1="38" y1="106" x2="922" y2="106" stroke="#b7cdca"/>
     <g font-size="21" font-weight="bold">
       <text x="38" y="142">1.48 tokens per target side</text>
@@ -70,6 +70,6 @@
     <line x1="38" y1="365" x2="922" y2="365" stroke="#b7cdca"/>
     <text x="38" y="398" font-size="19" font-weight="bold">At 1.50, five columns cover only 8,880 of the 9,000 pixels across.</text>
     <text x="38" y="426" font-size="19">The sixth column adds the last 120 pixels in every row. Each view costs 8,100 tokens.</text>
-    <text x="38" y="474" font-size="16" fill="#466164">9,000 × 6,000 px sheet  ·  30 × 30 px target  ·  One block per planned view, including padding</text>
+    <text x="38" y="474" font-size="16" fill="#466164">9,000 × 6,000 px sheet  ·  30 × 30 px target  ·  Green marks columns 1 to 5. Orange marks column 6.</text>
   </g>
 </svg>

@@ -1,0 +1,48 @@
+id: fisher-information-lfp
+title: An adaptive estimation approach based on fisher information to overcome the flat voltage plateau
+  challenges of SOC estimation in LFP batteries
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Shida
+  family: Jiang
+- given: Shengyu
+  family: Tao
+- given: Jaewong
+  family: Lee
+- given: Manashita
+  family: Borah
+- given: Scott
+  family: Moura
+status: journal
+year: 2026
+venue: Energy and AI
+citekey: shi2026fisherinformationlfp
+doi: 10.1016/j.egyai.2026.100693
+volume: '24'
+article-number: '100693'
+links:
+  paper: https://doi.org/10.1016/j.egyai.2026.100693
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Wp0gIr-vW9MC
+  preprint: https://arxiv.org/abs/2507.01173v1
+arxiv: '2507.01173'
+arxiv_doi: 10.48550/arXiv.2507.01173
+primary_class: eess.SY
+versions:
+  v1: '2025-07-01'
+topics:
+- lithium iron phosphate
+- state of charge
+- Fisher information
+- voltage hysteresis
+note:
+  path: publications/fisher-information-lfp/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: When a battery voltage barely changes, how much should it influence the charge estimate?
+  summary: A lithium iron phosphate (LFP) cell can lose substantial charge while its voltage barely
+    changes. The state of charge (SOC) is the fraction of usable charge remaining. The method estimates
+    it by tracking the current that flows into and out of the cell and by reading the voltage. It gives
+    voltage more weight when a reading can distinguish nearby charge levels. Tests on a physical cell
+    found up to about 80% lower charge estimation error than with the unscented Kalman filter.

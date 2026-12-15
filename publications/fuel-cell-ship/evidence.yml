@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The authors examine two months of measured container ship demand and compare schedules at different
+    time scales. The objective accounts for fuel use and degradation of the battery and fuel cells.
+  scope: A comparison needs the same demand trace, power limits and component cost assumptions across the candidate
+    intervals.
+  source: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
+  version: European Control Conference, 2024
+  locator: Abstract, ship demand and stack decisions
+- id: E2
+  kind: reported result
+  statement: The study reports a trade between the computation needed to produce a schedule and its closeness to
+    the optimum. The measured record supplies the demand imposed on the modeled hybrid system.
+  scope: The two months describe the origin of the load data. The evaluation of the proposed hybrid controller uses
+    that recorded demand.
+  source: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
+  version: European Control Conference, 2024
+  locator: Abstract, time scales and computation trade-off
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4400934939
+  comparison: Scheduling intervals on the same marine demand record
+  evidence_identified: Original ship demand record and scheduling model
+  direct_replications_identified: []

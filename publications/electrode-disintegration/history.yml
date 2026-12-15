@@ -1,0 +1,13 @@
+events:
+- date: '2017-05-12'
+  type: online
+  description: The publisher released the article online.
+  source: https://doi.org/10.1007/s11340-017-0292-0
+- date: 2018-04
+  type: issue
+  description: The paper appears in Experimental Mechanics.
+  source: https://doi.org/10.1007/s11340-017-0292-0
+- type: citation
+  date: '2019'
+  description: 'OpenAlex lists this work as a citation. Lithium-ion battery fast charging: A review.'
+  source: https://doi.org/10.1016/j.etran.2019.100011

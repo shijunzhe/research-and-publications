@@ -1,0 +1,16 @@
+- id: vlm-small-objects
+  question: When does zooming in find more symbols but give a worse count?
+  takeaway: On a drawing with three targets, splitting the sheet into overlapping views recovered both missing symbols. The combined list contained twelve locations. The nine extra marks came from a region with similar circles.
+  evidence: The paper gives conditions for protecting the expected number of targets found. The saved drawing shows why a count also depends on false reports.
+  example: example/README.md
+  label: Inspect the drawing and replies
+  figure: figures/drawing-comparison.svg
+  alt: The original view finds one symbol. The split finds all three and returns nine extra locations.
+- id: visual-set-reporting
+  question: How can a model locate all 173 shapes and report 188?
+  takeaway: In a saved response, every shape had a matching location. The model’s written counts by class still added up to 188. Counting the existing records recovered the correct total without another model call.
+  evidence: The preprint separates the effect of reading the same reply differently from the effect of changing the instructions.
+  example: example/README.md
+  label: Inspect image 028 and the full response
+  figure: figures/shapes-028.png
+  alt: The original input contains 173 shapes drawn as outlines of circles, triangles, squares, stars and pentagons.

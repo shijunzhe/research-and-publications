@@ -1,0 +1,24 @@
+claims:
+- id: E1
+  kind: bibliographic record
+  statement: The laboratory entry identifies an H-bridge architecture at cell level and names range and battery
+    life as the objectives.
+  scope: Inverter architecture and objectives named in the working paper title.
+  source: https://ecal-ucb.github.io/ecal_website/papers/jiang2025advanced.html
+  version: Berkeley laboratory record, 2025
+  locator: Laboratory record, title and date
+- id: E2
+  kind: bibliographic record
+  statement: The 2025 laboratory record names Shida Jiang, Vincent Molina, Junzhe Shi and Scott Moura. Its registered
+    identifier is 10.2139/ssrn.5348587.
+  scope: The working paper and the journal article have separate bibliographic records. The 2025 entry establishes
+    the byline and identifier for the working paper.
+  source: https://ecal-ucb.github.io/ecal_website/papers/jiang2025advanced.html
+  version: Berkeley laboratory record, 2025
+  locator: Laboratory record, author list and identifier
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Laboratory entry and companion journal article
+  comparison: Individual cell control for range and battery life
+  evidence_identified: Laboratory bibliography and subsequent journal study

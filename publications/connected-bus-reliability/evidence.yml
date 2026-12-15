@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The study models communication between vehicles and a cloud service under disruption. It evaluates
+    its proposed protection architecture through service availability and downstream energy management metrics.
+  scope: The result depends on the studied service configuration, disruption conditions and definition of a surviving
+    device.
+  source: https://doi.org/10.1109/tiv.2023.3281032
+  version: IEEE Transactions on Intelligent Vehicles, 2024
+  locator: Abstract, service continuity model
+- id: E2
+  kind: reported result
+  statement: For a surviving field device in the reported stress case, the authors give a 0.2288% degradation in
+    the assessed energy efficiency and battery life performance relative to the benchmark.
+  scope: The reported percentage compares operating performance for a device that retained service with the benchmark.
+    Service availability measures the probability that a device retains access.
+  source: https://doi.org/10.1109/tiv.2023.3281032
+  version: IEEE Transactions on Intelligent Vehicles, 2024
+  locator: Abstract, surviving field device result
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4378647915
+  comparison: Performance of devices that retain service during disruption
+  evidence_identified: Original service disruption study
+  direct_replications_identified: []

@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: Q-learning updates the expected long-term value of a power choice after observing its immediate consequence
+    and the next storage state. The study compares the learned policy with two heuristic strategies and a vehicle
+    without an ultracapacitor.
+  scope: A policy comparison needs matched starting and ending energy, driving demand and an explicit model of degradation.
+  source: https://arxiv.org/abs/2010.14115v1
+  version: arXiv 2010.14115v1
+  locator: Abstract, learned policy and comparison strategies
+- id: E2
+  kind: reported result
+  statement: Across the learning and validation cycles, the vehicle with the learned strategy showed 13% to 20%
+    slower battery degradation and 1.5% to 2% greater range relative to the baseline vehicle without an ultracapacitor.
+  scope: The headline comparison changes the hardware as well as the control strategy. Comparing the policies on
+    the equipped vehicle addresses the controller’s contribution.
+  source: https://arxiv.org/abs/2010.14115v1
+  version: arXiv 2010.14115v1
+  locator: Abstract, comparison with the vehicle without an ultracapacitor
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W3153223281
+  comparison: Range and battery wear across the original vehicle configurations
+  evidence_identified: Original vehicle comparison
+  direct_replications_identified: []

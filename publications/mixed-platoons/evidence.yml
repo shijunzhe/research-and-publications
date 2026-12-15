@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The study represents human and connected automated followers with different models. It compares arrangements
+    under three driving modes using five representative vehicles and examines how the preferred formation changes
+    with group size and the share of automation.
+  scope: A comparison requires the same group size, vehicle mix and driving mode. The following laws determine how
+    disturbances travel.
+  source: https://doi.org/10.1016/j.apenergy.2024.124448
+  version: Applied Energy, 2025
+  locator: Abstract, formation model and driving modes
+- id: E2
+  kind: reported result
+  statement: The authors report that the effect of formation on energy efficiency ranged from 1.24% to 26.27% and
+    the effect on traffic efficiency from 0.49% to 29.47% across the cases. The preferred ordering varied with the
+    scenario.
+  scope: The reported ranges describe how much the ordering of vehicles affects energy efficiency and traffic
+    flow across scenarios. Within each comparison, the group size, mix of vehicles and driving mode stay fixed.
+  source: https://doi.org/10.1016/j.apenergy.2024.124448
+  version: Applied Energy, 2025
+  locator: Abstract and Highlights, efficiency ranges
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4402567898
+  comparison: Formation rankings at fixed vehicle mix and driving mode
+  evidence_identified: Original formation study
+  direct_replications_identified: []

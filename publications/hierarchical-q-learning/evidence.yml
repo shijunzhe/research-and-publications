@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: Q-learning assigns a value to an action in a given state and updates it using the observed reward and
+    subsequent state. The hierarchical controller keeps separate tables for the engagement and power decisions.
+  scope: The controller needs measurable states and a reward that represents both energy use and degradation. The
+    upper decision determines which cases the lower level sees.
+  source: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
+  version: University of Birmingham research record, journal abstract
+  locator: Abstract, two levels of action selection
+- id: E2
+  kind: reported result
+  statement: Across the simulated operating cycles, the authors report 8% less battery capacity loss with the
+    hierarchical controller than with the comparison methods.
+  scope: The tables store estimates of the reward each action will earn over time. The capacity loss comparison
+    measures how the chosen actions affect the modeled battery over the driving cycles.
+  source: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
+  version: University of Birmingham research record, journal abstract
+  locator: Abstract, comparison with the two baseline methods
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4205554167
+  comparison: Battery capacity loss against both control baselines
+  evidence_identified: Original storage system comparison
+  direct_replications_identified: []

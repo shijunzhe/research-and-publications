@@ -1,0 +1,15 @@
+events:
+- date: '2025-06-21'
+  type: preprint-v1
+  description: The arXiv title for v1 is “Physics-informed mixture of experts network for interpretable battery
+    degradation trajectory computation amid second-life complexities”.
+  source: https://arxiv.org/abs/2506.17755v1
+- date: '2026-02-09'
+  type: online
+  description: The publisher released the article online.
+  source: https://doi.org/10.1038/s41467-026-69369-1
+- type: citation
+  date: '2026'
+  description: OpenAlex lists this work as a citation. Artificial intelligence for battery reuse, recycling and
+    remanufacturing.
+  source: https://doi.org/10.1038/s44359-026-00167-0

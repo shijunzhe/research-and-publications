@@ -1,0 +1,28 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The improved filter adjusts how covariance, the spread and co-movement of estimation errors, is handled.
+    It also chooses settings for process and measurement noise and incorporates age-related shifts in open-circuit
+    voltage, the voltage measured without current flow.
+  scope: The filter needs a usable description of how open-circuit voltage changes with aging, together with noise
+    assumptions for the measurement process.
+  source: https://doi.org/10.23919/acc60939.2024.10644628
+  version: 2024 American Control Conference (ACC), 2024
+  locator: Abstract, aging and covariance modifications
+- id: E2
+  kind: reported result
+  statement: The authors report improved joint estimation in simulations against conventional extended and unscented
+    Kalman filters. The latter uses representative points to propagate uncertainty through the model.
+  scope: A small reported covariance expresses the filter’s confidence. Verifying that confidence requires reference
+    errors.
+  source: https://doi.org/10.23919/acc60939.2024.10644628
+  version: 2024 American Control Conference (ACC), 2024
+  locator: Abstract, simulated filter comparisons
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4402264918
+  comparison: Joint charge and capacity estimation in the simulated comparison
+  evidence_identified: Original simulation and implementation
+  direct_replications_identified: []

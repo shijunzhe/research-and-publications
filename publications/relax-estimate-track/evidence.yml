@@ -1,0 +1,28 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The method uses voltage relaxation during a few minutes at zero current to estimate open-circuit voltage
+    and its rate of change. Two relationships constrain charge and health. An iterative solution supplies an anchor
+    for subsequent charge tracking.
+  scope: The derivation treats health as constant over a cycle and uses a constant-temperature relationship. The
+    charging process must allow a controlled pause.
+  source: https://arxiv.org/html/2408.01127v3
+  version: arXiv 2408.01127v3
+  locator: Sections 2 to 4 and Appendix A
+- id: E2
+  kind: reported result
+  statement: Across six batteries tested at different charging rates and temperatures, the preprint reports root
+    mean square errors of about 3% for health and 1.5% for charge. The metric gives larger deviations more weight
+    by squaring them before averaging.
+  scope: The pause supplies a new estimate of charge. The current measurements after the pause determine how that
+    estimate changes over time.
+  source: https://arxiv.org/html/2408.01127v3
+  version: arXiv 2408.01127v3
+  locator: Section 5 and abstract, experimental results
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Preprint and references linked in the guide
+  comparison: Charge tracking for matched rest intervals and temperatures
+  evidence_identified: Original measurements on six batteries
+  direct_replications_identified: []

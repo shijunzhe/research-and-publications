@@ -1,0 +1,51 @@
+id: warm-start
+title: Learning Time Reduction Using Warm-Start Methods for a Reinforcement Learning-Based Supervisory Control in
+  Hybrid Electric Vehicle Applications
+authors:
+- given: Bin
+  family: Xu
+- given: Jun
+  family: Hou
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Huayi
+  family: Li
+- given: Dhruvang
+  family: Rathod
+- given: Zhe
+  family: Wang
+- given: Zoran
+  family: Filipi
+status: journal
+year: 2021
+venue: IEEE Transactions on Transportation Electrification
+citekey: xu2021warmstart
+doi: 10.1109/tte.2020.3019009
+volume: '7'
+issue: '2'
+page: 626-635
+links:
+  paper: https://doi.org/10.1109/tte.2020.3019009
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:9yKSN-GCB0IC
+  preprint: https://arxiv.org/abs/2010.14575v1
+arxiv: '2010.14575'
+arxiv_doi: 10.48550/arXiv.2010.14575
+primary_class: cs.RO
+versions:
+  v1: '2020-10-27'
+topics:
+- reinforcement learning
+- warm start
+- supervisory control
+- hybrid vehicles
+note:
+  path: publications/warm-start/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Can an existing hybrid vehicle controller give a learning algorithm a useful head start?
+  summary: Starting from an existing controller’s power choices can reduce the training a hybrid vehicle
+    needs to reach a fuel economy target. In the reported driving cycle, the learner reached 59 miles per
+    gallon after 250 iterations with this starting information. Starting without it took 800 iterations.
+    The reported 68.8% reduction measures how many learning iterations it took to reach the same fuel
+    economy target.

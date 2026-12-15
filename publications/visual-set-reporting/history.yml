@@ -1,0 +1,9 @@
+events:
+- date: '2026-10-18'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2610.25503v1
+- date: '2026-10-30'
+  type: companion revision
+  description: The view-planning preprint appeared in its third version.
+  source: https://arxiv.org/abs/2610.09313v3

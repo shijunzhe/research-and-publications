@@ -1,0 +1,15 @@
+events:
+- date: '2021-11-25'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W3215576994
+- date: 2022-03
+  type: issue
+  description: The paper appears in Energy.
+  source: https://doi.org/10.1016/j.energy.2021.122752
+- type: citation
+  date: '2024'
+  description: 'OpenAlex lists this work as a citation. Artificial Intelligence Approaches for Advanced
+    Battery Management System in Electric Vehicle Applications: A Statistical Analysis towards Future
+    Research Opportunities.'
+  source: https://doi.org/10.3390/vehicles6010002

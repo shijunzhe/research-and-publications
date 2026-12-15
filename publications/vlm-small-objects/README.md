@@ -1,123 +1,382 @@
-[Junzhe Shi · Research & Publications](../../README.md) / Vision-language models
-
 # Why VLMs Miss Small Objects, and When Zooming In Is Safe
 
-**Junzhe Shi, Yuan Gan, Shida Jiang** · arXiv preprint 2610.09313 · Computer Vision and Pattern Recognition
+**Junzhe Shi, Yuan Gan and Shida Jiang** · [arXiv preprint](https://arxiv.org/abs/2610.09313v3) · First posted 7 October 2026 · Revised 30 October 2026
 
-[Original abstract](https://arxiv.org/abs/2610.09313) · [Full text, v3](https://arxiv.org/html/2610.09313v3) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC) · [Code and data](https://github.com/shijunzhe/vlm-small-objects) · [BibTeX](cite.bib)
+[Full paper](https://arxiv.org/html/2610.09313v3) · [Code and data](https://github.com/shijunzhe/vlm-small-objects) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC)
 
-*Research note · 12 December 2026 · Based on the [30 October revision](https://arxiv.org/abs/2610.09313v3) of the [7 October preprint](https://arxiv.org/abs/2610.09313v1)*
+[Summary](#author-summary) · [Results](#key-findings) · [Drawing and replies](example/README.md) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
 
-## A model misses a symbol. Should you zoom in?
+## Overview
 
-Imagine asking a vision-language model (VLM) to locate every instance of a symbol on an engineering drawing. A close-up of the legend works perfectly. On the full sheet, the model misses half the instances. You try a crop, and the missing symbols reappear.
+A vision-language model (VLM) found all three instances of a symbol on an engineering drawing, yet its combined list contained twelve locations. When the model saw the whole drawing at once, it found just one of the three. Why did a more complete search give a worse count?
 
-What fixed the problem? The crop may have made each symbol larger. It also removed hundreds of other marks the model had to search. A single successful crop leaves those two explanations tangled together.
+Splitting the drawing into four overlapping views recovered two symbols beside a curved counter. In the upper left view the model also marked nine circles with a different pattern of strokes. A reviewer can now inspect both recovered symbols. An estimator who uses the length of the list as the quantity would go from two items short to nine over.
 
-**Try two comparisons.** Give the model more visual tokens for the same region. Then keep the tokens per symbol fixed and give it a smaller region to search. The first comparison tests whether the symbol had enough detail. The second tests whether the call had too much to do. Both effects can be present on the same sheet.
+![The split recovered two targets and added nine false locations on drawing d029.](figures/drawing-comparison.svg)
 
-[The paper](https://arxiv.org/html/2610.09313v3) gives a way to plan the views before making a call. Its guarantee concerns expected hit recall under explicit assumptions. The cost of the plan is a separate calculation. In the [worked example below](#why-a-small-change-can-add-four-views), a change of just 0.02 tokens per target side adds four whole views.
+*The split recovered both missing targets, while all nine unmatched predictions came from the upper left view.* The green circles mark matches, the blue diamonds mark misses and the orange crosses mark unmatched predictions. Both panels show the same LegendSpot drawing, d029, with Gemini 3.8 Flash responses plotted in source pixels. [Inspect the original inputs and replies](example/README.md).
 
-## Two reasons the same symbol can disappear
+### Original Abstract
 
-### How much of the model's input does one symbol occupy?
+The [full original abstract](https://arxiv.org/abs/2610.09313v3) connects the detail a model receives with the number of objects it can find. A visual token is a unit the model uses to represent part of an image. Recall measures the share of targets found. Precision measures the share of reported locations that match targets. The F1 score is their harmonic mean. A low value for either measure pulls that score down.
 
-The relevant size is the size **after the image interface has resized the sheet**. Call the number of visual tokens across a target **S**. For a square symbol with side length *m* pixels, a resize factor *s*, and visual tokens spanning *t* pixels on a side, the paper uses *S = m × s / t*. A fractional value describes the scale of the symbol relative to the token grid. It conveys no hard threshold for recognition.
+<details>
+<summary>Read the opening of the abstract from the 30 October 2026 preprint</summary>
 
-Consider a 30-pixel symbol. If the interface scales the sheet to 40% and each visual token spans 32 pixels, the symbol reaches the model at 12 pixels, or 0.375 tokens across. Doubling the uploaded pixel dimensions may accomplish very little if the interface simply scales the image back down to its input budget.
+> Screenshots, documents, engineering drawings, shelves and maps hold many small objects of kinds that change from task to task, and vision-language models (VLMs) promise to find them from an instruction and an example. Yet they see each image through a fixed token budget and miss small objects, so every user, and every agent that calls a model, must choose whether to send an image whole, raise its resolution, split it, or zoom. We show that VLMs miss small objects for two reasons a caller can estimate before any call: an object gets too few visual tokens (S), and a call must search and report too much (L).
 
-### How much must the model find and report in one call?
+Junzhe Shi, Yuan Gan and Shida Jiang, 2026. [Original manuscript text](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/paper_v3/sec/0_abstract.tex) · [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The paper uses **L** for the content a call must handle. The number of targets is one useful proxy. Distractors and the need to return many locations also matter.
+</details>
 
-A telling comparison in [Section 4.3](https://arxiv.org/html/2610.09313v3#S4) holds the tokens per target fixed. On drawing sheets, packing eight tiles into a single GPT-5.6 call reduced recall from **0.77 to 0.47**. The symbols had the same scale in both conditions. Enlarging them further would answer a different question from asking the model to search fewer tiles at once.
+### Author Summary
 
-For a practical diagnosis, record the actual input dimensions, the target size after resizing, the number of objects per view and whether the response ended normally. Otherwise an output limit can look like a visual failure.
+A vision-language model can miss a small symbol because it sees too little detail or has too much of the drawing to search at once. A closer view can change both conditions. The paper separates these effects and uses them to plan overlapping views before the first model call.
 
-## What makes a split safe?
+The [coverage rule](https://arxiv.org/html/2610.09313v3#S5) applies to targets that fit inside the original image with room for the allowed position error. Wherever such a target lies, at least one planned view must show it with the same margin and at least the original scale after resizing. The guarantee depends on how the model behaves in every region that fits in both views. The expected number of targets found there must stay the same or increase when the region is shown in finer detail. Showing less surrounding content at a fixed scale must also preserve or increase that expectation. **Under these conditions, the planned views find at least as many of the protected targets in expectation as the whole image does.**
 
-A symbol can lie across a tile boundary. With two disjoint tiles, each view may contain only a fragment. Even an overlap can fail if the model receives a smaller rendition of the object than it saw in the full image.
+On 34 LegendSpot drawings, mean matched recall for Gemini 3.8 rose from 62.30% with the whole image to 90.14% with planned views. Matched recall is the share of targets on a drawing paired with distinct predictions. The planned views used 7.6 times as many billed input tokens, the units used to charge for the images and instructions. On four drawings in the [archived comparison](example/legendspot.csv), the model found more targets and the count became less accurate. The [archived examples](../../perspectives/visual-counts.md) show why a reader who needs a quantity should also check the extra locations.
 
-[Section 5.1, Theorems 2 and 3](https://arxiv.org/html/2610.09313v3#S5) connects geometry with two assumptions about the model. On average, for the region being compared, giving the same content more tokens per target must not hurt detection. Cropping away other content at the same target scale must not hurt it either.
+### Research Questions
 
-Under those assumptions, the plan protects expected hits on targets that were interior to the original view if **every eligible target position has at least one qualifying view**. In that view the target fits, its center has the required margin for the matching tolerance, and its scale is at least the original scale. The paper gives a sufficient construction and a lower bound on image-token cost. The planner takes target dimensions and a matching tolerance into account when it sets the overlap.
+The decision starts with the outcome the reader needs. If a reviewer wants to find every possible location, which regions deserve another look? If the result goes straight into a quantity estimate, how many extra locations accompany the recovered targets? Before paying for either workflow, how much detail reaches the model, and how much would it cost to cover the entire drawing at that detail?
 
-There are three practical limits.
+### Keywords
 
-- **The model can violate the assumptions.** Section 5.4 reports violations on an input path that sent larger images than the standard setup. Test a new resizing path on a few matched regions before relying on it.
-- **A hit and a unique match answer different questions.** Hit recall asks whether a point landed close enough to each target. In a one-to-one evaluation, a prediction can match at most one target. Extra points from overlapping views can lower precision.
-- **An expectation is an average.** A particular drawing can still lose detections. Inspect the misses along tile edges as well as the mean score.
+The research connects **vision-language models**, **small-object detection**, **visual search**, **image tiling**, **symbol spotting in engineering drawings**, **recall guarantees** and **visual counting**.
 
-## What happened on real drawings?
+## Historical Context
 
-The following rows are from [v3, Table 2](https://arxiv.org/html/2610.09313v3#S6). The comparison used the rule at a target scale of 1.5 without the optional extra subdivision. It covered 34 LegendSpot drawings and 60 floor-plan mosaics.
+By October 2026, researchers already knew how to divide large images into smaller views and how to ask a model where to look next. The open question for a caller with a fixed model was how to protect every possible target location and put a lower bound on the cost of doing so.
 
-| Dataset and model | Whole-image recall | Planned-view recall | Billed input tokens relative to whole |
-|---|---:|---:|---:|
-| LegendSpot · Gemini 3.8 | 0.62 | 0.90 | 7.6× |
-| LegendSpot · GPT-6.1 | 0.97 | 1.00 | 8.6× |
-| Floor plans · Gemini 3.8 | 0.25 | 0.43 | 6.8× |
-| Floor plans · GPT-6.1 | 0.63 | 0.61 | 4.4× |
+### State of the Field
 
-Recall here is the per-image mean under one-to-one matching. The paper reports a significant recall gain in five of the ten model–dataset pairs. Of the four rows shown, only the two Gemini 3.8 recall differences had paired 95% bootstrap intervals excluding zero. The token ratios include prompts and reference images.
+An engineering drawing makes the distinction between searching and recognizing especially clear. The legend supplies a clean example, but the drawing can contain hundreds of similar marks and thousands of lines. A team can train a detector for a stable set of symbols. When the meaning of a mark changes with the legend, it is useful to hand the model a fresh example on each job.
 
-The first two rows show why measuring a whole-image baseline matters. On LegendSpot, the GPT-6.1 baseline left three percentage points of recall available. That makes the extra cost a very different decision from the one facing a user starting at 0.62. Where a missed symbol is expensive, inspect which particular symbols were recovered before deciding what those points are worth.
+### Prior Work
 
-## Why a small change can add four views
+| Work available before October 2026 | What the researchers could do | What that gives a drawing reader |
+| --- | --- | --- |
+| [Fan and colleagues, 2021](https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf) | FloorPlanCAD provided annotated floor plans for locating and classifying symbols. | A source of labeled drawings for training and testing. |
+| [Akyon, Altinuc and Temizel, 2022](https://arxiv.org/abs/2202.06934) | Slicing Aided Hyper Inference divided images into overlapping regions for an existing detector. | A practical way to keep small objects visible during detection. |
+| [Wu and Xie, first posted in 2023](https://arxiv.org/abs/2312.14135) | V\* guided a search toward image regions that could answer a visual question. | A way to spend more computation where a particular detail is likely to be. |
+| [Liu and colleagues, first posted in 2025](https://arxiv.org/abs/2510.00054) | Their experiments isolated background interference as an explanation for gains from cropping. | A reason to test whether removing surrounding marks helps at unchanged target size. |
 
-**A worked example for this note.** These numbers come from the authors' [public planning tool at a fixed revision](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/tools/safe_tiles.py). They describe planned image tokens only. No model ran, and no recall measurement enters the calculation.
+### Research Gap
 
-![At a target scale of 1.48 the planner uses five columns and four rows. At 1.50 it needs a sixth column in every row, raising image tokens by 20 percent.](tiling-cost.svg)
+A closer view can enlarge a symbol and reduce the number of similar marks the model must search at once. Which change helped the model find the symbol? For a drawing that needs a complete inventory, how should a search policy cover every possible location?
 
-Take a 9,000 × 6,000 pixel sheet, 30 × 30 pixel targets and a resolution-scaled interface with 32-pixel tokens and an 8,192-token image budget per view. The full sheet gives about 0.370 tokens per target side. The planner chooses a 90 × 90 token canvas for each view, with 30 pixels of overlap in the source image.
+### What Was New at the Time
 
-At a requested scale of 1.50, each view spans 90 × 30 / 1.50 = **1,800 source pixels**. Five adjacent views have four shared margins. Together they cover 5 × 1,800 − 4 × 30 = **8,880 pixels**. That leaves just 120 pixels of new width to cover. The planner adds a sixth column, with a padded view in each of four rows.
+The paper turned the choice of views into a condition that can be checked across the entire image. Under explicit assumptions about the model, it characterizes which locations need coverage, proves what can go wrong at an uncovered location and gives a lower bound on the cost of that coverage. This gives a precise way to compare a regular grid with views selected by a model, even before either returns a prediction.
 
-At 1.48, each view spans about 1,824.3 source pixels. The five columns now reach the right edge. The change saves 32,400 planned image tokens per sheet.
+## Scientific Contributions
 
-| Requested scale | Columns × rows | Planned views | Planned image tokens |
-|---:|---:|---:|---:|
-| 1.48 | 5 × 4 | 20 | 162,000 |
-| 1.49 | 6 × 4 | 24 | 194,400 |
-| 1.50 | 6 × 4 | 24 | 194,400 |
+A proposed split can protect expected hits at every eligible location, even when the locations of the symbols are unknown. The drawing dimensions, reference size and input settings determine the geometry. The assumptions about the model are measurable with paired calls.
 
-**The useful comparison is right at the boundary.** Five columns require a view width of at least (9,000 + 4 × 30) / 5 = 1,824 pixels. That puts the transition near 2,700 / 1,824 ≈ 1.4803 tokens per side for this planner. If a workload includes thousands of similarly sized sheets, it is worth evaluating the plans just below and above that transition. The calculation alone cannot tell us whether the cheaper one finds enough symbols.
+### Core Ideas
 
-### Reproduce the plan
+**Target scale measures how much of the model’s image represents a symbol.** Suppose a symbol is 30 pixels wide. The image service shrinks the drawing to 40% of its original width, leaving the symbol 12 pixels wide. If a visual token spans 32 pixels, the symbol spans 12 / 32 = 0.375 tokens across. The fraction measures the size of the symbol relative to the grid. A symbol can straddle a grid line even when it is narrower than a cell.
 
-Run the following in an empty directory with Git, a POSIX shell and Python 3. The first two commands retrieve the pinned planner. Planning uses only the Python standard library and requires no image file or API key.
+The paper calls this scale *S*. For a target of width *w* and height *h*, it uses the side of an equal-area square, *m* = √(*w* × *h*). If *s* is the final resize factor and *t* is the token side in pixels, **S = m × s / t**. For an interface that fits the longer side of a view into a fixed grid, divide the target side by the length of that view and multiply by the number of grid cells along the longer side.
 
-```sh
-git clone --filter=blob:none --no-checkout https://github.com/shijunzhe/vlm-small-objects.git &&
-git -C vlm-small-objects checkout 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6 -- tools/safe_tiles.py &&
-for scale in 1.48 1.49 1.50
-do
-  python3 vlm-small-objects/tools/safe_tiles.py plan \
-    --image-size 9000 6000 --target 30 30 \
-    --interface res --token 32 --budget 8192 --s-star "$scale"
-done
+**The work in a call includes both searching and reporting.** The paper calls this content *L*. A model has to scan the view, distinguish similar marks and return a position for every match. A rough target count helps estimate the work. A dense cluster of look-alikes can also make a region expensive to search.
+
+### Methodology
+
+A controlled comparison changes one property of the input at a time. To test scale, show the same region at different effective resolutions. To test load, keep the target scale fixed and vary the surrounding content. Score only targets that are fully visible in both inputs. Use the same request and coordinate convention within each controlled comparison.
+
+The caller measures the target in the original drawing and chooses a desired scale and an allowed position error. The planner then computes the views automatically. It leaves the model calls and the conversion of returned points to the application. In the paper’s main comparison the desired scale is 1.5 tokens per target side, and the allowed distance between a predicted centre and the label is half the equal-area side, denoted by *τ*.
+
+1. Compute the scale of a target in the whole image after all resizing. Use the larger of this scale and the desired scale for the views.
+2. Fit each view into the model’s image budget. For views that keep predictions across their whole area, overlap horizontally by the larger of *w* and 2*τ*, and vertically by the larger of *h* and 2*τ*. Cut from the original image so the view can use the available detail.
+3. Send the reference and each view in a separate call. Convert the returned centres to coordinates on the original drawing. Keep all points for the main comparison, including repeated reports in an overlap.
+
+Subdividing a crowded view at the same scale costs extra calls. Keeping the original points alongside the new ones preserves every existing hit. The main comparison uses the initial views.
+
+A target that lies on the cut illustrates why the margin matters. For a 30 pixel square and a 15 pixel tolerance, two views that meet at 100 leave a gap between the last usable centre at 85 and the first at 115. Extending each view by 15 pixels makes their usable centres meet at 100.
+
+![An overlap of 30 pixels closes the gap between valid centre positions.](figures/overlap.svg)
+
+*An overlap as wide as the symbol lets either view contain the symbol at the cut.* Teal bars show valid horizontal centre positions for a 30 pixel square, pale ends show the required margins, and the dashed line marks a possible centre 100 pixels from the left edge. The vertical calculation uses the target height.
+
+### Key Findings
+
+The packed-view experiment isolates the cost of asking for more results at once. On 14 full drawing sheets, GPT-5.6 recall fell from 0.77 with separate tiles to 0.47 with eight tiles packed into one call at the same target scale. The paired difference before rounding was −0.31, with a 95% interval from −0.44 to −0.16.
+
+The planned views raised matched recall significantly in five of the ten model and dataset comparisons. The largest gain came from Gemini 3.8 on LegendSpot. Its mean matched recall rose by 27.8 percentage points at 7.6 times the input cost measured in tokens.
+
+**Matched recall and billed input cost for whole images and planned views at a requested scale of 1.5 tokens per target side:**
+
+| Test set | Model | Whole | Planned | Change in percentage points (95% interval) | Input ratio |
+| --- | --- | ---: | ---: | ---: | ---: |
+| LegendSpot | GPT-6.1 | 0.968 | 0.996 | +2.8 (−0.4 to +8.9) | 8.6× |
+| LegendSpot | Claude Opus 5.5 | 0.829 | 0.925 | +9.6 (−0.4 to +20.0) | 5.2× |
+| LegendSpot | Gemini 3.8 | 0.623 | 0.901 | +27.8 (+15.4 to +40.5) | 7.6× |
+| LegendSpot | Gemini 4 | 0.850 | 0.977 | +12.7 (+4.6 to +23.0) | 7.5× |
+| LegendSpot | Qwen3-VL | 0.370 | 0.557 | +18.7 (+6.3 to +32.8) | 6.1× |
+| Floor plans | GPT-6.1 | 0.628 | 0.609 | −1.9 (−6.9 to +2.8) | 4.4× |
+| Floor plans | Claude Opus 5.5 | 0.510 | 0.560 | +5.0 (−0.4 to +11.2) | 3.1× |
+| Floor plans | Gemini 3.8 | 0.249 | 0.430 | +18.1 (+11.2 to +25.2) | 6.8× |
+| Floor plans | Gemini 4 | 0.504 | 0.571 | +6.6 (−0.4 to +13.6) | 6.7× |
+| Floor plans | Qwen3-VL | 0.052 | 0.117 | +6.5 (+1.9 to +12.1) | 3.5× |
+
+Each drawing has equal weight within its test set. Matched recall is the fraction of labeled targets paired with a prediction within the allowed distance, with each target and prediction used at most once. LegendSpot contains 34 test drawings. The floor plan test contains 60 mosaics, with points near block edges excluded as specified in Appendix C. The changes use unrounded means. Each interval comes from 4,000 paired resamples of drawings or source plans. An interval entirely above zero indicates a gain at this confidence level. The input ratio divides total billed input tokens for the planned views by those for the whole images, including instructions and reference images. The comparison retains duplicate reports from the initial views. [Table 2](https://arxiv.org/html/2610.09313v3#S6) and [released interval estimates](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/paper_v3/generated/tab1.json) supply the values.
+
+### Supporting Evidence
+
+Each claim below points to the evidence that lets a reader check it. The [evidence record](evidence.yml) gives the exact sources, versions and scope.
+
+| Question | Evidence | Where to check |
+| --- | --- | --- |
+| What sets the target scale and its cost? | E01 | [Section 4.1](https://arxiv.org/html/2610.09313v3#S4), Equation 1 and the area bound. |
+| Does work per call matter at fixed scale? | E02 | [Section 4.3](https://arxiv.org/html/2610.09313v3#S4) and the packed views on 14 sheets. |
+| Which locations does the theorem protect? | E03 | [Section 5](https://arxiv.org/html/2610.09313v3#S5), Theorems 2 and 3 and Corollary 1. |
+| When do the assumptions hold in the tests? | E04 | [Sections 5.3 and 5.4](https://arxiv.org/html/2610.09313v3#S5) and Appendix F. |
+| What did the rule cost on real drawings? | E05 | [Section 6, Table 2](https://arxiv.org/html/2610.09313v3#S6) and the paired estimates above. |
+| How much do models differ? | E06, E07 | [Appendices D and J](https://arxiv.org/html/2610.09313v3), recognition thresholds and the experiment that changes crop detail. |
+| Can recall rise while the count gets worse? | E08, E09 | [Saved responses](example/README.md) and the [archived analysis of 34 drawings](example/legendspot.csv). |
+| Where does the cost jump? | E10 | [Executable calculation](replay.py) using the released planner. |
+| What has another research group tested? | E11, E12 | [Later studies](#independent-validation) on photographs and visual questions. |
+
+## Understanding the Results
+
+The proof gives a way to protect the chance of finding a symbol wherever it lies. A count depends on the other points in the answer as well. Separating those questions explains how the opening drawing can give such different verdicts.
+
+### Intuitive Explanation
+
+Imagine assigning every possible target centre on the drawing to a view before looking at the answers. Each assigned view must contain the entire symbol and leave the centre at least *τ* inside the region where predictions will be kept. It must also show the symbol at least as large as the whole drawing would. In an overlap, assign the centre to the first view that qualifies.
+
+For each assigned region, first remove surrounding content at the original scale and then enlarge the region. If each step preserves or increases the expected number of hits there, the assigned view finds at least as many targets in expectation as the whole image does in that region. Each eligible centre belongs to exactly one region, so summing these expectations gives the guarantee. The argument also holds when the errors in different calls are correlated.
+
+### Examples and Counterexamples
+
+The saved answer for the lower left view of drawing d029 shows exactly how a location becomes a match. For this view, the model was asked for coordinates from 0 to 1,000 on each axis, measured from the upper left. Its first point is (724, 208) on a 658 × 658 pixel input. The input begins at (0, 628) on the drawing. Converting back gives (0 + 0.724 × 658, 628 + 0.208 × 658) = (476.39, 764.86). The label is at (474.58, 765.75), about 2.02 pixels away. The allowed distance is √(32 × 28) / 2 = 14.97 pixels.
+
+![The lower left input contains two matching symbols near the curved counter.](figures/tile-0-1.png)
+
+*Both positions returned for the lower left view match the symbols beside the curved counter.* The blue rectangle encloses the part of the drawing that the model should search. White space below it pads the image to a square. The [exact system instruction, reference image, user message and replies](example/README.md) let you check every input. In the saved reply below, `cx` and `cy` give the horizontal and vertical coordinates of each centre.
+
+~~~~text
+```json
+{
+  "target_type": "target_symbol",
+  "count": 2,
+  "shapes": [
+    {"type": "target_symbol", "cx": 724, "cy": 208},
+    {"type": "target_symbol", "cx": 737, "cy": 393}
+  ]
+}
 ```
+~~~~
 
-Compare `view_size`, `pitch`, `n_views` and `tokens`. To reproduce the paper's evaluations, follow the [separate instructions for rescoring saved responses](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/README.md#reproduce-the-papers-numbers-no-api-calls).
+A different failure occurs when a fixed resizing recipe makes a symbol smaller. On the small drawing in [Figure 1c](https://arxiv.org/html/2610.09313v3#S1), a recipe that first resized symbols to 44 pixels reduced their effective scale from 2.86 to 1.40 tokens per side. GPT-5.4 recall fell from 1.00 to 0.75. Checking the scale after resizing would have exposed that risk before the call.
 
-## Where the work fits
+### Assumptions
 
-[Akyon, Altinuc and Temizel's SAHI work](https://arxiv.org/abs/2202.06934) in 2022 showed how slicing could improve detection of small objects. [Wu and Xie's V*](https://arxiv.org/abs/2312.14135), first posted in 2023, explored how a multimodal model could direct a search toward visual details. The 2026 paper asks a more specific question for someone using a fixed VLM interface. If the target could be anywhere, what must a collection of views cover, and how much can that coverage cost?
+The guarantee depends on how the model behaves under the actual resizing and prompting procedure. The image service must let the caller preserve a region’s effective scale, for example by padding a smaller crop to the original canvas. First, showing the same source region at a finer scale preserves or increases expected hits. Second, cropping to less surrounding content at the same scale preserves or increases expected hits. Each comparison applies to every region interior to both views. A hit means at least one accepted prediction falls within the allowed distance of the target.
 
-The distinction matters as models improve. [Appendix D, Table 8](https://arxiv.org/html/2610.09313v3) measures how much target scale different models needed on controlled images. That threshold can change with the model. A useful habit to carry forward is to remeasure it and then compute the cost of the resulting grid.
+For a plan fixed from the image dimensions and target size before any calls, coverage by qualifying views is sufficient. When target centres are more than twice the tolerance apart, it is also necessary for a guarantee across **all** models satisfying those properties. Leave a location uncovered and a model can satisfy both properties, find the target in the whole drawing and always miss it in the split. Weight each drawing by the reciprocal of its target count to express the guarantee in terms of mean hit recall for the protected targets.
 
-## A question worth testing next
+### Limitations
 
-**If a split recovers more symbols, does it also produce a better count?** A missed symbol and a duplicate can cancel in the total. A cleaner list can even produce a larger count error if it removes only one of those two mistakes.
+An image service can change the size of a symbol when it resizes an upload. Check the scale the model receives before choosing how to split the drawing. The paper tests whether recall moves in the predicted direction when the target scale or the search area changes.
 
-One follow-up experiment would compare the whole image and the two plans on either side of the cost boundary, using drawings with individually labeled symbols. Save each raw list and map the locations back to the sheet. On the same outputs, compare counts before and after duplicate removal. Report misses, duplicates, distinct neighbors merged by mistake, absolute count error and billed tokens. If removing duplicates erases newly recovered neighbors, the merge rule is the next part to investigate.
+**Tests of the predicted direction of change in recall:**
 
-For the separate question of whether a model reports its own list faithfully, see the companion preprint [From Seeing to Reporting](https://arxiv.org/abs/2610.25503). The proposed experiment above remains an open test.
+| Test inputs | Direction of change in recall | Statistically significant changes out of all comparisons |
+| --- | --- | ---: |
+| 12 controlled scenes, 8 models | As predicted | 24 of 40 |
+| 12 controlled scenes, 8 models | Opposite to prediction | 0 of 40 |
+| Other experiments | Opposite to prediction | 4 of 89 |
 
-## How to cite the paper
+[Sections 5.3 and 5.4](https://arxiv.org/html/2610.09313v3#S5) and Appendix F report the comparisons. The first two rows refer to the same 40 tests. The four reversals in the other experiments occurred with OpenAI models receiving images larger than the standard inputs prepared by the researchers.
 
-Use Section 4 for the distinction between scale and content, Section 5 for the conditional coverage result, and Table 2 for the drawing benchmarks. The 20-versus-24-view example is a calculation in this note. Cite the pinned planner if reusing it.
+When two target centres are close, the choice of matching rule affects recall. A point within tolerance of both centres gives each target a hit. A one-to-one assignment pairs that point with one target. Hit recall and matched recall coincide when the centres are more than twice the tolerance apart.
 
-Junzhe Shi, Yuan Gan, and Shida Jiang (2026). *Why VLMs Miss Small Objects, and When Zooming In Is Safe*. arXiv:2610.09313 [cs.CV]. [Preprint DOI](https://doi.org/10.48550/arXiv.2610.09313) · [BibTeX](cite.bib) · [Publication record](paper.yml)
+### Common Misinterpretations
 
-[Back to Research & Publications](../../README.md)
+A perfect count can conceal quite different location errors. On drawing d020, the whole-image answer contained exactly 29 points for 29 targets. Of those points, 26 matched. Three misses and three unmatched points canceled in the total. The planned views recovered all 29 targets and produced 30 points. A quantity check favors the first list, while a location check favors the second.
+
+**The difference between the reported count and the true count equals unmatched predictions minus missed targets.** Repeated reports count as unmatched once a target already has a match. On drawing d029, all nine unmatched points fell on similar circles in the upper left view. Their positions identify which marks a reviewer should compare with the reference symbol.
+
+## Research Evolution
+
+The October revisions expanded the experimental evidence. Later work tested related questions about which pixels survive resizing and which parts of a second look help a model answer a question.
+
+### Publication Timeline
+
+The [arXiv history](https://arxiv.org/abs/2610.09313v3) records all three versions under the same title. The dates below identify public preprint versions. This article uses the third version for all reported measurements.
+
+| Date in 2026 | Record | Why the version matters |
+| --- | --- | --- |
+| 7 October | [First preprint](https://arxiv.org/abs/2610.09313v1) | The abstract already presents the scale and load account, the overlap rule and its cost. It reports about 177,000 requests on 797 images. |
+| 19 October | [Second preprint](https://arxiv.org/abs/2610.09313v2) | This revision retains the earlier study totals in its abstract. Use this link when checking a citation to the intermediate text. |
+| 30 October | [Third preprint](https://arxiv.org/abs/2610.09313v3) | The study reports about 187,000 requests to 12 models on 3,398 images. Its released scorer also reads points written with alternative coordinate keys. |
+
+The [dated source record](history.yml) keeps these revisions separate from the date of this article and from subsequent work by other authors.
+
+### Subsequent Developments
+
+A question about a single small detail can favor a different search strategy. On 17 November 2026, [Siddharth Vohra and Min Xu](https://arxiv.org/html/2611.22709v1) reported tests of printed codes and 601 questions about real photographs. Their two-step method first asks where to look, then examines that region. On Gemini, their two-step method used about 40% of the image tokens required by tiling. Their paper lists this work as reference 28. For a question about one sign, the model can stop once it finds the sign. For an inventory, every unvisited region can still contain another item.
+
+### Independent Validation
+
+Aidan Andrews independently tested how enlarging a crop affects visual question answering. In [Study 3 of *Why Looking Again Works*](https://arxiv.org/html/2612.08138v1), posted on 1 December 2026, Andrews held the interaction before the tool call fixed and changed the image returned to the model. Enlarging a crop while keeping its detail limited accounted for much of the gain across four combinations of model and budget. Andrews relates this result to the GPT-5.6 experiment on drawings.
+
+[Appendix J](https://arxiv.org/html/2610.09313v3) separates enlargement from the additional detail in the original image. On 14 full sheets, enlarging the preview crop raised the F1 score for GPT-5.6 by 0.11 (95% interval 0.02 to 0.26). For Claude Sonnet 5.5, retrieving the original pixels after enlargement raised the score by 0.09 (95% interval 0.02 to 0.19).
+
+[Sources reviewed on 12 December 2026](evidence.yml)
+
+## Relevance Today
+
+The most useful test for a new model is to measure the scale it needs on your symbols, then check the price of reaching that scale across your drawing. Small changes in the desired scale can add a whole column of calls.
+
+### Enduring Contributions
+
+The area calculation explains why large images remain expensive. A drawing of width *W* and height *H* contains *W × H / m²* areas the size of the target. At a desired scale *S*, each such area takes *S²* image tokens. Covering the drawing therefore costs at least **(W × H / m²) × S²** image tokens before overlap. Doubling the required target scale multiplies this lower bound by four. Doubling a single call’s image budget raises the scale ceiling by about 41%.
+
+On a 9,000 × 6,000 pixel drawing with 30 × 30 pixel targets, the planner puts the whole image at about 0.370 tokens per target side. The interface accepts at most 8,192 image tokens per view, with 32 pixels to a token side. At a requested scale of 1.50, the area bound is 135,000 tokens. Theorem 3 adds the margins needed to protect every eligible position. For this drawing the planner gives a lower bound of about 138,427 image tokens for that coverage. The planner uses 90 × 90 tokens per view, so each full view spans 90 × 30 / 1.50 = 1,800 source pixels. Five columns with 30 pixel overlaps cover 5 × 1,800 − 4 × 30 = 8,880 pixels. The last 120 pixels require another column.
+
+![Moving from 1.48 to 1.50 tokens per target side increases planned image tokens by 20 percent.](figures/tiling-cost.svg)
+
+*Increasing the requested scale from 1.48 to 1.50 adds a sixth column and raises planned image cost by 20%.* Each green block represents a view in the first five columns. Orange blocks mark the extra column. Both plans use four rows and charge 8,100 image tokens per view including padding. The calculation covers the image portion of the input.
+
+Five columns fit once each view spans at least (9,000 + 4 × 30) / 5 = 1,824 pixels. Dividing 2,700 by 1,824 puts the boundary at about 1.4803 tokens per side. A request of 1.48 costs 162,000 image tokens. Both 1.49 and 1.50 cost 194,400. A useful experiment is to compare detection quality on either side of that boundary. The planner supplies the costs.
+
+### What Has Changed
+
+A better model can make a previously useful split unnecessary. In [Appendix D, Table 8](https://arxiv.org/html/2610.09313v3), Gemini 3.8 and Gemini 4 used the same 1,090-token grid. On controlled images, the target scale needed for recall and precision to reach 0.90 fell from 0.76 to 0.29 tokens per side. The corresponding 90% intervals were 0.58 to 1.63 and 0.21 to 0.38. The authors resampled 12 base scenes at the models’ default reasoning settings. This gives a way to recalibrate scale when the model changes.
+
+### Practical Applications
+
+For a quantity estimate, the relevant question is how often recovery of missed objects improves the count. The [archived analysis](example/legendspot.csv) covers the released Gemini 3.8 answers for all 34 LegendSpot test drawings. It uses the locations retained after mapping them back to the drawing and the paper’s one-to-one distance rule. The absolute count error is the distance between that list length and the labeled count, regardless of which is larger.
+
+The archived comparison uses Gemini 3.8 Flash responses for whole images and planned views of the same 34 drawings.
+
+| Measure | Whole image | Planned views |
+| --- | ---: | ---: |
+| Targets matched out of 660 labeled instances | 325 | 542 |
+| Returned locations without a match | 119 | 104 |
+| Total retained locations | 444 | 646 |
+| Mean matched recall per drawing | 62.30% | 90.14% |
+| Mean absolute count error in symbols per drawing | 6.88 | 4.29 |
+| Total billed input tokens including prompts and references | 84,731 | 644,613 |
+
+Each mean gives equal weight to each drawing. The totals pool locations, so dividing 325 by 660 answers a different question from averaging recall across drawings. The archived run contains 34 whole-image calls and 249 view calls. [Inspect the per-drawing values](example/legendspot.csv) or [reproduce the calculations](#reproduction-instructions).
+
+The planned views recovered a larger share of targets on 19 drawings. Within those 19, the count error fell on 13, stayed equal on two and rose on four. Drawings d009, d020, d028 and d029 are the four cases to inspect when deciding how to review a longer list. Across all 34 drawings, the mean absolute error fell by 88 / 34 = 2.59 symbols.
+
+### When to Use This Method
+
+Use planned views when missing a location matters, the target can occur anywhere and the whole image gives it too little detail. Start with representative labeled drawings. Measure whole-image recall, precision, count error and billed input. On the same drawings, test the planned views and record the extra locations that a reviewer would need to examine. For a dense region that is already legible, try smaller views at unchanged scale.
+
+### When Not to Use This Method
+
+Start with the whole image when it already meets the task’s accuracy requirement. For a single question about a known region, take a crop directly from the original. If a symbol’s meaning depends on a distant label or a continuous line, retain the context that resolves it. When the output goes straight into an estimate, choose the procedure by its count error and review cost on representative sheets.
+
+## Broader Connections
+
+The idea travels best to tasks in which a person can point to each object and check the answer at that position. A task that depends on relationships across the image also needs a way to preserve those relationships.
+
+### Connections to Other Fields
+
+On a satellite image, a vehicle near the border of a crop creates the same geometric problem as a symbol on a floor plan. On a scanned form, the full checkbox might fit in a view while the text that gives it meaning lies outside. To transfer the method to the form, first measure how much context a reader needs to pair the box with its label. Then test whether keeping that whole region in view preserves performance. This is a proposed application of the coverage idea.
+
+### Connections to My Other Research
+
+The companion preprint, [*From Seeing to Reporting*](../visual-set-reporting/README.md), follows the answer from the model’s text through the records a program reads, the set it constructs and the answer the user receives. The two papers meet at the coordinates. A location can be missing from the model’s reply, present in an unfamiliar format or removed when a program combines repeated reports.
+
+Drawing d029 gives a concrete way to tell these cases apart. The lower left reply contains both correct points. A program that treats 724 as a pixel coordinate on a 658 pixel image will discard the first point. Reading it on the requested 0 to 1,000 scale puts it beside the counter. Keeping the raw reply makes that error diagnosable without another model call.
+
+### Modern Interpretations
+
+As of December 2026, an image tool can use these results to decide what to delegate. A model can choose where another look might help. Software can keep the exact crop origin, resizing factor and coordinate convention, then map each point back to the source image. For a task that needs every occurrence, the software can also highlight regions that lack a qualifying view. A human reviewer can then see where a search might have missed something.
+
+## Author's Retrospective
+
+[Reading notes, 14 December 2026](retrospective.md) · [Figure 1b, fixed target size](https://arxiv.org/html/2610.09313v3#S4)
+
+### Original Motivation
+
+A person sending a large drawing to a model has to choose the views before knowing where the symbols are. Cropping can both enlarge the symbol and reduce the area the model must search. Separating those effects makes it possible to choose how much of the drawing to send in each request.
+
+### Lessons Learned
+
+Keeping symbol size fixed revealed the cost of asking the model to search more of a drawing at once. On 14 drawing sheets, recall for GPT-5.6 fell from 0.77 with separate requests to 0.47 when eight views were packed into each request. A caller can reduce the area searched per request while keeping the symbols at the same size.
+
+### What I Would Do Differently Today
+
+For a quantity estimate, a review screen could highlight the locations gained or lost when the view changed. On [drawing d029](example/README.md), both recovered symbols were beside a curved counter, while all nine extra marks came from another part of the drawing. On [drawing d020](example/legendspot.csv), three misses and three extra locations canceled in the total of 29. Highlighting the changed locations would give an estimator a reason to inspect a region even when the total looks right.
+
+## Future Directions
+
+A useful next experiment would ask whether a small amount of context can remove the false locations in an otherwise successful search. The drawing example suggests where to look, and the saved answers supply a baseline.
+
+### Unresolved Questions
+
+The nine extra points on d029 fall on visually similar marks. Which feature distinguishes those marks from the reference for the model? A crop may hide the lines that give a mark its meaning. It may also make the wrong shape look more convincing. A comparison that changes context while holding the centre and scale fixed can separate these explanations.
+
+### Testable Hypotheses
+
+**A context margin may improve precision at the same target scale.** On new labeled drawings, fix the region whose predictions count. Compare a view with blank padding against a view that fills the same padding with neighboring drawing pixels. Keep the central pixels, input dimensions, scale, text and coordinate rules identical. Pair the results by drawing and record unmatched locations, missed targets and absolute count error. The hypothesis predicts fewer unmatched locations and at least as many matched targets. More missed targets would count against it, as would an equal or higher number of unmatched locations.
+
+**A scale of 1.48 may meet the application’s accuracy requirements at a lower input cost than 1.50.** On drawings with the dimensions in the planner example, compare the whole image and the 1.48 and 1.50 plans. Before running the test, set the maximum loss in matched recall the application can tolerate. Measure recall, count error and billed input on the same drawings. Choose 1.48 if the upper bound of the paired interval for recall loss stays within the preset tolerance and the count error meets the application’s requirement.
+
+### Potential Research Opportunities
+
+A dataset of confusing symbol pairs could help researchers study the cost of an extra look. Each example would include the legend, a true match, a similar mark that should be rejected and enough surrounding linework to explain the distinction. Recording the time a reader spends accepting or rejecting a candidate would make it possible to compare methods by the cost of delivering a checked inventory.
+
+## Resources
+
+The [illustrated example](example/README.md) shows the exact input, output and locations for d029. The archived analysis includes an optional Python 3.10 script for readers who want to follow the calculations. The replay uses the standard library and runs offline once the data are on your computer.
+
+### Code
+
+The [research release used here](https://github.com/shijunzhe/vlm-small-objects/tree/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6) contains the original [planner](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/tools/safe_tiles.py) and [experiment scorer](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/experiments/cs_analyze.py). The [replay script for this article](replay.py) reads the saved Gemini 3.8 responses, maps the positions onto the original drawings and computes a one-to-one matching. It checks each drawing’s recall and F1 against the released scores before reporting the count analysis.
+
+### Data
+
+LegendSpot contains 40 drawings with 1,028 annotated instances. Six drawings were used to design the instructions and settings. The other 34 contain the 660 test instances used here. The [example record](example/requests.json) includes the system and user messages for each input format, the five replies and the image paths. The [illustrated transcript](example/README.md) shows the reference, whole image and reconstructed views in the order used by the experiment.
+
+Junzhe Shi, Yuan Gan and Shida Jiang released the [LegendSpot material and model responses](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/LICENSE-DATA) under [Creative Commons Attribution NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The comparison figure adds marks to their drawing. The floor plan images follow the same terms. For the ten drawings that use a separate symbol library, the release provides scores and model answers. The natural image benchmark requires obtaining the original images separately.
+
+### Reproduction Instructions
+
+For the optional script, start in the directory containing `replay.py`. The commands below use Git to download the public research code and data into a new folder. If you already have that revision locally, run the last command with its directory in place of `study`. Use a new filename for the optional table, which stores the results as comma-separated values.
+
+~~~~sh
+git clone https://github.com/shijunzhe/vlm-small-objects.git study
+git -C study checkout --detach 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
+python3 -B replay.py study --csv my-results.csv
+~~~~
+
+The output should give mean matched recall of 0.62300 and 0.90142, and mean absolute count error of 6.88235 and 4.29412. Compare the new file with the [saved per-drawing results](example/legendspot.csv). The planner should return 20, 24 and 24 views for the requested scales of 1.48, 1.49 and 1.50 respectively.
+
+For a direct check of a model response, open the [lower left input](figures/tile-0-1.png) and its [complete instructions and output](example/README.md#lower-left-view). Follow the coordinate conversion in [Examples and Counterexamples](#examples-and-counterexamples). The full study’s [reproduction instructions](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/README.md#reproduce-the-papers-numbers-no-api-calls) cover the other models and datasets.
+
+## Citation
+
+Choose the source that supports the claim you are making. The paper establishes the guarantee and reports the experiments. The [saved drawing comparison](example/legendspot.csv) and the cost example illustrate how to apply those results to a particular decision.
+
+### When to Cite
+
+Cite [Section 4](https://arxiv.org/html/2610.09313v3#S4) for the distinction between target scale and content per call. Cite [Section 5 and Appendix A](https://arxiv.org/html/2610.09313v3#S5) for the exact coverage condition, assumptions and minimum cost. Cite [Table 2](https://arxiv.org/html/2610.09313v3#S6) for measured recall and billed input. Cite Appendix J for the effect of enlarging an existing crop versus reading the original pixels.
+
+If you reuse the count comparison, identify the saved Gemini 3.8 run, the 34 test drawings and the rule for counting retained points. Include the [replay script](replay.py) and [per-drawing results](example/legendspot.csv) with your calculation. For the 20 versus 24 view calculation, give the planner revision, dimensions and scale settings so another reader can reproduce it.
+
+For an independent comparison of how cropping changes a model’s input, cite [Study 3 in Andrews](https://arxiv.org/html/2612.08138v1). For a complete list whose written counts disagree, cite [Figure 3 of the reporting study](https://arxiv.org/html/2610.25503v1#S7.F3).
+
+### BibTeX
+
+Junzhe Shi, Yuan Gan and Shida Jiang (2026). *Why VLMs Miss Small Objects, and When Zooming In Is Safe*. arXiv:2610.09313, version 3. [Persistent identifier](https://doi.org/10.48550/arXiv.2610.09313) · [Download the BibTeX citation](cite.bib) · [Structured publication record](paper.yml)
+
+### References
+
+The [reference file](references.bib) contains the sources used for the comparisons. The historical discussion draws on [FloorPlanCAD](https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf), [Slicing Aided Hyper Inference](https://arxiv.org/abs/2202.06934), [guided visual search](https://arxiv.org/abs/2312.14135) and [background interference](https://arxiv.org/abs/2510.00054). The later comparisons draw on [*From Seeing to Reporting*](https://arxiv.org/abs/2610.25503v1), [*Know When to Zoom*](https://arxiv.org/abs/2611.22709v1) and [*Why Looking Again Works*](https://arxiv.org/abs/2612.08138v1).
+
+## Revision History
+
+The guide dated 12 December 2026 used the 30 October preprint and the archived drawing examples. The 13 December revision connects the locations on d029 to the separate study of how a model reports a set of objects. The comparison of d020 and d029 uses the saved per-drawing records. The 14 December revision links the drawing evidence to the [comparison of search and reporting errors](../../perspectives/visual-counts.md) and separates the conditions for protecting recall from the evidence for a correct count.
+
+[Browse by topic](../README.md) · [Browse by year](../by-year.md) · [Research home](../../README.md)

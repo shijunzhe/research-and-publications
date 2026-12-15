@@ -1,0 +1,59 @@
+id: imoe
+title: 'iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts'
+authors:
+- given: Xinghao
+  family: Huang
+- given: Shengyu
+  family: Tao
+- given: Chen
+  family: Liang
+- given: Yining
+  family: Tang
+- given: Jiawei
+  family: Chen
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Yuqi
+  family: Li
+- given: Bizhong
+  family: Xia
+- given: Guangmin
+  family: Zhou
+- given: Xuan
+  family: Zhang
+status: journal
+year: 2026
+venue: Nature Communications
+citekey: huang2026imoe
+doi: 10.1038/s41467-026-69369-1
+volume: '17'
+issue: '1'
+article-number: '2549'
+links:
+  paper: https://doi.org/10.1038/s41467-026-69369-1
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:4DMP91E08xMC
+  source: https://www.nature.com/articles/s41467-026-69369-1
+  code: https://doi.org/10.5281/zenodo.18061208
+  preprint: https://arxiv.org/abs/2506.17755v1
+arxiv: '2506.17755'
+arxiv_doi: 10.48550/arXiv.2506.17755
+primary_class: cs.LG
+versions:
+  v1: '2025-06-21'
+topics:
+- second-life batteries
+- degradation forecasting
+- mixture of experts
+- partial charging
+- capacity trajectories
+note:
+  path: publications/imoe/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Can a short test at retirement tell us how a battery will age in its next job?
+  summary: A buyer deciding how to reuse a retired battery needs to know how much capacity it will retain
+    in its next job. The model combines a short record of charging and the voltage after charging stops
+    with the intended operating schedule. It predicts the capacity available after each future cycle,
+    even when the battery’s earlier use is poorly documented. The reported mean absolute percentage error
+    for the 50-cycle forecast was 0.95%.

@@ -1,0 +1,37 @@
+id: lateral-guidance
+title: A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance
+authors:
+- given: Xingyu
+  family: Zhou
+- given: Zhenwu
+  family: Fang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Jinhao
+  family: Liang
+status: journal
+year: 2026
+venue: 'Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering'
+citekey: zhou2026lateralguidance
+doi: 10.1177/09544070251387214
+volume: '240'
+issue: 10-11
+page: 7562-7575
+links:
+  paper: https://doi.org/10.1177/09544070251387214
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:qxL8FJ1GzNcC
+topics:
+- vehicle lateral guidance
+- adaptive control
+- tracking error
+- disturbance rejection
+note:
+  path: publications/lateral-guidance/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: How quickly can a vehicle reduce a steering error while keeping it inside a chosen boundary?
+  summary: A vehicle can finish a lane change in the right place and still stray too far along the way.
+    The controller sets a limit on the allowed distance from the intended path and gradually tightens
+    that limit as the vehicle turns. In simulations of sharp lane changes, it reduced the largest
+    sideways deviation by up to 66% relative to the comparison controllers.

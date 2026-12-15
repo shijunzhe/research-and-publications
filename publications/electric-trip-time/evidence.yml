@@ -1,0 +1,27 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The planner processes route data, estimates energy consumption under different road conditions and
+    predicts charging time. A mixed-integer linear program chooses among discrete route options and continuous quantities
+    such as energy under linear constraints.
+  scope: The energy model, road constraints and station data must describe the actual vehicle and route.
+  source: https://doi.org/10.1109/tte.2024.3365009
+  version: IEEE Transactions on Transportation Electrification, 2024
+  locator: Abstract, route and charging modules
+- id: E2
+  kind: reported result
+  statement: The simulated itinerary in the cross-country case study had a shorter total time than the real-world
+    reference time used by the authors.
+  scope: The predicted trip time combines driving and charging along the proposed itinerary. The reference time
+    comes from the journey the authors used for comparison.
+  source: https://doi.org/10.1109/tte.2024.3365009
+  version: IEEE Transactions on Transportation Electrification, 2024
+  locator: Abstract, cross-country simulation
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4391697100
+  comparison: Simulated trip duration against the same journey and reference time
+  evidence_identified: Original itinerary simulation and reference trip
+  direct_replications_identified: []

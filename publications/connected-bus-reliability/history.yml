@@ -1,0 +1,14 @@
+events:
+- date: '2023-05-29'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4378647915
+- date: 2024-02
+  type: issue
+  description: The paper appears in IEEE Transactions on Intelligent Vehicles.
+  source: https://doi.org/10.1109/tiv.2023.3281032
+- type: citation
+  date: '2024'
+  description: 'OpenAlex lists this work as a citation. Enhancing Cyber-Resilience in Electric Vehicle Charging
+    Stations: A Multi-Agent Deep Reinforcement Learning Approach.'
+  source: https://doi.org/10.1109/tits.2024.3408238

@@ -1,0 +1,38 @@
+id: driving-conditions
+title: A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods
+authors:
+- given: Bin
+  family: Xu
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Sixu
+  family: Li
+- given: Huayi
+  family: Li
+status: journal
+year: 2022
+venue: IEEE Transactions on Transportation Electrification
+citekey: xu2022drivingconditions
+doi: 10.1109/tte.2021.3127194
+volume: '8'
+issue: '2'
+page: 1665-1673
+links:
+  paper: https://doi.org/10.1109/tte.2021.3127194
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:W7OEmFMy1HYC
+topics:
+- driving condition recognition
+- supervised learning
+- ensemble voting
+- fuel economy
+note:
+  path: publications/driving-conditions/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Which mistakes in recognizing driving conditions actually cost fuel?
+  summary: A hybrid vehicle can use its recent speed history to recognize driving conditions and choose
+    how to supply power. The study compares classifiers individually and in combination. Letting the
+    models vote gave 91.76% recognition accuracy, compared with 90.26% for the strongest individual
+    method. A separate vehicle simulation evaluated fuel economy, giving engineers a way to judge the
+    decisions made with those labels.

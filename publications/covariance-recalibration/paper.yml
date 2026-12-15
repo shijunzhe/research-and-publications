@@ -1,0 +1,55 @@
+id: covariance-recalibration
+title: Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration
+authors:
+- given: Shida
+  family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Scott
+  family: Moura
+status: journal
+year: 2026
+venue: Automatica
+citekey: jiang2026covariancerecalibration
+doi: 10.1016/j.automatica.2026.113295
+volume: '194'
+article-number: '113295'
+links:
+  paper: https://doi.org/10.1016/j.automatica.2026.113295
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:9ZlFYXVOiuMC
+  code: https://github.com/Shida-Jiang/A-new-framework-for-nonlinear-Kalman-filters
+  preprint: https://arxiv.org/abs/2407.05717v13
+  html: https://arxiv.org/html/2407.05717v13
+arxiv: '2407.05717'
+arxiv_doi: 10.48550/arXiv.2407.05717
+primary_class: eess.SY
+versions:
+  v1: '2024-07-08'
+  v2: '2024-07-28'
+  v3: '2024-09-11'
+  v4: '2024-09-13'
+  v5: '2024-10-21'
+  v6: '2024-10-29'
+  v7: '2024-11-06'
+  v8: '2025-02-03'
+  v9: '2025-02-10'
+  v10: '2025-06-20'
+  v11: '2025-11-26'
+  v12: '2026-04-05'
+  v13: '2026-09-22'
+topics:
+- nonlinear Kalman filters
+- covariance estimation
+- measurement updates
+- uncertainty calibration
+note:
+  path: publications/covariance-recalibration/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Why can a filter get closer to the right answer yet become too confident?
+  summary: A filter can use a new sensor reading to improve a prediction and still become too confident
+    in the result. When the relationship between the quantity and a sensor reading is curved, the same
+    measurement can carry different information before and after the correction. The paper shows how to
+    update the uncertainty at the corrected estimate while keeping the original rule for applying the
+    measurement. The paper establishes when the recalibrated estimate of uncertainty is unbiased.

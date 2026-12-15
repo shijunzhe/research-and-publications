@@ -1,0 +1,22 @@
+events:
+- date: '2020-10-28'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2010.15239v1
+- date: '2021-12-10'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4200296139
+- date: 2022-01
+  type: issue
+  description: The paper appears in Journal of Energy Storage.
+  source: https://doi.org/10.1016/j.est.2021.103749
+- date: '2023-02-07'
+  type: preprint-v2
+  description: The authors posted arXiv v2.
+  source: https://arxiv.org/abs/2010.15239v2
+- type: citation
+  date: '2024'
+  description: OpenAlex lists this work as a citation. Real-Time Global Optimal Energy Management Strategy for Connected
+    PHEVs Based on Traffic Flow Information.
+  source: https://doi.org/10.1109/tits.2024.3464757

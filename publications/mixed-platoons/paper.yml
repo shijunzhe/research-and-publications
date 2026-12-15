@@ -1,0 +1,38 @@
+id: mixed-platoons
+title: Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies
+authors:
+- given: Haoxuan
+  family: Dong
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Weichao
+  family: Zhuang
+- given: Zhaojian
+  family: Li
+- given: Ziyou
+  family: Song
+status: journal
+year: 2025
+venue: Applied Energy
+citekey: dong2025mixedplatoons
+doi: 10.1016/j.apenergy.2024.124448
+volume: '377'
+article-number: '124448'
+links:
+  paper: https://doi.org/10.1016/j.apenergy.2024.124448
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:3fE2CSJIrl8C
+topics:
+- mixed traffic
+- vehicle platoons
+- energy efficiency
+- traffic efficiency
+note:
+  path: publications/mixed-platoons/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Where should an automated vehicle sit in a line of human drivers?
+  summary: The position of an automated vehicle in a line of human drivers can change how a speed
+    disturbance travels through the group. The study rearranges the same vehicles and compares energy use
+    and traffic flow under different driving conditions. The preferred order varies with the scenario, so
+    a planner needs to specify the driving conditions and the outcome the formation should improve.

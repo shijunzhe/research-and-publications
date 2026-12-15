@@ -1,0 +1,55 @@
+id: material-price-forecasting
+title: 'Granular Framework for Construction Material Price Forecasting: Econometric and Machine-Learning
+  Approaches'
+authors:
+- given: Boge
+  family: Lyu
+- given: Qianye
+  family: Yin
+- given: Iris Denise
+  family: Tommelein
+- given: Hanyang
+  family: Liu
+- given: Karnamohit
+  family: Ranka
+- given: Karthik
+  family: Yeluripati
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+status: journal
+year: 2027
+venue: Journal of Construction Engineering and Management
+citekey: lyu2027materialpriceforecasting
+doi: 10.1061/jcemd4.coeng-18794
+volume: '153'
+issue: '1'
+article-number: '04026242'
+links:
+  paper: https://doi.org/10.1061/jcemd4.coeng-18794
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:aqlVkmm33-oC
+  preprint: https://arxiv.org/abs/2512.09360v2
+  table: https://arxiv.org/pdf/2512.09360v2#page=13
+arxiv: '2512.09360'
+arxiv_doi: 10.48550/arXiv.2512.09360
+primary_class: cs.LG
+versions:
+  v1: '2025-12-10'
+  v2: '2026-11-04'
+publication_stage: Published online 2 November 2026, assigned to the January 2027 issue
+topics:
+- construction cost estimation
+- material price forecasting
+- MasterFormat
+- time series
+note:
+  path: publications/material-price-forecasting/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Which price should an estimator forecast when a bid specifies a particular construction material?
+  summary: A broad construction price index can hide a price increase in the wood product a contractor
+    needs. The study compares forecasts for individual material categories identified by six-digit codes
+    in construction estimates. A neural network adapted to the price series gave the lowest errors. For
+    each category, the authors averaged the absolute percentage errors over time. The median of those
+    averages was 1.60% across categories in Wood, Plastics and Composites.
+online_date: '2026-11-02'

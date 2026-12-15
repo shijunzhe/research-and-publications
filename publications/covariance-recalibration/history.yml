@@ -1,0 +1,65 @@
+events:
+- date: '2024-07-08'
+  type: preprint-v1
+  description: The first preprint appeared as “A New Framework for Nonlinear Kalman Filters”.
+  source: https://arxiv.org/abs/2407.05717v1
+- date: '2024-07-28'
+  type: preprint-v2
+  description: The authors posted arXiv v2.
+  source: https://arxiv.org/abs/2407.05717v2
+- date: '2024-09-11'
+  type: preprint-v3
+  description: The authors posted arXiv v3.
+  source: https://arxiv.org/abs/2407.05717v3
+- date: '2024-09-13'
+  type: preprint-v4
+  description: The authors posted arXiv v4.
+  source: https://arxiv.org/abs/2407.05717v4
+- date: '2024-10-21'
+  type: preprint-v5
+  description: The authors posted arXiv v5.
+  source: https://arxiv.org/abs/2407.05717v5
+- date: '2024-10-29'
+  type: preprint-v6
+  description: The authors posted arXiv v6.
+  source: https://arxiv.org/abs/2407.05717v6
+- date: '2024-11-06'
+  type: preprint-v7
+  description: The authors posted arXiv v7.
+  source: https://arxiv.org/abs/2407.05717v7
+- date: '2025-02-03'
+  type: preprint-v8
+  description: The authors posted arXiv v8.
+  source: https://arxiv.org/abs/2407.05717v8
+- date: '2025-02-10'
+  type: preprint-v9
+  description: The authors posted arXiv v9.
+  source: https://arxiv.org/abs/2407.05717v9
+- date: '2025-06-20'
+  type: preprint-v10
+  description: The authors posted arXiv v10.
+  source: https://arxiv.org/abs/2407.05717v10
+- date: '2025-11-26'
+  type: preprint-v11
+  description: The authors posted arXiv v11.
+  source: https://arxiv.org/abs/2407.05717v11
+- date: '2026-04-05'
+  type: preprint-v12
+  description: The authors posted arXiv v12.
+  source: https://arxiv.org/abs/2407.05717v12
+- date: '2026-09-22'
+  type: preprint-v13
+  description: The authors posted arXiv v13.
+  source: https://arxiv.org/abs/2407.05717v13
+- date: '2026-09-22'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4400481092
+- date: 2026-12
+  type: issue
+  description: The paper appears in Automatica.
+  source: https://doi.org/10.1016/j.automatica.2026.113295
+- type: citation
+  date: '2026'
+  description: OpenAlex links the Gaussian moment matching preprint to the filtering study.
+  source: https://doi.org/10.48550/arxiv.2601.22307

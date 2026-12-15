@@ -1,0 +1,14 @@
+events:
+- date: '2021-11-10'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W3214035158
+- date: 2022-06
+  type: issue
+  description: The paper appears in IEEE Transactions on Transportation Electrification.
+  source: https://doi.org/10.1109/tte.2021.3127194
+- type: citation
+  date: '2023'
+  description: OpenAlex lists this work as a citation. Online optimization of energy management strategy for FCV
+    control parameters considering dual power source lifespan decay synergy.
+  source: https://doi.org/10.1016/j.apenergy.2023.121516

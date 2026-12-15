@@ -1,0 +1,46 @@
+id: ultracapacitor-q-learning
+title: Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor
+  electric vehicle
+authors:
+- given: Bin
+  family: Xu
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Sixu
+  family: Li
+- given: Huayi
+  family: Li
+- given: Zhe
+  family: Wang
+status: journal
+year: 2021
+venue: Energy
+citekey: xu2021ultracapacitorqlearning
+doi: 10.1016/j.energy.2021.120705
+volume: '229'
+article-number: '120705'
+links:
+  paper: https://doi.org/10.1016/j.energy.2021.120705
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:2osOgNQ5qMEC
+  preprint: https://arxiv.org/abs/2010.14115v1
+arxiv: '2010.14115'
+arxiv_doi: 10.48550/arXiv.2010.14115
+primary_class: eess.SY
+versions:
+  v1: '2020-10-27'
+topics:
+- ultracapacitors
+- electric vehicle range
+- Q-learning
+- battery degradation
+note:
+  path: publications/ultracapacitor-q-learning/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: How much of a range or lifetime gain comes from the controller and how much from adding a power buffer?
+  summary: An ultracapacitor can handle brief demands for power that would otherwise fall on the battery.
+    The controller learns how to share power by observing the effects of its choices on energy use and
+    battery wear. The study compares that combination of hardware and software with a vehicle without an
+    ultracapacitor. Across the learning and validation cycles, the equipped vehicle showed 13% to 20%
+    slower battery degradation and 1.5% to 2% greater range.

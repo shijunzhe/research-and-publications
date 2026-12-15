@@ -1,0 +1,97 @@
+orientation:
+  research: The current work on artificial intelligence (AI) follows an answer from the image a model receives to the decision a person makes. Each reading path identifies the evidence needed at that step.
+  catalog: Current work in artificial intelligence (AI) examines how vision-language models (VLMs) find objects and report answers. Earlier papers cover prediction, estimation and control.
+  comparison: "[Where did the count go wrong?](perspectives/visual-counts.md) Compare a drawing with extra marks, a correct total that hides missed locations and a correct list with a wrong total."
+  continuity: "What evidence makes a prediction reliable enough to act on? My earlier work with colleagues examines how accuracy changes with the [forecast horizon in battery reuse](publications/imoe/README.md#key-findings) and when a [filter understates uncertainty](publications/covariance-recalibration/README.md#key-findings)."
+  methods: "The [reading paths](research/README.md) connect these questions to peer-reviewed work on prediction, uncertainty and learning."
+  essays: "The [research essays](perspectives/README.md) connect measurements to the decisions they inform."
+  paths:
+    - ["Which prediction errors change a decision?", perspectives/prediction-and-decisions.md]
+    - ["How could a second view change a screen action?", open-questions/README.md#when-does-a-second-view-change-the-final-action]
+    - [Research collaboration, open-questions/README.md#research-collaboration]
+    - [Examples and reuse, resources/README.md#using-the-materials]
+topics:
+  - id: vision-language-models
+    title: Vision-Language Models
+    group: Current research
+    question: What should a model see before it searches a large image?
+    introduction: A vision-language model (VLM) can miss a symbol because the image contains too little detail or because the model has too much to search in one call. Start with the drawing, then inspect the list of locations.
+    steps:
+      - [vlm-small-objects, "Separate the size of a symbol from the number of regions the model must search. Compare separate and packed views at the same symbol size."]
+      - [visual-set-reporting, "Trace the reported locations into the final list. Compare the number of entries with the count the model wrote."]
+    primary: [vlm-small-objects]
+  - id: visual-reasoning
+    title: Visual Reasoning and Perception
+    group: Current research
+    question: How does a model turn locations into a count or a screen action?
+    introduction: The coordinates returned by a vision-language model (VLM) let a reader trace a count back to individual objects. A screen action adds a choice among locations. Start with a complete list and follow what happens to each record.
+    steps:
+      - [visual-set-reporting, "Inspect a response that lists every shape and then gives inconsistent counts. Follow the selection rule in the screen task to see how a correct candidate can disappear."]
+      - [vlm-small-objects, "Read the coordinate example on drawing d029. The same number can refer to an image pixel or to a position on a normalized scale."]
+    primary: [visual-set-reporting]
+  - id: model-evaluation
+    title: AI Reliability and Model Evaluation
+    group: Current research
+    question: Which errors survive when the final answer looks correct?
+    introduction: An artificial intelligence (AI) system can return the right total while marking the wrong locations. The studies below separate the quality of an intermediate answer from the quality of the decision it supports.
+    steps:
+      - [vlm-small-objects, "Compare the locations for drawing d020 with its total. A missed symbol and a false report can cancel in the count."]
+      - [visual-set-reporting, "Hold the reply fixed to isolate the reporting rule. Then compare complete protocols to measure what a user receives."]
+      - [driving-conditions, "An earlier classification study offers a related distinction. Recognizing driving conditions and improving fuel economy require separate measurements."]
+      - [imoe, "Follow the same battery forecast across different horizons. The choice of horizon changes which error matters to a buyer."]
+      - [covariance-recalibration, "A state estimate comes with a measure of its uncertainty. Read the conditions under which a filter can understate that uncertainty even when its point estimate looks plausible."]
+    primary: []
+  - id: machine-learning
+    title: Machine Learning and Prediction
+    group: Related methods
+    question: What must a forecast predict to inform a decision?
+    introduction: The prediction target, its time horizon and the information available at the decision date determine which comparison is useful.
+    steps:
+      - [second-life-capacity, "Start with the capacity of a battery at intake and the amount of labeled field data available for estimation."]
+      - [imoe, "Follow the same decision into the future. A forecast of degradation also requires a proposed use and a horizon."]
+      - [passenger-load, "Compare operating costs at peak time and noon to see when a forecast can change a control decision."]
+      - [material-price-forecasting, "Match a price forecast to the material specified on a bid and to the information available when the bid is prepared."]
+    primary: [imoe, second-life-capacity, material-price-forecasting, passenger-load, driving-conditions, bus-driving-patterns]
+  - id: reinforcement-learning
+    title: Reinforcement Learning
+    group: Related methods
+    question: What did a controller learn, and what did it inherit?
+    introduction: In reinforcement learning, a controller updates its choices from the consequences of past actions. An existing policy, a different set of actions or additional hardware can each change the comparison.
+    steps:
+      - [warm-start, "Trace which experience was available before the first learning update and which controller defines the fuel economy baseline."]
+      - [hierarchical-q-learning, "Separate deciding when to engage an energy buffer from choosing how much power to draw."]
+      - [ultracapacitor-q-learning, "Check whether the baseline vehicle has the same equipment before crediting a policy with a range gain."]
+    primary: [warm-start, hierarchical-q-learning, ultracapacitor-q-learning]
+  - id: estimation
+    title: Estimation and Uncertainty
+    group: Related methods
+    question: When should a measurement change the estimate?
+    introduction: Voltage may tell us little about a battery’s charge, and a filter may also underestimate its uncertainty. These effects call for different checks.
+    steps:
+      - [fisher-information-lfp, "Locate intervals where voltage barely changes as charge changes. The slope determines how informative a reading can be."]
+      - [joint-battery-estimation, "Follow a voltage discrepancy into estimates of charge and health as the cell ages."]
+      - [covariance-recalibration, "Inspect the theorem conditions before using an uncertainty estimate to decide the weight of the next observation."]
+    primary: [covariance-recalibration, fisher-information-lfp, joint-battery-estimation, online-lfp-estimation, relax-estimate-track, fractional-battery-model, charging-time]
+  - id: energy
+    title: Energy Systems
+    group: Earlier applications
+    question: Which physical constraint limits a useful control decision?
+    introduction: Electrical contact, the condition of a cell and the cost of running a stack constrain decisions at different scales.
+    steps:
+      - [electrode-disintegration, "Start with a record of particle separation and its electrical consequence."]
+      - [cell-throughput-control, "Move to the decision about how much energy to draw from each cell under uncertain health estimates."]
+      - [multi-stack-control, "Compare the cost of running stacks independently with that of operating them together."]
+      - [fuel-cell-ship, "Consider the time needed to revise a schedule when the load changes at sea."]
+    primary: [cell-throughput-control, multi-stack-control, electrode-disintegration, fuel-cell-ship]
+  - id: transportation
+    title: Transportation and Control
+    group: Earlier applications
+    question: How does a local decision affect an entire trip or fleet?
+    introduction: A safer turn, a shorter stop and an available charger solve different problems. The right unit of analysis can be a vehicle, a route or the fleet.
+    steps:
+      - [lateral-guidance, "Distinguish a peak tracking error in a turn from the time needed to settle."]
+      - [mixed-platoons, "Compare vehicle orderings while holding the composition of a group fixed."]
+      - [electric-trip-time, "Follow station and route choices into total travel time."]
+      - [fleet-charging, "Add the jobs that depend on access to the same connector and the cost of battery wear."]
+      - [connected-bus-reliability, "Check which vehicles still have access to the service when interpreting a performance figure."]
+    primary: [lateral-guidance, mixed-platoons, connected-bus-reliability, electric-trip-time, fleet-charging]

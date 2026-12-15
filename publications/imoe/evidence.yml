@@ -1,0 +1,40 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The network reads a partial charging curve and a voltage relaxation curve recorded after
+    the current stops. It combines specialist outputs into a representation of the cell. A recurrent network
+    carries information from one future cycle to the next while incorporating the proposed operating conditions.
+    The output is a sequence of expected capacities.
+  scope: The measurement window must contain recognizable information about the cell, and the intended future
+    use must be specified. The model learns from cells with measured capacity histories. For an incoming cell,
+    it uses the intake measurements and the proposed operating schedule.
+  source: https://www.nature.com/articles/s41467-026-69369-1
+  version: Nature Communications, 2026
+  locator: Methods, Model architecture and Future-operation recurrent neural network
+- id: E2
+  kind: reported result
+  statement: The study covers 295 cells and 93 second-use operating conditions. The authors report a mean
+    absolute percentage error of 0.95% for a 50-cycle forecast. With starting charge regions sampled at
+    random and a 150-cycle horizon, the average reached 1.50% and the maximum reached 6.26%. This metric
+    averages the size of each error relative to the measured value.
+  scope: The 50-cycle and 150-cycle results come from different forecast settings. The 150-cycle comparison
+    samples the starting charge region at random. A maximum and an average describe different aspects
+    of performance.
+  source: https://www.nature.com/articles/s41467-026-69369-1
+  version: Nature Communications, 2026
+  locator: Discussion, 50-cycle result, and Figure 5d with the 150-cycle analysis
+- id: E3
+  kind: model interpretation
+  statement: The network assigns weights to the learned specialists.
+  scope: The examples in the journal study.
+  source: https://www.nature.com/articles/s41467-026-69369-1
+  version: Nature Communications, 2026
+  locator: Figure 4 and Methods
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W7128521373
+  comparison: Capacity trajectories under matched intake windows, forecast horizons and second-use conditions
+  evidence_identified: Original study and journal archive
+  direct_replications_identified: []

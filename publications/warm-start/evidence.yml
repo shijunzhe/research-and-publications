@@ -1,0 +1,32 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: Q-learning estimates the future reward of taking an action and then continuing under a learned
+    policy. The study compares initializations derived from supervisory controllers with cold starts that
+    use zero or random values.
+  scope: The source controller must map meaningfully into the learner’s states and actions. Learning comparisons
+    also need the same stopping rule.
+  source: https://doi.org/10.1109/tte.2020.3019009
+  version: Journal abstract, IEEE Transactions on Transportation Electrification (2021)
+  locator: Abstract, initialization procedures
+- id: E2
+  kind: reported result
+  statement: In the reported driving cycle, the learner initialized from a controller that expresses electrical
+    energy use as an equivalent fuel cost reached 59 miles per gallon after 250 iterations. The cold start
+    took 800 iterations to reach the same target. The authors report a 68.8% reduction in iterations.
+    Their separate comparison of fuel economy reports an improvement of 10% to 16% relative to the controller
+    that supplied the initial values.
+  scope: Fewer learning iterations measure an interaction saving. Elapsed time also includes initialization
+    and the work performed in each update.
+  source: https://arxiv.org/pdf/2010.14575v1#page=17
+  version: arXiv 2010.14575v1, full text and abstract
+  locator: Page 17, paragraph introducing Table 3, 59 miles per gallon target, and abstract for the separate
+    fuel economy comparison
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W3081004348
+  comparison: Learning iterations to the same stopping criterion
+  evidence_identified: Original learning curves
+  direct_replications_identified: []

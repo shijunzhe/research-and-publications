@@ -1,0 +1,39 @@
+id: hierarchical-q-learning
+title: Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery life
+  of the battery/ultracapacitor electric vehicle
+authors:
+- given: Bin
+  family: Xu
+- given: Quan
+  family: Zhou
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Sixu
+  family: Li
+status: journal
+year: 2022
+venue: Journal of Energy Storage
+citekey: xu2022hierarchicalqlearning
+doi: 10.1016/j.est.2021.103925
+volume: '46'
+article-number: '103925'
+links:
+  paper: https://doi.org/10.1016/j.est.2021.103925
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:WF5omc3nYNoC
+  abstract: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
+topics:
+- hierarchical reinforcement learning
+- Q-learning
+- battery aging
+- power allocation
+note:
+  path: publications/hierarchical-q-learning/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Should a vehicle decide when to use its energy buffer separately from how much power to draw?
+  summary: A vehicle controller can learn when to use an ultracapacitor separately from how much power to
+    assign it. An ultracapacitor stores and releases energy in short bursts. The controller keeps
+    separate estimates of the value of activating the device and the value of each power setting while it
+    is active. In the modeled driving cycles, the authors report 8% less battery capacity loss than with
+    the comparison methods.

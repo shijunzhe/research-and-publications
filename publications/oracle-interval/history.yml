@@ -1,0 +1,5 @@
+events:
+- date: '2026-09-25'
+  type: software
+  description: The software citation names release V1.0.1.
+  source: https://github.com/shijunzhe/oracle-interval

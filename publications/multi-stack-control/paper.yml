@@ -1,0 +1,49 @@
+id: multi-stack-control
+title: Health-aware energy management for multiple stack hydrogen fuel cell and battery hybrid systems
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Ulf Jakob Flø
+  family: Aarsnes
+- given: Shengyu
+  family: Tao
+- given: Ruiting
+  family: Wang
+- given: Dagfinn
+  family: Nærheim
+- given: Scott
+  family: Moura
+status: journal
+year: 2025
+venue: Applied Energy
+citekey: shi2025multistackcontrol
+doi: 10.1016/j.apenergy.2025.126257
+volume: '397'
+article-number: '126257'
+links:
+  paper: https://doi.org/10.1016/j.apenergy.2025.126257
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Zph67rFs4hoC
+  preprint: https://arxiv.org/abs/2310.13208v2
+arxiv: '2310.13208'
+arxiv_doi: 10.48550/arXiv.2310.13208
+primary_class: eess.SY
+versions:
+  v1: '2023-10-20'
+  v2: '2025-06-23'
+topics:
+- fuel cell stacks
+- battery degradation
+- hydrogen consumption
+- energy scheduling
+note:
+  path: publications/multi-stack-control/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: What does a hybrid system gain by controlling each fuel cell stack separately?
+  summary: A hybrid power system can meet the same demand with different combinations of fuel cell stacks
+    and battery power. Each stack contains fuel cells that generate electricity from hydrogen. The
+    controller chooses which stacks run and how much power each supplies. In the reported comparison,
+    controlling the stacks separately reduced total cost by 64.68% and hydrogen use by 22% relative to
+    controlling them together. The cost calculation includes battery aging and the effects of idling and
+    changing stack loads.

@@ -1,0 +1,18 @@
+events:
+- date: '2024-08-02'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2408.01127v1
+- date: '2024-09-29'
+  type: preprint-v2
+  description: The authors posted arXiv v2.
+  source: https://arxiv.org/abs/2408.01127v2
+- date: '2025-06-06'
+  type: preprint-v3
+  description: The authors posted arXiv v3.
+  source: https://arxiv.org/abs/2408.01127v3
+- date: '2025'
+  type: parallel record
+  description: SSRN lists a manuscript with the same title and authors. The analysis here follows the
+    third arXiv version.
+  source: https://doi.org/10.2139/ssrn.5295539

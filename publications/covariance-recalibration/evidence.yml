@@ -1,0 +1,44 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The filter predicts a state, compares an observation with its expected value and applies a correction
+    weighted by the gain. It then updates the covariance using the new local measurement statistics and the original
+    gain. The proposed safeguard can withdraw an update if the recalibrated uncertainty increases under the paper’s
+    criterion.
+  scope: The independence assumption in Theorem 2 concerns the approximations before and after correction. A specific
+    implementation needs a reason to expect that relationship. The simulation comparison uses four filter variants
+    and five systems.
+  source: https://arxiv.org/html/2407.05717v13
+  version: arXiv 2407.05717v13
+  locator: Section 2.3 and Appendix B
+- id: E2
+  kind: reported result
+  statement: Under the moment conditions in equation (15), a positive definite measurement innovation covariance
+    and the prior bound in equation (16), Theorem 1 shows that the conventional estimate is at most the actual covariance
+    on average in the positive semidefinite ordering. This means the discrepancy is nonnegative in every projected
+    direction. Theorem 2 gives an unbiased recalibrated estimate under equations (15) and (24), independence of
+    the two pairs of approximations and an unbiased prior covariance estimate. Across four filter variants and five
+    simulated applications, the study reports improved accuracy of both the state and its covariance. Section 3.4
+    reports typical computation time increases of 10% to 90%.
+  scope: An expectation over measurement sequences can be unbiased even when the reported uncertainty in an individual
+    step is too small. A state error measures distance from truth, while covariance describes a distribution of
+    errors.
+  source: https://arxiv.org/html/2407.05717v13
+  version: arXiv 2407.05717v13
+  locator: Theorems 1 and 2, equations (15) to (17) and (23) to (25), Sections 3.1 to 3.4
+- id: E3
+  kind: reported simulation
+  statement: Simulations cover four nonlinear filters and five applications. Section 3.4 reports a typical runtime
+    increase of 10% to 90%.
+  scope: The simulation configurations in Appendix C.
+  source: https://arxiv.org/html/2407.05717v13
+  version: arXiv 2407.05717v13
+  locator: Sections 3.1 to 3.4 and Figure 13
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4400481092
+  comparison: Recalibrated covariance under the stated moment conditions
+  evidence_identified: Original theorem and numerical comparisons
+  direct_replications_identified: []

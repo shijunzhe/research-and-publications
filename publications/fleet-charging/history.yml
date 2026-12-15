@@ -1,0 +1,14 @@
+events:
+- date: '2023-09-13'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4386700242
+- date: 2023-11
+  type: issue
+  description: The paper appears in Energy.
+  source: https://doi.org/10.1016/j.energy.2023.129094
+- type: citation
+  date: '2025'
+  description: 'OpenAlex lists this work as a citation. Charging strategies and battery ageing for electric vehicles:
+    A review.'
+  source: https://doi.org/10.1016/j.esr.2025.101641

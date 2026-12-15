@@ -1,0 +1,38 @@
+id: joint-battery-estimation
+title: Weaknesses and Improvements of the Extended Kalman Filter for Battery State-of-Charge and State-of-Health
+  Estimation
+authors:
+- given: Shida
+  family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Manashita
+  family: Borah
+- given: Scott
+  family: Moura
+status: conference
+year: 2024
+venue: 2024 American Control Conference (ACC)
+citekey: jiang2024jointbatteryestimation
+doi: 10.23919/acc60939.2024.10644628
+page: 1441-1448
+links:
+  paper: https://doi.org/10.23919/acc60939.2024.10644628
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:8k81kl-MbHgC
+  code: https://github.com/Shida-Jiang/EKF_UKF_SOCSOH_estimation
+topics:
+- joint state estimation
+- battery health
+- extended Kalman filter
+- open-circuit voltage
+note:
+  path: publications/joint-battery-estimation/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: proceedings version
+  question: When an older cell gives an unexpected voltage, should a filter revise charge or health?
+  summary: A battery loses charge during a trip and loses the capacity to hold charge as it ages. The
+    same voltage reading can therefore mean different things at different stages of its life. The study
+    adjusts the relationship between voltage and charge as the battery ages and updates how much
+    confidence the estimator places in each estimate. In simulations, the method improved joint estimates
+    of charge and health compared with two conventional filters.

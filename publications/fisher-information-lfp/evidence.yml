@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The method accumulates measured current and infers charge separately from voltage. A three-dimensional
+    map relates open-circuit voltage, charge and hysteresis, the dependence of voltage on recent charging history.
+    The estimator adjusts the fusion weights as the current varies and the voltage curve changes slope.
+  scope: The voltage map and the assumed measurement noise must describe the cell and temperature in use. A useful
+    correction also needs sufficient variation in the observed signal.
+  source: https://doi.org/10.1016/j.egyai.2026.100693
+  version: Journal abstract, Energy and AI (2026)
+  locator: Abstract, fusion of current and voltage
+- id: E2
+  kind: reported result
+  statement: In a physical cell tested on four realistic driving cycles, the authors report a reduction of up to
+    about 80% in charge estimation error relative to the unscented Kalman filter, which propagates representative
+    states through a nonlinear model.
+  scope: The largest relative reduction in charge estimation error across the four driving cycles was about 80%.
+    The percentage uses the comparison filter’s error as its denominator.
+  source: https://doi.org/10.1016/j.egyai.2026.100693
+  version: Journal abstract, Energy and AI (2026)
+  locator: Abstract, single-cell driving cycles and unscented filter comparison
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W7128594514
+  comparison: Largest relative error reduction against the unscented Kalman filter on four driving cycles
+  evidence_identified: Original cell experiment
+  direct_replications_identified: []

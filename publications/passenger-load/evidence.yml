@@ -1,0 +1,38 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The study compares a historical average, a decision tree, a sequence of trees that correct
+    earlier prediction errors and a neural network. The sequence of trees gave the preferred accuracy
+    and stability. Dynamic programming works backward through possible energy choices using the predicted
+    passenger load. The system extracts rules for sharing power between the battery and a supercapacitor,
+    a device that can supply short bursts of power.
+  scope: Stop patterns must be regular enough to support prediction. The planner also needs a route description,
+    a power demand model and a cost assigned to battery aging.
+  source: https://arxiv.org/pdf/2010.15239v2
+  version: arXiv 2010.15239v2
+  locator: Passenger load prediction and rule extraction sections
+- id: E2
+  kind: reported result
+  statement: At both 8 a.m. and noon, a controller using the load forecast reduced operating cost relative
+    to a fixed rule. The difference between their costs was larger in the morning peak. The paper also
+    compares each controller with a planner given the actual passenger loads in advance.
+  scope: Table 7 uses the known-load optimum as the denominator for each percentage. The direct comparison
+    between controllers is most transparent in the reported dollar amounts.
+  source: https://arxiv.org/pdf/2010.15239v2
+  version: arXiv 2010.15239v2
+  locator: Table 7 and Figure 25, peak and noon comparisons
+- id: E3
+  kind: reported simulation
+  statement: Cumulative cost can be lower for the fixed rule early in the trip.
+  scope: Noon case in the second preprint version.
+  source: https://arxiv.org/pdf/2010.15239v2
+  version: arXiv 2010.15239v2
+  locator: Figure 25f and discussion following Table 7
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4200296139
+  comparison: Morning and noon costs with the same passenger information
+  evidence_identified: Original study, Table 7
+  direct_replications_identified: []

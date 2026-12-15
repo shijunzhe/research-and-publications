@@ -1,0 +1,18 @@
+events:
+- date: '2020-08-24'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W3081004348
+- date: '2020-10-27'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2010.14575v1
+- date: 2021-06
+  type: issue
+  description: The paper appears in IEEE Transactions on Transportation Electrification.
+  source: https://doi.org/10.1109/tte.2020.3019009
+- type: citation
+  date: '2024'
+  description: 'OpenAlex lists this work as a citation. Reinforcement Learning-Based Energy Management for Hybrid
+    Power Systems: State-of-the-Art Survey, Review, and Perspectives.'
+  source: https://doi.org/10.1186/s10033-024-01026-4

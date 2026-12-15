@@ -1,4 +1,394 @@
 # Generated from publications/*/paper.yml by scripts/build_catalog.py
+- id: material-price-forecasting
+  title: 'Granular Framework for Construction Material Price Forecasting: Econometric and Machine-Learning
+    Approaches'
+  authors:
+  - given: Boge
+    family: Lyu
+  - given: Qianye
+    family: Yin
+  - given: Iris Denise
+    family: Tommelein
+  - given: Hanyang
+    family: Liu
+  - given: Karnamohit
+    family: Ranka
+  - given: Karthik
+    family: Yeluripati
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  status: journal
+  year: 2027
+  venue: Journal of Construction Engineering and Management
+  citekey: lyu2027materialpriceforecasting
+  doi: 10.1061/jcemd4.coeng-18794
+  volume: '153'
+  issue: '1'
+  article-number: '04026242'
+  links:
+    paper: https://doi.org/10.1061/jcemd4.coeng-18794
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:aqlVkmm33-oC
+    preprint: https://arxiv.org/abs/2512.09360v2
+    table: https://arxiv.org/pdf/2512.09360v2#page=13
+  arxiv: '2512.09360'
+  arxiv_doi: 10.48550/arXiv.2512.09360
+  primary_class: cs.LG
+  versions:
+    v1: '2025-12-10'
+    v2: '2026-11-04'
+  publication_stage: Published online 2 November 2026, assigned to the January 2027 issue
+  topics:
+  - construction cost estimation
+  - material price forecasting
+  - MasterFormat
+  - time series
+  note:
+    path: publications/material-price-forecasting/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Which price should an estimator forecast when a bid specifies a particular construction
+      material?
+    summary: A broad construction price index can hide a price increase in the wood product a contractor
+      needs. The study compares forecasts for individual material categories identified by six-digit codes
+      in construction estimates. A neural network adapted to the price series gave the lowest errors.
+      For each category, the authors averaged the absolute percentage errors over time. The median of
+      those averages was 1.60% across categories in Wood, Plastics and Composites.
+  online_date: '2026-11-02'
+- id: cell-throughput-control
+  title: Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime
+    Extension via Cell-Level Inverters
+  authors:
+  - given: Shida
+    family: Jiang
+  - given: Shengyu
+    family: Tao
+  - given: Vincent
+    family: Molina
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2026
+  venue: IEEE Transactions on Transportation Electrification
+  citekey: jiang2026cellthroughputcontrol
+  doi: 10.1109/tte.2026.3725087
+  publication_stage: Early Access
+  links:
+    paper: https://doi.org/10.1109/tte.2026.3725087
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:QIV2ME_5wuYC
+    code: https://github.com/Shida-Jiang/Model-Agnostic-Control-for-EV-Range-and-Lifetime-Extension
+    preprint: https://arxiv.org/abs/2604.06681v1
+    html: https://arxiv.org/html/2604.06681v1
+    journal_abstract: https://openalex.org/W7203675772
+  arxiv: '2604.06681'
+  arxiv_doi: 10.48550/arXiv.2604.06681
+  primary_class: eess.SY
+  versions:
+    v1: '2026-04-08'
+  topics:
+  - cell-level inverters
+  - battery lifetime
+  - energy throughput
+  - usable capacity
+  note:
+    path: publications/cell-throughput-control/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Why let neighboring battery cells reach different charge levels?
+    summary: The first cell to reach its discharge limit can end a trip while other cells still hold energy.
+      The controller lets healthier cells supply more of the load while keeping usable energy available
+      for the trip. In the journal article’s reference simulations, battery life increased by 13.0% for
+      lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. These simulations used
+      health estimates with random errors centered on zero and a standard deviation of two percentage
+      points.
+- id: covariance-recalibration
+  title: Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration
+  authors:
+  - given: Shida
+    family: Jiang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2026
+  venue: Automatica
+  citekey: jiang2026covariancerecalibration
+  doi: 10.1016/j.automatica.2026.113295
+  volume: '194'
+  article-number: '113295'
+  links:
+    paper: https://doi.org/10.1016/j.automatica.2026.113295
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:9ZlFYXVOiuMC
+    code: https://github.com/Shida-Jiang/A-new-framework-for-nonlinear-Kalman-filters
+    preprint: https://arxiv.org/abs/2407.05717v13
+    html: https://arxiv.org/html/2407.05717v13
+  arxiv: '2407.05717'
+  arxiv_doi: 10.48550/arXiv.2407.05717
+  primary_class: eess.SY
+  versions:
+    v1: '2024-07-08'
+    v2: '2024-07-28'
+    v3: '2024-09-11'
+    v4: '2024-09-13'
+    v5: '2024-10-21'
+    v6: '2024-10-29'
+    v7: '2024-11-06'
+    v8: '2025-02-03'
+    v9: '2025-02-10'
+    v10: '2025-06-20'
+    v11: '2025-11-26'
+    v12: '2026-04-05'
+    v13: '2026-09-22'
+  topics:
+  - nonlinear Kalman filters
+  - covariance estimation
+  - measurement updates
+  - uncertainty calibration
+  note:
+    path: publications/covariance-recalibration/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Why can a filter get closer to the right answer yet become too confident?
+    summary: A filter can use a new sensor reading to improve a prediction and still become too confident
+      in the result. When the relationship between the quantity and a sensor reading is curved, the same
+      measurement can carry different information before and after the correction. The paper shows how
+      to update the uncertainty at the corrected estimate while keeping the original rule for applying
+      the measurement. The paper establishes when the recalibrated estimate of uncertainty is unbiased.
+- id: fisher-information-lfp
+  title: An adaptive estimation approach based on fisher information to overcome the flat voltage plateau
+    challenges of SOC estimation in LFP batteries
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Shida
+    family: Jiang
+  - given: Shengyu
+    family: Tao
+  - given: Jaewong
+    family: Lee
+  - given: Manashita
+    family: Borah
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2026
+  venue: Energy and AI
+  citekey: shi2026fisherinformationlfp
+  doi: 10.1016/j.egyai.2026.100693
+  volume: '24'
+  article-number: '100693'
+  links:
+    paper: https://doi.org/10.1016/j.egyai.2026.100693
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Wp0gIr-vW9MC
+    preprint: https://arxiv.org/abs/2507.01173v1
+  arxiv: '2507.01173'
+  arxiv_doi: 10.48550/arXiv.2507.01173
+  primary_class: eess.SY
+  versions:
+    v1: '2025-07-01'
+  topics:
+  - lithium iron phosphate
+  - state of charge
+  - Fisher information
+  - voltage hysteresis
+  note:
+    path: publications/fisher-information-lfp/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: When a battery voltage barely changes, how much should it influence the charge estimate?
+    summary: A lithium iron phosphate (LFP) cell can lose substantial charge while its voltage barely
+      changes. The state of charge (SOC) is the fraction of usable charge remaining. The method estimates
+      it by tracking the current that flows into and out of the cell and by reading the voltage. It gives
+      voltage more weight when a reading can distinguish nearby charge levels. Tests on a physical cell
+      found up to about 80% lower charge estimation error than with the unscented Kalman filter.
+- id: imoe
+  title: 'iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of
+    experts'
+  authors:
+  - given: Xinghao
+    family: Huang
+  - given: Shengyu
+    family: Tao
+  - given: Chen
+    family: Liang
+  - given: Yining
+    family: Tang
+  - given: Jiawei
+    family: Chen
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Yuqi
+    family: Li
+  - given: Bizhong
+    family: Xia
+  - given: Guangmin
+    family: Zhou
+  - given: Xuan
+    family: Zhang
+  status: journal
+  year: 2026
+  venue: Nature Communications
+  citekey: huang2026imoe
+  doi: 10.1038/s41467-026-69369-1
+  volume: '17'
+  issue: '1'
+  article-number: '2549'
+  links:
+    paper: https://doi.org/10.1038/s41467-026-69369-1
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:4DMP91E08xMC
+    source: https://www.nature.com/articles/s41467-026-69369-1
+    code: https://doi.org/10.5281/zenodo.18061208
+    preprint: https://arxiv.org/abs/2506.17755v1
+  arxiv: '2506.17755'
+  arxiv_doi: 10.48550/arXiv.2506.17755
+  primary_class: cs.LG
+  versions:
+    v1: '2025-06-21'
+  topics:
+  - second-life batteries
+  - degradation forecasting
+  - mixture of experts
+  - partial charging
+  - capacity trajectories
+  note:
+    path: publications/imoe/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Can a short test at retirement tell us how a battery will age in its next job?
+    summary: A buyer deciding how to reuse a retired battery needs to know how much capacity it will retain
+      in its next job. The model combines a short record of charging and the voltage after charging stops
+      with the intended operating schedule. It predicts the capacity available after each future cycle,
+      even when the battery’s earlier use is poorly documented. The reported mean absolute percentage
+      error for the 50-cycle forecast was 0.95%.
+- id: lateral-guidance
+  title: A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance
+  authors:
+  - given: Xingyu
+    family: Zhou
+  - given: Zhenwu
+    family: Fang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Jinhao
+    family: Liang
+  status: journal
+  year: 2026
+  venue: 'Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering'
+  citekey: zhou2026lateralguidance
+  doi: 10.1177/09544070251387214
+  volume: '240'
+  issue: 10-11
+  page: 7562-7575
+  links:
+    paper: https://doi.org/10.1177/09544070251387214
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:qxL8FJ1GzNcC
+  topics:
+  - vehicle lateral guidance
+  - adaptive control
+  - tracking error
+  - disturbance rejection
+  note:
+    path: publications/lateral-guidance/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: How quickly can a vehicle reduce a steering error while keeping it inside a chosen boundary?
+    summary: A vehicle can finish a lane change in the right place and still stray too far along the way.
+      The controller sets a limit on the allowed distance from the intended path and gradually tightens
+      that limit as the vehicle turns. In simulations of sharp lane changes, it reduced the largest sideways
+      deviation by up to 66% relative to the comparison controllers.
+- id: oracle-interval
+  title: 'oracle-interval: a sequential-decision model of waiting, verdicts and hand-off from an AI agent'
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  status: software
+  year: 2026
+  venue: Zenodo
+  citekey: shi2026oracleinterval
+  collection: supplement
+  version: V1.0.1
+  related_title: 'Waiting, judgment, and responsibility: lessons from divination for human oversight of
+    irreversible decisions'
+  doi: 10.5281/zenodo.22967587
+  links:
+    paper: https://doi.org/10.5281/zenodo.22967587
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:L8Ckcad2t8MC
+    source: https://github.com/shijunzhe/oracle-interval
+    code: https://github.com/shijunzhe/oracle-interval
+  related_byline: J Shi, Y Gan, S Wang, Y Hao (Google Scholar)
+  topics:
+  - human oversight
+  - sequential decisions
+  - evidence collection
+  - handoff
+  - irreversible choices
+  note:
+    path: publications/oracle-interval/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: V1.0.1
+    question: What can a person still change after an automated agent hands over a decision?
+    summary: A person reviewing an artificial intelligence (AI) agent’s decision may still be able to
+      collect evidence after the agent stops. This software models the reviewer’s choice to act, abandon
+      the action or keep checking. In a saved simulation, the agent weighed the evidence correctly and
+      each of four types of decision maker had equal weight. Requiring extra checks reduced avoidable
+      actions and lowered the average payoff compared with letting the reviewer choose whether to check.
+- id: visual-set-reporting
+  title: 'From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models'
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Yuan
+    family: Gan
+  - given: Shida
+    family: Jiang
+  status: preprint
+  year: 2026
+  venue: arXiv
+  citekey: shi2026visualsetreporting
+  links:
+    paper: https://arxiv.org/abs/2610.25503
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:7PzlFSSx8tAC
+    code: https://github.com/shijunzhe/vlm-set-reporting/tree/d550dcf8e03652d7c2cd099c5a02dc82007fff25
+    preprint: https://arxiv.org/abs/2610.25503v1
+    html: https://arxiv.org/html/2610.25503v1
+    illustration: https://arxiv.org/html/2610.25503v1#S7.F3
+    comparison: https://arxiv.org/html/2610.25503v1#S7.T8
+  arxiv: '2610.25503'
+  arxiv_doi: 10.48550/arXiv.2610.25503
+  primary_class: cs.CV
+  versions:
+    v1: '2026-10-18'
+  submission_status: not submitted
+  topics:
+  - visual counting
+  - vision-language models
+  - object localization
+  - set prediction
+  - screen interaction
+  - visual reasoning
+  - AI reliability
+  - model evaluation
+  note:
+    path: publications/visual-set-reporting/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: v1
+    question: How can a model list every shape correctly and still give the wrong count?
+    summary: A vision-language model can locate every object in an image and still give the wrong count.
+      In a saved reply, GPT-6.1 listed all 173 shapes correctly, but its counts for the different shapes
+      added up to 188. Counting the entries in that same reply recovered the correct answer without another
+      model call.
+  search_aliases:
+  - FSR
 - id: vlm-small-objects
   title: Why VLMs Miss Small Objects, and When Zooming In Is Safe
   authors:
@@ -23,19 +413,864 @@
     paper: https://arxiv.org/abs/2610.09313
     scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC
     code: https://github.com/shijunzhe/vlm-small-objects
+    html: https://arxiv.org/html/2610.09313v3
+    preprint: https://arxiv.org/abs/2610.09313v3
   topics:
   - vision-language models
   - small-object detection
   - visual search
   - image tiling
   - engineering drawings
+  - visual counting
+  - visual reasoning
+  - model evaluation
   note:
     path: publications/vlm-small-objects/README.md
-    reviewed_on: '2026-12-12'
+    reviewed_on: '2026-12-14'
     paper_version: v3
     planner_commit: 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
-    question: When does splitting an image protect recall, and what does it cost?
-    summary: The paper distinguishes target scale from the amount of content per call. Under two monotonicity
-      assumptions, sufficiently overlapping views that preserve target scale can protect expected hit
-      recall. The worked example in this note measures planned token cost, independently of any model
-      response.
+    question: When does zooming in recover more symbols but give a worse count?
+    summary: A vision-language model can miss a small symbol because it sees too little detail or has
+      too much of the drawing to search at once. A closer view can change both conditions. The paper separates
+      these effects and uses them to plan overlapping views before the first model call. On the LegendSpot
+      drawings, the planned views improved mean matched recall for Gemini 3.8. The archived examples show
+      why a more complete search can still give a worse count.
+  venue: arXiv
+- id: inverter-working-paper
+  title: Advanced Control of H-Bridge-Based Cell-Level Inverters for Longer Range and Battery Life in
+    Electric Vehicles
+  authors:
+  - given: Shida
+    family: Jiang
+  - given: Vincent
+    family: Molina
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Scott
+    family: Moura
+  status: working-paper
+  year: 2025
+  venue: SSRN
+  citekey: jiang2025inverterworkingpaper
+  collection: supplement
+  doi: 10.2139/ssrn.5348587
+  links:
+    paper: https://doi.org/10.2139/ssrn.5348587
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:4TOpqqG69KYC
+    source: https://ecal-ucb.github.io/ecal_website/papers/jiang2025advanced.html
+  topics:
+  - cell-level inverters
+  - H-bridges
+  - battery lifetime
+  - electric vehicle range
+  - publication history
+  note:
+    path: publications/inverter-working-paper/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: 2025 SSRN record
+    question: Which record should a reader cite for the early cell-level inverter study?
+    summary: The 2025 working paper connects control of individual battery cells to vehicle range and
+      battery life. It gives readers a dated record of the design question. The journal article describes
+      a rule for distributing work among cells and reports lifetime gains under specified conditions.
+- id: mixed-platoons
+  title: Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies
+  authors:
+  - given: Haoxuan
+    family: Dong
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Weichao
+    family: Zhuang
+  - given: Zhaojian
+    family: Li
+  - given: Ziyou
+    family: Song
+  status: journal
+  year: 2025
+  venue: Applied Energy
+  citekey: dong2025mixedplatoons
+  doi: 10.1016/j.apenergy.2024.124448
+  volume: '377'
+  article-number: '124448'
+  links:
+    paper: https://doi.org/10.1016/j.apenergy.2024.124448
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:3fE2CSJIrl8C
+  topics:
+  - mixed traffic
+  - vehicle platoons
+  - energy efficiency
+  - traffic efficiency
+  note:
+    path: publications/mixed-platoons/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Where should an automated vehicle sit in a line of human drivers?
+    summary: The position of an automated vehicle in a line of human drivers can change how a speed disturbance
+      travels through the group. The study rearranges the same vehicles and compares energy use and traffic
+      flow under different driving conditions. The preferred order varies with the scenario, so a planner
+      needs to specify the driving conditions and the outcome the formation should improve.
+- id: multi-stack-control
+  title: Health-aware energy management for multiple stack hydrogen fuel cell and battery hybrid systems
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Ulf Jakob Flø
+    family: Aarsnes
+  - given: Shengyu
+    family: Tao
+  - given: Ruiting
+    family: Wang
+  - given: Dagfinn
+    family: Nærheim
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2025
+  venue: Applied Energy
+  citekey: shi2025multistackcontrol
+  doi: 10.1016/j.apenergy.2025.126257
+  volume: '397'
+  article-number: '126257'
+  links:
+    paper: https://doi.org/10.1016/j.apenergy.2025.126257
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Zph67rFs4hoC
+    preprint: https://arxiv.org/abs/2310.13208v2
+  arxiv: '2310.13208'
+  arxiv_doi: 10.48550/arXiv.2310.13208
+  primary_class: eess.SY
+  versions:
+    v1: '2023-10-20'
+    v2: '2025-06-23'
+  topics:
+  - fuel cell stacks
+  - battery degradation
+  - hydrogen consumption
+  - energy scheduling
+  note:
+    path: publications/multi-stack-control/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: What does a hybrid system gain by controlling each fuel cell stack separately?
+    summary: A hybrid power system can meet the same demand with different combinations of fuel cell stacks
+      and battery power. Each stack contains fuel cells that generate electricity from hydrogen. The controller
+      chooses which stacks run and how much power each supplies. In the reported comparison, controlling
+      the stacks separately reduced total cost by 64.68% and hydrogen use by 22% relative to controlling
+      them together. The cost calculation includes battery aging and the effects of idling and changing
+      stack loads.
+- id: second-life-capacity
+  title: Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via
+    deep generative transfer learning
+  authors:
+  - given: Shengyu
+    family: Tao
+  - given: Ruohan
+    family: Guo
+  - given: Jaewoong
+    family: Lee
+  - given: Scott
+    family: Moura
+  - given: Lluc Canals
+    family: Casals
+  - given: Shida
+    family: Jiang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Stephen
+    family: Harris
+  - given: Tongda
+    family: Zhang
+  - given: Chi Yung
+    family: Chung
+  - given: Guangmin
+    family: Zhou
+  - given: Jinpeng
+    family: Tian
+  - given: Xuan
+    family: Zhang
+  status: journal
+  year: 2025
+  venue: Energy & Environmental Science
+  citekey: tao2025secondlifecapacity
+  doi: 10.1039/d5ee02217g
+  volume: '18'
+  issue: '15'
+  page: 7413-7426
+  links:
+    paper: https://doi.org/10.1039/d5ee02217g
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:ULOm3_A8WrAC
+    source: https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g
+  topics:
+  - second-life batteries
+  - capacity screening
+  - pulse response
+  - generative transfer learning
+  note:
+    path: publications/second-life-capacity/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: How can a buyer estimate a retired battery’s capacity from a short voltage response?
+    summary: A short pulse of current can help a buyer estimate the capacity of a used battery even when
+      its starting charge is unknown. The model learns from voltage responses in cylindrical cells. To
+      adapt it to cells in flexible pouches, the researchers use examples with measured capacities. It
+      estimates the initial charge before predicting how much capacity the cell retains.
+- id: connected-bus-reliability
+  title: Cybersecurity of Hybrid Electric City Bus With V2C Connectivity
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Jingbo
+    family: Wu
+  - given: Bin
+    family: Xu
+  - given: Ziyou
+    family: Song
+  status: journal
+  year: 2024
+  venue: IEEE Transactions on Intelligent Vehicles
+  citekey: shi2024connectedbusreliability
+  doi: 10.1109/tiv.2023.3281032
+  volume: '9'
+  issue: '2'
+  page: 4070-4084
+  links:
+    paper: https://doi.org/10.1109/tiv.2023.3281032
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:_FxGoFyzp5QC
+  topics:
+  - connected buses
+  - service availability
+  - energy management
+  - vehicle-to-cloud communication
+  note:
+    path: publications/connected-bus-reliability/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: How much of a city bus’s energy management performance depends on cloud availability?
+    summary: A bus can use route updates from a remote service to plan how it draws power. The study follows
+      a disruption from the availability of those updates to their effect on energy use and battery life.
+      The reported performance comparison concerns a device that retained service. A fleet operator can
+      pair that result with the share of buses still receiving updates to assess both service quality
+      and coverage.
+- id: electric-trip-time
+  title: The Nature and Strategy of Minimizing the Total Travel Time for Long-Distance Driving of an EV
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Teng
+    family: Zeng
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2024
+  venue: IEEE Transactions on Transportation Electrification
+  citekey: shi2024electrictriptime
+  doi: 10.1109/tte.2024.3365009
+  volume: '10'
+  issue: '4'
+  page: 9761-9776
+  links:
+    paper: https://doi.org/10.1109/tte.2024.3365009
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UebtZRa9Y70C
+  topics:
+  - electric vehicles
+  - trip planning
+  - charging time
+  - route optimization
+  note:
+    path: publications/electric-trip-time/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Why might a longer route get an electric vehicle to its destination sooner?
+    summary: A longer drive can lead to an earlier arrival if it takes an electric vehicle to a faster
+      charger. The planner chooses a route and charging stops together, using the energy each road segment
+      requires and the time needed to recharge. In the cross-country case study, the simulated itinerary
+      took less time than the real trip used for comparison.
+- id: fractional-battery-model
+  title: Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries
+    in Electric Vehicles
+  authors:
+  - given: Manashita
+    family: Borah
+  - given: Shida
+    family: Jiang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Scott
+    family: Moura
+  status: conference
+  year: 2024
+  venue: 2024 American Control Conference (ACC)
+  citekey: borah2024fractionalbatterymodel
+  doi: 10.23919/acc60939.2024.10644590
+  page: 1429-1434
+  links:
+    paper: https://doi.org/10.23919/acc60939.2024.10644590
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:MXK_kJrjxJIC
+  topics:
+  - fractional dynamics
+  - battery modeling
+  - terminal voltage
+  - physics-informed learning
+  note:
+    path: publications/fractional-battery-model/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: proceedings version
+    question: What information about past current should a battery voltage model remember?
+    summary: A battery’s voltage depends on its recent current history as well as the load it carries
+      now. The physical model tracks the effects of past current. A neural network learns to predict the
+      part of the voltage response that the physical model leaves unexplained. In the reported tests on
+      lithium iron phosphate cells, the combined model predicted voltage more accurately and required
+      less computation than the models used for comparison.
+- id: fuel-cell-ship
+  title: Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Shida
+    family: Jiang
+  - given: Ulf Jakob Flø
+    family: Aarsnes
+  - given: Dagfinn
+    family: Nærheim
+  - given: Scott
+    family: Moura
+  status: conference
+  year: 2024
+  venue: 2024 European Control Conference (ECC)
+  citekey: shi2024fuelcellship
+  doi: 10.23919/ecc64448.2024.10591110
+  page: 192-199
+  links:
+    paper: https://doi.org/10.23919/ecc64448.2024.10591110
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:0EnyYjriUFMC
+    proceedings: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
+    laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html
+  topics:
+  - marine propulsion
+  - fuel cells
+  - power scheduling
+  - multiple time scales
+  note:
+    path: publications/fuel-cell-ship/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: proceedings version
+    question: How frequently should a ship revise its power schedule?
+    summary: A ship’s power demand changes faster than some of the decisions needed to meet it. Using
+      two months of recorded demand from a container ship, the study compares how often a hybrid system
+      should revise its fuel cell and battery schedule. The results let a planner weigh the time needed
+      to compute a schedule against how close its operating cost comes to the optimum.
+- id: joint-battery-estimation
+  title: Weaknesses and Improvements of the Extended Kalman Filter for Battery State-of-Charge and State-of-Health
+    Estimation
+  authors:
+  - given: Shida
+    family: Jiang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Manashita
+    family: Borah
+  - given: Scott
+    family: Moura
+  status: conference
+  year: 2024
+  venue: 2024 American Control Conference (ACC)
+  citekey: jiang2024jointbatteryestimation
+  doi: 10.23919/acc60939.2024.10644628
+  page: 1441-1448
+  links:
+    paper: https://doi.org/10.23919/acc60939.2024.10644628
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:8k81kl-MbHgC
+    code: https://github.com/Shida-Jiang/EKF_UKF_SOCSOH_estimation
+  topics:
+  - joint state estimation
+  - battery health
+  - extended Kalman filter
+  - open-circuit voltage
+  note:
+    path: publications/joint-battery-estimation/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: proceedings version
+    question: When an older cell gives an unexpected voltage, should a filter revise charge or health?
+    summary: A battery loses charge during a trip and loses the capacity to hold charge as it ages. The
+      same voltage reading can therefore mean different things at different stages of its life. The study
+      adjusts the relationship between voltage and charge as the battery ages and updates how much confidence
+      the estimator places in each estimate. In simulations, the method improved joint estimates of charge
+      and health compared with two conventional filters.
+- id: relax-estimate-track
+  title: 'Relax, Estimate, and Track: a Simple Battery State-of-charge and State-of-health Estimation
+    Method'
+  authors:
+  - given: Shida
+    family: Jiang
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Scott
+    family: Moura
+  status: preprint
+  year: 2024
+  venue: arXiv
+  citekey: jiang2024relaxestimatetrack
+  links:
+    paper: https://arxiv.org/abs/2408.01127
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:5nxA0vEk-isC
+    preprint: https://arxiv.org/abs/2408.01127v3
+    html: https://arxiv.org/html/2408.01127v3
+    code: https://berkeley.box.com/s/jz1w6po2iqzzfy7irxd9ok47ku3tr86j
+    data: https://berkeley.box.com/s/jz1w6po2iqzzfy7irxd9ok47ku3tr86j
+    related_record: https://doi.org/10.2139/ssrn.5295539
+  arxiv: '2408.01127'
+  arxiv_doi: 10.48550/arXiv.2408.01127
+  primary_class: eess.SY
+  versions:
+    v1: '2024-08-02'
+    v2: '2024-09-29'
+    v3: '2025-06-06'
+  topics:
+  - voltage relaxation
+  - state of health
+  - state of charge
+  - battery tracking
+  note:
+    path: publications/relax-estimate-track/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: v3
+    question: What can a short pause during charging reveal about battery health?
+    summary: A brief pause during charging can reveal both how much charge a battery holds now and how
+      much it can hold when full. The method estimates charge and health from the way voltage settles
+      after the current stops. When charging resumes, the estimate at the end of the pause gives the system
+      a fresh starting point for tracking charge.
+- id: fleet-charging
+  title: Electric fleet charging management considering battery degradation and nonlinear charging profile
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Teng
+    family: Zeng
+  - given: Scott
+    family: Moura
+  status: journal
+  year: 2023
+  venue: Energy
+  citekey: shi2023fleetcharging
+  doi: 10.1016/j.energy.2023.129094
+  volume: '283'
+  article-number: '129094'
+  links:
+    paper: https://doi.org/10.1016/j.energy.2023.129094
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:LkGwnXOMwfcC
+  topics:
+  - fleet scheduling
+  - battery aging
+  - nonlinear charging
+  - electric robots
+  note:
+    path: publications/fleet-charging/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: When is a fast charge worth the wear it adds to a fleet battery?
+    summary: Fast charging can free a vehicle for another job. The value of that job determines how much
+      additional battery wear and electricity cost the operator can justify. The study schedules work
+      and charging together, accounting for how charging slows as a battery fills. Its fleet case shows
+      how battery condition enters the choice between normal and fast charging and how that choice affects
+      operating profit.
+- id: online-lfp-estimation
+  title: Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter
+    Estimation and Deep Neural Networks
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Dylan
+    family: Kato
+  - given: Shida
+    family: Jiang
+  - given: Chitra
+    family: Dangwal
+  - given: Scott
+    family: Moura
+  status: conference
+  year: 2023
+  venue: IFAC-PapersOnLine
+  citekey: shi2023onlinelfpestimation
+  doi: 10.1016/j.ifacol.2023.12.012
+  volume: '56'
+  issue: '3'
+  page: 127-132
+  links:
+    paper: https://doi.org/10.1016/j.ifacol.2023.12.012
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Se3iqnhoufwC
+    laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html
+    proceedings_series: https://ifac-control.org/publications/what-is-ifac-papersonline/
+  topics:
+  - lithium iron phosphate
+  - current sensor bias
+  - online parameter estimation
+  - neural networks
+  note:
+    path: publications/online-lfp-estimation/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: conference proceedings
+    question: How can a charge estimator cope with a current sensor that is consistently wrong?
+    summary: A small, persistent error in a current sensor can grow into a large error in the charge remaining
+      in a lithium iron phosphate cell. The method updates the cell model as measurements arrive. A neural
+      network uses the updated information to estimate charge, and a filter combines estimates over time
+      according to their uncertainty. This gives the estimator a way to follow changes in the cell even
+      when the voltage varies little.
+- id: bus-driving-patterns
+  title: Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving
+    pattern recognition
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Bin
+    family: Xu
+  - given: Yimin
+    family: Shen
+  - given: Jingbo
+    family: Wu
+  status: journal
+  year: 2022
+  venue: Energy
+  citekey: shi2022busdrivingpatterns
+  doi: 10.1016/j.energy.2021.122752
+  volume: '243'
+  article-number: '122752'
+  links:
+    paper: https://doi.org/10.1016/j.energy.2021.122752
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:YsMSGLbcyi4C
+  topics:
+  - electric city buses
+  - driving patterns
+  - clustering
+  - battery wear
+  - supercapacitors
+  note:
+    path: publications/bus-driving-patterns/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: How can a bus use a different power rule for stop-and-go traffic without solving a full
+      trip plan on board?
+    summary: A bus can adapt to changing traffic without planning the entire trip on board. The method
+      groups similar driving patterns in advance and prepares a rule for sharing power between a battery
+      and a supercapacitor, which handles short bursts of power. The bus selects a rule from its recent
+      speed and acceleration. In simulation, the combined cost of electricity and battery aging fell by
+      13.89% relative to the conventional rule used for comparison.
+- id: charging-time
+  title: Electric vehicle battery remaining charging time estimation considering charging accuracy and
+    charging profile prediction
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Min
+    family: Tian
+  - given: Sangwoo
+    family: Han
+  - given: Tung-Yan
+    family: Wu
+  - given: Yifan
+    family: Tang
+  status: journal
+  year: 2022
+  venue: Journal of Energy Storage
+  citekey: shi2022chargingtime
+  doi: 10.1016/j.est.2022.104132
+  volume: '49'
+  article-number: '104132'
+  links:
+    paper: https://doi.org/10.1016/j.est.2022.104132
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UeHWp8X0CEIC
+    preprint: https://arxiv.org/abs/2012.05352v1
+  arxiv: '2012.05352'
+  arxiv_doi: 10.48550/arXiv.2012.05352
+  primary_class: eess.SY
+  versions:
+    v1: '2020-12-09'
+  topics:
+  - electric vehicles
+  - remaining charging time
+  - charging current
+  - voltage control
+  note:
+    path: publications/charging-time/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Why does the charging countdown become unreliable near the end of a session?
+    summary: A charger can deliver less current than a battery requests, and the battery can also draw
+      less current by design as it fills. The method uses the charging stage to interpret the drop in
+      current. It tracks the shortfall while the requested current is steady and learns how current tapers
+      once the voltage is held constant. Compared with the traditional method in the study, the error
+      rate for time remaining fell by 73.6% during constant-current charging and 84.4% during constant-voltage
+      charging.
+- id: driving-conditions
+  title: A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods
+  authors:
+  - given: Bin
+    family: Xu
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Sixu
+    family: Li
+  - given: Huayi
+    family: Li
+  status: journal
+  year: 2022
+  venue: IEEE Transactions on Transportation Electrification
+  citekey: xu2022drivingconditions
+  doi: 10.1109/tte.2021.3127194
+  volume: '8'
+  issue: '2'
+  page: 1665-1673
+  links:
+    paper: https://doi.org/10.1109/tte.2021.3127194
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:W7OEmFMy1HYC
+  topics:
+  - driving condition recognition
+  - supervised learning
+  - ensemble voting
+  - fuel economy
+  note:
+    path: publications/driving-conditions/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Which mistakes in recognizing driving conditions actually cost fuel?
+    summary: A hybrid vehicle can use its recent speed history to recognize driving conditions and choose
+      how to supply power. The study compares classifiers individually and in combination. Letting the
+      models vote gave 91.76% recognition accuracy, compared with 90.26% for the strongest individual
+      method. A separate vehicle simulation evaluated fuel economy, giving engineers a way to judge the
+      decisions made with those labels.
+- id: hierarchical-q-learning
+  title: Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and
+    battery life of the battery/ultracapacitor electric vehicle
+  authors:
+  - given: Bin
+    family: Xu
+  - given: Quan
+    family: Zhou
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Sixu
+    family: Li
+  status: journal
+  year: 2022
+  venue: Journal of Energy Storage
+  citekey: xu2022hierarchicalqlearning
+  doi: 10.1016/j.est.2021.103925
+  volume: '46'
+  article-number: '103925'
+  links:
+    paper: https://doi.org/10.1016/j.est.2021.103925
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:WF5omc3nYNoC
+    abstract: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
+  topics:
+  - hierarchical reinforcement learning
+  - Q-learning
+  - battery aging
+  - power allocation
+  note:
+    path: publications/hierarchical-q-learning/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Should a vehicle decide when to use its energy buffer separately from how much power to
+      draw?
+    summary: A vehicle controller can learn when to use an ultracapacitor separately from how much power
+      to assign it. An ultracapacitor stores and releases energy in short bursts. The controller keeps
+      separate estimates of the value of activating the device and the value of each power setting while
+      it is active. In the modeled driving cycles, the authors report 8% less battery capacity loss than
+      with the comparison methods.
+- id: passenger-load
+  title: A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger
+    load prediction
+  authors:
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Bin
+    family: Xu
+  - given: Xingyu
+    family: Zhou
+  - given: Jun
+    family: Hou
+  status: journal
+  year: 2022
+  venue: Journal of Energy Storage
+  citekey: shi2022passengerload
+  doi: 10.1016/j.est.2021.103749
+  volume: '45'
+  article-number: '103749'
+  links:
+    paper: https://doi.org/10.1016/j.est.2021.103749
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:eQOLeE2rZwMC
+    preprint: https://arxiv.org/abs/2010.15239v2
+  arxiv: '2010.15239'
+  arxiv_doi: 10.48550/arXiv.2010.15239
+  primary_class: eess.SY
+  versions:
+    v1: '2020-10-28'
+    v2: '2023-02-07'
+  topics:
+  - passenger load
+  - electric city buses
+  - energy management
+  - dynamic programming
+  - cloud computing
+  note:
+    path: publications/passenger-load/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: What can a bus do differently if it knows how many passengers will board?
+    summary: Predicting how many passengers will board a bus can change how much it costs to run the route.
+      The study uses the forecast to plan when the battery should supply power and when a supercapacitor,
+      a device that stores and releases energy quickly, should help. The bus follows a rule derived from
+      the plan as it travels.
+- id: ultracapacitor-q-learning
+  title: Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor
+    electric vehicle
+  authors:
+  - given: Bin
+    family: Xu
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Sixu
+    family: Li
+  - given: Huayi
+    family: Li
+  - given: Zhe
+    family: Wang
+  status: journal
+  year: 2021
+  venue: Energy
+  citekey: xu2021ultracapacitorqlearning
+  doi: 10.1016/j.energy.2021.120705
+  volume: '229'
+  article-number: '120705'
+  links:
+    paper: https://doi.org/10.1016/j.energy.2021.120705
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:2osOgNQ5qMEC
+    preprint: https://arxiv.org/abs/2010.14115v1
+  arxiv: '2010.14115'
+  arxiv_doi: 10.48550/arXiv.2010.14115
+  primary_class: eess.SY
+  versions:
+    v1: '2020-10-27'
+  topics:
+  - ultracapacitors
+  - electric vehicle range
+  - Q-learning
+  - battery degradation
+  note:
+    path: publications/ultracapacitor-q-learning/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: How much of a range or lifetime gain comes from the controller and how much from adding
+      a power buffer?
+    summary: An ultracapacitor can handle brief demands for power that would otherwise fall on the battery.
+      The controller learns how to share power by observing the effects of its choices on energy use and
+      battery wear. The study compares that combination of hardware and software with a vehicle without
+      an ultracapacitor. Across the learning and validation cycles, the equipped vehicle showed 13% to
+      20% slower battery degradation and 1.5% to 2% greater range.
+- id: warm-start
+  title: Learning Time Reduction Using Warm-Start Methods for a Reinforcement Learning-Based Supervisory
+    Control in Hybrid Electric Vehicle Applications
+  authors:
+  - given: Bin
+    family: Xu
+  - given: Jun
+    family: Hou
+  - given: Junzhe
+    family: Shi
+    orcid: 0000-0003-2337-231X
+  - given: Huayi
+    family: Li
+  - given: Dhruvang
+    family: Rathod
+  - given: Zhe
+    family: Wang
+  - given: Zoran
+    family: Filipi
+  status: journal
+  year: 2021
+  venue: IEEE Transactions on Transportation Electrification
+  citekey: xu2021warmstart
+  doi: 10.1109/tte.2020.3019009
+  volume: '7'
+  issue: '2'
+  page: 626-635
+  links:
+    paper: https://doi.org/10.1109/tte.2020.3019009
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:9yKSN-GCB0IC
+    preprint: https://arxiv.org/abs/2010.14575v1
+  arxiv: '2010.14575'
+  arxiv_doi: 10.48550/arXiv.2010.14575
+  primary_class: cs.RO
+  versions:
+    v1: '2020-10-27'
+  topics:
+  - reinforcement learning
+  - warm start
+  - supervisory control
+  - hybrid vehicles
+  note:
+    path: publications/warm-start/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: Can an existing hybrid vehicle controller give a learning algorithm a useful head start?
+    summary: Starting from an existing controller’s power choices can reduce the training a hybrid vehicle
+      needs to reach a fuel economy target. In the reported driving cycle, the learner reached 59 miles
+      per gallon after 250 iterations with this starting information. Starting without it took 800 iterations.
+      The reported 68.8% reduction measures how many learning iterations it took to reach the same fuel
+      economy target.
+- id: electrode-disintegration
+  title: Disintegration of Meatball Electrodes for LiNi x Mn y Co z O2 Cathode Materials
+  authors:
+  - given: R.
+    family: Xu
+  - given: L. S.
+    family: de Vasconcelos
+  - given: J.
+    family: Shi
+  - given: J.
+    family: Li
+  - given: K.
+    family: Zhao
+  status: journal
+  year: 2018
+  venue: Experimental Mechanics
+  citekey: xu2018electrodedisintegration
+  doi: 10.1007/s11340-017-0292-0
+  volume: '58'
+  issue: '4'
+  page: 549-559
+  links:
+    paper: https://doi.org/10.1007/s11340-017-0292-0
+    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:u5HHmVD_uO8C
+    abstract: https://doi.org/10.1007/s11340-017-0292-0
+  topics:
+  - cathode mechanics
+  - particle fracture
+  - lithium-ion batteries
+  - electrode connectivity
+  note:
+    path: publications/electrode-disintegration/README.md
+    reviewed_on: '2026-12-14'
+    paper_version: journal record
+    question: What breaks inside a cathode particle as a battery cycles?
+    summary: A particle in a battery’s positive electrode can lose electrical contact within its own structure.
+      By following the same regions under a microscope during repeated charging and discharging, the study
+      identified gaps opening between the smaller grains that make up the particle. Losing those contacts
+      can interrupt the paths that carry current and raise the cell’s impedance, a measure of how much
+      it opposes a varying current.

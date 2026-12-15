@@ -1,0 +1,38 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: A cell-level inverter controls how individual cells contribute to pack output. The controller uses
+    estimates of charge and health to route energy subject to cell limits. The authors evaluated the rule with
+    two different mathematical descriptions of aging and a vehicle charge and discharge profile.
+  scope: The hardware must allow cell-level control, and the controller needs estimates of individual cell health
+    and charge.
+  source: https://doi.org/10.1109/tte.2026.3725087
+  version: Journal abstract, IEEE Transactions on Transportation Electrification (2026)
+  locator: Abstract, charging and discharging rules
+- id: E2
+  kind: reported result
+  statement: In the reference simulations, health estimates had zero-mean noise with a standard deviation of two
+    percentage points. The reported lifetime gains were 13.0% for lithium iron phosphate and 8.9% for lithium
+    manganese oxide.
+  scope: The controller shares the load using estimates of charge and health. The researchers use the aging models
+    to estimate how those decisions affect battery life. The authors report that the controller maintained usable
+    energy in the reference case.
+  source: https://doi.org/10.1109/tte.2026.3725087
+  version: Journal abstract, IEEE Transactions on Transportation Electrification (2026)
+  locator: Abstract, reference case with health estimation noise
+- id: E3
+  kind: reported simulation
+  statement: The preprint reports 7% to 38% longer pack life than charge-only balancing across the parameter settings
+    it studied.
+  scope: Fourteen simulation settings in the April preprint.
+  source: https://arxiv.org/abs/2604.06681v1
+  version: arXiv 2604.06681v1
+  locator: Abstract and the long-term aging comparison
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and the available OpenAlex citation record
+  citation_index: https://api.openalex.org/works?filter=cites:W7203675772
+  comparison: Lifetime gains at the stated level of noise in cell health estimates
+  evidence_identified: Original reference simulations
+  direct_replications_identified: []

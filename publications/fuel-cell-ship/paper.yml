@@ -1,0 +1,39 @@
+id: fuel-cell-ship
+title: Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Shida
+  family: Jiang
+- given: Ulf Jakob Flø
+  family: Aarsnes
+- given: Dagfinn
+  family: Nærheim
+- given: Scott
+  family: Moura
+status: conference
+year: 2024
+venue: 2024 European Control Conference (ECC)
+citekey: shi2024fuelcellship
+doi: 10.23919/ecc64448.2024.10591110
+page: 192-199
+links:
+  paper: https://doi.org/10.23919/ecc64448.2024.10591110
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:0EnyYjriUFMC
+  proceedings: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
+  laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html
+topics:
+- marine propulsion
+- fuel cells
+- power scheduling
+- multiple time scales
+note:
+  path: publications/fuel-cell-ship/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: proceedings version
+  question: How frequently should a ship revise its power schedule?
+  summary: A ship’s power demand changes faster than some of the decisions needed to meet it. Using two
+    months of recorded demand from a container ship, the study compares how often a hybrid system should
+    revise its fuel cell and battery schedule. The results let a planner weigh the time needed to compute
+    a schedule against how close its operating cost comes to the optimum.

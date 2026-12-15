@@ -1,0 +1,14 @@
+events:
+- date: '2020-12-09'
+  type: preprint-v1
+  description: The authors posted the first arXiv version.
+  source: https://arxiv.org/abs/2012.05352v1
+- date: 2022-05
+  type: issue
+  description: The paper appears in Journal of Energy Storage.
+  source: https://doi.org/10.1016/j.est.2022.104132
+- type: related-work
+  date: '2023'
+  description: The companion study addresses a related question. Electric fleet charging management considering
+    battery degradation and nonlinear charging profile.
+  source: https://doi.org/10.1016/j.energy.2023.129094

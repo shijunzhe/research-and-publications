@@ -1,0 +1,43 @@
+id: online-lfp-estimation
+title: Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter
+  Estimation and Deep Neural Networks
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Dylan
+  family: Kato
+- given: Shida
+  family: Jiang
+- given: Chitra
+  family: Dangwal
+- given: Scott
+  family: Moura
+status: conference
+year: 2023
+venue: IFAC-PapersOnLine
+citekey: shi2023onlinelfpestimation
+doi: 10.1016/j.ifacol.2023.12.012
+volume: '56'
+issue: '3'
+page: 127-132
+links:
+  paper: https://doi.org/10.1016/j.ifacol.2023.12.012
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Se3iqnhoufwC
+  laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html
+  proceedings_series: https://ifac-control.org/publications/what-is-ifac-papersonline/
+topics:
+- lithium iron phosphate
+- current sensor bias
+- online parameter estimation
+- neural networks
+note:
+  path: publications/online-lfp-estimation/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: conference proceedings
+  question: How can a charge estimator cope with a current sensor that is consistently wrong?
+  summary: A small, persistent error in a current sensor can grow into a large error in the charge
+    remaining in a lithium iron phosphate cell. The method updates the cell model as measurements arrive.
+    A neural network uses the updated information to estimate charge, and a filter combines estimates
+    over time according to their uncertainty. This gives the estimator a way to follow changes in the
+    cell even when the voltage varies little.

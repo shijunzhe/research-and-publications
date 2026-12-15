@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The design uses an adaptive rule to handle uncertain vehicle parameters. A nonlinear correction based
+    on the hyperbolic sine function draws the tracking behavior toward a prescribed relation, with a stronger response
+    to larger deviations.
+  scope: The selected envelope must be feasible for the initial error and vehicle dynamics. The theoretical conditions
+    apply to the modeled class of disturbances.
+  source: https://doi.org/10.1177/09544070251387214
+  version: 'Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering, 2026'
+  locator: Abstract, adaptive guidance design
+- id: E2
+  kind: reported result
+  statement: In the coupled CarSim and Simulink simulations, preview tracking error settled in about two seconds.
+    The authors report reductions of up to 66% in peak lateral deviation during sharp lane changes relative to the
+    comparison controllers.
+  scope: Preview tracking measures error relative to a point ahead. Peak lateral deviation measures the largest
+    sideways departure during the maneuver.
+  source: https://doi.org/10.1177/09544070251387214
+  version: 'Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering, 2026'
+  locator: Abstract, CarSim and Simulink validation
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 4 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4415847385
+  comparison: Peak lateral deviation in the simulated lane change
+  evidence_identified: Original lane change simulation
+  direct_replications_identified: []

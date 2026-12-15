@@ -1,0 +1,10 @@
+events:
+- date: '2025-06-20'
+  type: online
+  description: The Royal Society of Chemistry first published the article online.
+  source: https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g
+- type: citation
+  date: '2025'
+  description: 'OpenAlex lists this work as a citation. Towards real-world battery health intelligence: A review
+    of machine learning advances and challenges in SOH estimation.'
+  source: https://doi.org/10.1016/j.etran.2025.100509

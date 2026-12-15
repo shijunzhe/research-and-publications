@@ -1,0 +1,10 @@
+events:
+- date: '2023'
+  type: issue
+  description: The conference paper appears in IFAC-PapersOnLine, volume 56, issue 3, pages 127 to 132.
+  source: https://doi.org/10.1016/j.ifacol.2023.12.012
+- type: related-work
+  date: '2026'
+  description: The companion study addresses a related question. An adaptive estimation approach based
+    on fisher information to overcome the flat voltage plateau challenges of SOC estimation in LFP batteries.
+  source: https://doi.org/10.1016/j.egyai.2026.100693

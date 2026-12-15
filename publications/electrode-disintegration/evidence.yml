@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The microscopy follows regions over time. A finite element model divides a larger particle into small
+    regions to estimate lithium concentration and stress. A fracture model lets interfaces progressively lose their
+    ability to carry load.
+  scope: The comparison depends on the material, particle structure and cycling protocol. The fracture analysis
+    depends on the assumed mechanical properties of the interfaces.
+  source: https://doi.org/10.1007/s11340-017-0292-0
+  version: Experimental Mechanics, 2018
+  locator: Abstract, marked regions and particle modeling
+- id: E2
+  kind: reported result
+  statement: The authors identify separation of primary particles as a major source of damage and connect lost conducting
+    paths to increased impedance, the opposition to varying current. Under the tested conditions, slower charging
+    produced more structural damage, with comparatively weak sensitivity to the cycling voltage window.
+  scope: The charging-rate comparison tracks structural damage in the tested cathodes. To connect that damage
+    to driving range, measure how much usable energy the cell delivers after cycling.
+  source: https://doi.org/10.1007/s11340-017-0292-0
+  version: Experimental Mechanics, 2018
+  locator: Abstract, interface separation, charging rate and voltage window
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W2612289457
+  comparison: Particle separation for the same electrode chemistry and cycling window
+  evidence_identified: Original microscopy study
+  direct_replications_identified: []

@@ -1,0 +1,37 @@
+id: fractional-battery-model
+title: Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries in Electric
+  Vehicles
+authors:
+- given: Manashita
+  family: Borah
+- given: Shida
+  family: Jiang
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Scott
+  family: Moura
+status: conference
+year: 2024
+venue: 2024 American Control Conference (ACC)
+citekey: borah2024fractionalbatterymodel
+doi: 10.23919/acc60939.2024.10644590
+page: 1429-1434
+links:
+  paper: https://doi.org/10.23919/acc60939.2024.10644590
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:MXK_kJrjxJIC
+topics:
+- fractional dynamics
+- battery modeling
+- terminal voltage
+- physics-informed learning
+note:
+  path: publications/fractional-battery-model/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: proceedings version
+  question: What information about past current should a battery voltage model remember?
+  summary: A battery’s voltage depends on its recent current history as well as the load it carries now.
+    The physical model tracks the effects of past current. A neural network learns to predict the part of
+    the voltage response that the physical model leaves unexplained. In the reported tests on lithium
+    iron phosphate cells, the combined model predicted voltage more accurately and required less
+    computation than the models used for comparison.

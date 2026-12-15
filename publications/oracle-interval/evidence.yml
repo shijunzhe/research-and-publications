@@ -1,0 +1,29 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The model compares a calibrated decision maker with people who overweight observations, experience
+    a higher cost of waiting or attach a higher cost to failure. Each can act, give up or wait for a noisy observation.
+    A simulated agent can hand over at its own stopping point. The reviewer may continue checking voluntarily or
+    face a requirement for additional evidence before acting.
+  scope: The state starts with equal prior probabilities. The published model assigns costs to observations, rewards
+    to success and losses to failure. The person’s perceived costs can differ from the material payoff.
+  source: https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/README.md
+  version: Project description and saved records for V1.0.1
+  locator: README, The model in one paragraph
+- id: E2
+  kind: archived model outputs
+  statement: For an equally weighted mix of the four modeled decision makers and an agent that weights evidence
+    correctly, the saved results for Table 4 report an avoidable-action rate of 0.0019725 with optional checks
+    and 0.0010125 with required checks. The corresponding average payoffs are 4.68231875 and 4.313405 in the model’s
+    payoff units.
+  scope: An avoidable action means acting in the bad state. A failure describes the outcome of an action, and
+    the model allows failure in either state.
+  source: https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/results/table4_agent_gamma.csv
+  version: Project description and saved records for V1.0.1
+  locator: results/table4_agent_gamma.csv, rows A and C at agent_gamma 1.0
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Software release and its published tables
+  comparison: Outcomes under optional and required checks
+  evidence_identified: Archived simulation outputs, Table 4

@@ -1,0 +1,48 @@
+id: visual-set-reporting
+title: 'From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models'
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Yuan
+  family: Gan
+- given: Shida
+  family: Jiang
+status: preprint
+year: 2026
+venue: arXiv
+citekey: shi2026visualsetreporting
+links:
+  paper: https://arxiv.org/abs/2610.25503
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:7PzlFSSx8tAC
+  code: https://github.com/shijunzhe/vlm-set-reporting/tree/d550dcf8e03652d7c2cd099c5a02dc82007fff25
+  preprint: https://arxiv.org/abs/2610.25503v1
+  html: https://arxiv.org/html/2610.25503v1
+  illustration: https://arxiv.org/html/2610.25503v1#S7.F3
+  comparison: https://arxiv.org/html/2610.25503v1#S7.T8
+arxiv: '2610.25503'
+arxiv_doi: 10.48550/arXiv.2610.25503
+primary_class: cs.CV
+versions:
+  v1: '2026-10-18'
+submission_status: not submitted
+topics:
+- visual counting
+- vision-language models
+- object localization
+- set prediction
+- screen interaction
+- visual reasoning
+- AI reliability
+- model evaluation
+note:
+  path: publications/visual-set-reporting/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: v1
+  question: How can a model list every shape correctly and still give the wrong count?
+  summary: A vision-language model can locate every object in an image and still give the wrong count. In
+    a saved reply, GPT-6.1 listed all 173 shapes correctly, but its counts for the different shapes added
+    up to 188. Counting the entries in that same reply recovered the correct answer without another model
+    call.
+search_aliases:
+- FSR

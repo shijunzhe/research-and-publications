@@ -1,0 +1,35 @@
+id: electric-trip-time
+title: The Nature and Strategy of Minimizing the Total Travel Time for Long-Distance Driving of an EV
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Teng
+  family: Zeng
+- given: Scott
+  family: Moura
+status: journal
+year: 2024
+venue: IEEE Transactions on Transportation Electrification
+citekey: shi2024electrictriptime
+doi: 10.1109/tte.2024.3365009
+volume: '10'
+issue: '4'
+page: 9761-9776
+links:
+  paper: https://doi.org/10.1109/tte.2024.3365009
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UebtZRa9Y70C
+topics:
+- electric vehicles
+- trip planning
+- charging time
+- route optimization
+note:
+  path: publications/electric-trip-time/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Why might a longer route get an electric vehicle to its destination sooner?
+  summary: A longer drive can lead to an earlier arrival if it takes an electric vehicle to a faster
+    charger. The planner chooses a route and charging stops together, using the energy each road segment
+    requires and the time needed to recharge. In the cross-country case study, the simulated itinerary
+    took less time than the real trip used for comparison.

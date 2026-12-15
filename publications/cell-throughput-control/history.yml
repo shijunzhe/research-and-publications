@@ -1,0 +1,15 @@
+events:
+- date: '2026-04-08'
+  type: preprint-v1
+  description: The arXiv title for v1 is “Model-Agnostic Energy Throughput Control for Range and Lifetime Extension
+    of Electric Vehicles via Cell-Level Inverters”.
+  source: https://arxiv.org/abs/2604.06681v1
+- date: '2026'
+  type: online
+  description: IEEE lists the paper in Early Access.
+  source: https://doi.org/10.1109/tte.2026.3725087
+- type: citation
+  date: '2026'
+  description: 'OpenAlex lists this work as a citation. Battery management systems for electric vehicle: Technologies,
+    challenges, and future research directions.'
+  source: https://doi.org/10.1016/j.nxener.2026.101072

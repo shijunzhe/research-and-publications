@@ -1,0 +1,28 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The authors replace nonlinear relationships with linear approximations. A mixed-integer linear program
+    assigns work and charging modes while tracking energy and capacity constraints. Its objective balances operating
+    income with electricity and aging costs.
+  scope: The scheduler needs job windows, available connectors, starting charge, battery condition and estimates
+    of charging and aging costs.
+  source: https://doi.org/10.1016/j.energy.2023.129094
+  version: Energy, 2023
+  locator: Abstract, linear approximations and scheduling objective
+- id: E2
+  kind: reported result
+  statement: The numerical case study shows how battery health affects fleet operation and how the choice between
+    normal and fast charging enters the profit calculation.
+  scope: A higher charging rate improves the fleet objective only when the value of the released time justifies
+    the associated costs.
+  source: https://doi.org/10.1016/j.energy.2023.129094
+  version: Energy, 2023
+  locator: Abstract, numerical fleet case and managerial insights
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4386700242
+  comparison: Charging schedule with the same jobs and connector availability
+  evidence_identified: Original numerical case study
+  direct_replications_identified: []

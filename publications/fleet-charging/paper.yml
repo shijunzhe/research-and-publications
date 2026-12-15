@@ -1,0 +1,35 @@
+id: fleet-charging
+title: Electric fleet charging management considering battery degradation and nonlinear charging profile
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Teng
+  family: Zeng
+- given: Scott
+  family: Moura
+status: journal
+year: 2023
+venue: Energy
+citekey: shi2023fleetcharging
+doi: 10.1016/j.energy.2023.129094
+volume: '283'
+article-number: '129094'
+links:
+  paper: https://doi.org/10.1016/j.energy.2023.129094
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:LkGwnXOMwfcC
+topics:
+- fleet scheduling
+- battery aging
+- nonlinear charging
+- electric robots
+note:
+  path: publications/fleet-charging/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: When is a fast charge worth the wear it adds to a fleet battery?
+  summary: Fast charging can free a vehicle for another job. The value of that job determines how much
+    additional battery wear and electricity cost the operator can justify. The study schedules work and
+    charging together, accounting for how charging slows as a battery fills. Its fleet case shows how
+    battery condition enters the choice between normal and fast charging and how that choice affects
+    operating profit.

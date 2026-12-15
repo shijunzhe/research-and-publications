@@ -1,0 +1,9 @@
+events:
+- date: '2024-02-09'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4391697100
+- date: 2024-12
+  type: issue
+  description: The paper appears in IEEE Transactions on Transportation Electrification.
+  source: https://doi.org/10.1109/tte.2024.3365009

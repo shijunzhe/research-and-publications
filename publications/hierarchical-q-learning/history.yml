@@ -1,0 +1,14 @@
+events:
+- date: '2022-01-05'
+  type: metadata
+  description: OpenAlex gives this date for the journal record.
+  source: https://openalex.org/W4205554167
+- date: 2022-02
+  type: issue
+  description: The paper appears in Journal of Energy Storage.
+  source: https://doi.org/10.1016/j.est.2021.103925
+- type: citation
+  date: '2024'
+  description: 'OpenAlex lists this work as a citation. Reinforcement Learning-Based Energy Management for Hybrid
+    Power Systems: State-of-the-Art Survey, Review, and Perspectives.'
+  source: https://doi.org/10.1186/s10033-024-01026-4

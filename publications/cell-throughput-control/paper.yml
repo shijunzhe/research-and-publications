@@ -1,0 +1,49 @@
+id: cell-throughput-control
+title: Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime Extension
+  via Cell-Level Inverters
+authors:
+- given: Shida
+  family: Jiang
+- given: Shengyu
+  family: Tao
+- given: Vincent
+  family: Molina
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+- given: Scott
+  family: Moura
+status: journal
+year: 2026
+venue: IEEE Transactions on Transportation Electrification
+citekey: jiang2026cellthroughputcontrol
+doi: 10.1109/tte.2026.3725087
+publication_stage: Early Access
+links:
+  paper: https://doi.org/10.1109/tte.2026.3725087
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:QIV2ME_5wuYC
+  code: https://github.com/Shida-Jiang/Model-Agnostic-Control-for-EV-Range-and-Lifetime-Extension
+  preprint: https://arxiv.org/abs/2604.06681v1
+  html: https://arxiv.org/html/2604.06681v1
+  journal_abstract: https://openalex.org/W7203675772
+arxiv: '2604.06681'
+arxiv_doi: 10.48550/arXiv.2604.06681
+primary_class: eess.SY
+versions:
+  v1: '2026-04-08'
+topics:
+- cell-level inverters
+- battery lifetime
+- energy throughput
+- usable capacity
+note:
+  path: publications/cell-throughput-control/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: Why let neighboring battery cells reach different charge levels?
+  summary: The first cell to reach its discharge limit can end a trip while other cells still hold
+    energy. The controller lets healthier cells supply more of the load while keeping usable energy
+    available for the trip. In the journal article’s reference simulations, battery life increased by
+    13.0% for lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. These simulations
+    used health estimates with random errors centered on zero and a standard deviation of two percentage
+    points.

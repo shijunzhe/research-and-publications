@@ -1,0 +1,31 @@
+claims:
+- id: E1
+  kind: documented method
+  statement: The scheduler uses discrete choices for stack operation and continuous choices for power.
+    A mixed-integer quadratic program combines these with a curved cost function. Dynamic programming,
+    which explores sequences of decisions over time, supplies a separate comparison for solution quality
+    and speed.
+  scope: Separate control requires individual commands and credible fuel and degradation cost models.
+    The comparison must preserve the same load and battery constraints.
+  source: https://arxiv.org/abs/2310.13208v2
+  version: arXiv 2310.13208v2
+  locator: Abstract, independent stack decisions
+- id: E2
+  kind: reported result
+  statement: For the same demand in the reported case, controlling each stack separately reduced total
+    cost by 64.68% and hydrogen use by 22% relative to controlling the stacks together. Total cost includes
+    hydrogen, battery aging and losses associated with idling and changes in stack load.
+  scope: The 64.68% comparison concerns control authority. The comparison with dynamic programming concerns
+    computation, a different decision for the system designer.
+  source: https://arxiv.org/pdf/2310.13208v2#page=12
+  version: arXiv 2310.13208v2
+  locator: Abstract for both reductions and page 12, Table 6 and accompanying text for the independent
+    and collective control costs
+
+independent_validation:
+  date: '2026-12-13'
+  sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex
+  citation_index: https://api.openalex.org/works?filter=cites:W4411460558
+  comparison: Operating cost and hydrogen use on the same demand trace
+  evidence_identified: Original scheduling comparison
+  direct_replications_identified: []

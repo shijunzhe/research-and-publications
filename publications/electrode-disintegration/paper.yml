@@ -1,0 +1,40 @@
+id: electrode-disintegration
+title: Disintegration of Meatball Electrodes for LiNi x Mn y Co z O2 Cathode Materials
+authors:
+- given: R.
+  family: Xu
+- given: L. S.
+  family: de Vasconcelos
+- given: J.
+  family: Shi
+- given: J.
+  family: Li
+- given: K.
+  family: Zhao
+status: journal
+year: 2018
+venue: Experimental Mechanics
+citekey: xu2018electrodedisintegration
+doi: 10.1007/s11340-017-0292-0
+volume: '58'
+issue: '4'
+page: 549-559
+links:
+  paper: https://doi.org/10.1007/s11340-017-0292-0
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:u5HHmVD_uO8C
+  abstract: https://doi.org/10.1007/s11340-017-0292-0
+topics:
+- cathode mechanics
+- particle fracture
+- lithium-ion batteries
+- electrode connectivity
+note:
+  path: publications/electrode-disintegration/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: journal record
+  question: What breaks inside a cathode particle as a battery cycles?
+  summary: A particle in a battery’s positive electrode can lose electrical contact within its own
+    structure. By following the same regions under a microscope during repeated charging and discharging,
+    the study identified gaps opening between the smaller grains that make up the particle. Losing those
+    contacts can interrupt the paths that carry current and raise the cell’s impedance, a measure of how
+    much it opposes a varying current.

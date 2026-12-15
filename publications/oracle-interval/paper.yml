@@ -1,0 +1,37 @@
+id: oracle-interval
+title: 'oracle-interval: a sequential-decision model of waiting, verdicts and hand-off from an AI agent'
+authors:
+- given: Junzhe
+  family: Shi
+  orcid: 0000-0003-2337-231X
+status: software
+year: 2026
+venue: Zenodo
+citekey: shi2026oracleinterval
+collection: supplement
+version: V1.0.1
+related_title: 'Waiting, judgment, and responsibility: lessons from divination for human oversight of
+  irreversible decisions'
+doi: 10.5281/zenodo.22967587
+links:
+  paper: https://doi.org/10.5281/zenodo.22967587
+  scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:L8Ckcad2t8MC
+  source: https://github.com/shijunzhe/oracle-interval
+  code: https://github.com/shijunzhe/oracle-interval
+related_byline: J Shi, Y Gan, S Wang, Y Hao (Google Scholar)
+topics:
+- human oversight
+- sequential decisions
+- evidence collection
+- handoff
+- irreversible choices
+note:
+  path: publications/oracle-interval/README.md
+  reviewed_on: '2026-12-14'
+  paper_version: V1.0.1
+  question: What can a person still change after an automated agent hands over a decision?
+  summary: A person reviewing an artificial intelligence (AI) agent’s decision may still be able to
+    collect evidence after the agent stops. This software models the reviewer’s choice to act, abandon
+    the action or keep checking. In a saved simulation, the agent weighed the evidence correctly and each
+    of four types of decision maker had equal weight. Requiring extra checks reduced avoidable actions
+    and lowered the average payoff compared with letting the reviewer choose whether to check.
