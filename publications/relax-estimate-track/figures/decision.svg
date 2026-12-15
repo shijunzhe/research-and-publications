@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">A pause in current gives the estimator a reference for tracking charge when current starts flowing again.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. A brief zero-current interval. Estimate charge and health at rest. Track charge after current resumes.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The estimator uses a pause in charging to estimate charge and health, then tracks charge as current resumes.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

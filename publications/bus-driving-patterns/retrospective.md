@@ -1,8 +1,8 @@
 # Revisiting Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition
 
-## 2026-12-14
+## 2026-12-15
 
-[Journal abstract, cost of power sharing](https://doi.org/10.1016/j.energy.2021.122752) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1016/j.energy.2021.122752) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,10 @@ Detailed trip planning can use future demand to choose how to share power. A bus
 
 ### Lessons Learned
 
-The value of recognizing a driving pattern lies in the power decision it changes. If two patterns call for the same split between the battery and the supercapacitor, confusing them may have little effect on cost. The comparison with a fixed rule captures what recognition and rule selection achieve together.
+For a bus that already recognizes driving patterns from recent motion, I want to know how much a forecast adds. In the [simulation on page 8](https://doi.org/10.1016/j.energy.2021.122752), adding a forecast reduced the cost of electricity and battery wear by 6.81% relative to local recognition. The 13.89% reduction compares the forecast controller with a fixed rule. An operator can choose the comparison that matches the equipment on the bus.
 
 ### What I Would Do Differently Today
 
-To decide whether to improve the recognizer or the rules, a comparison could select from the same rules twice. One selection would use recent driving history and the other would use the pattern identified from the recorded trip. The cost difference would show how much is at stake in choosing the right rule on time.
+I would keep the available control rules fixed and vary how far ahead a forecast looks and how long ago it arrived. When the bus moves from steady travel to frequent stops, I would compare the costs of the rules selected with fresh and older forecasts.
 
 [Return to the guide](README.md#authors-retrospective)

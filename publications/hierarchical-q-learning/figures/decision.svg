@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">The controller first decides whether to use the energy buffer and then chooses how much power it should supply or absorb.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Demand and storage state. Decide whether to engage the buffer. Choose its power when active.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The controller decides whether to use the ultracapacitor and then selects its power level when it is active.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">
@@ -9,7 +9,7 @@
 <text x="61" y="65" font-size="25" fill="#162e38">Demand and storage state</text>
 <circle cx="32" cy="170" r="11" fill="#19665d"/>
 <text x="61" y="148" fill="#1b645c" font-size="20" font-weight="bold">DECISION</text>
-<text x="61" y="180" font-size="25" fill="#162e38">Decide whether to engage the buffer</text>
+<text x="61" y="180" font-size="25" fill="#162e38">Decide whether to use the ultracapacitor</text>
 <circle cx="32" cy="285" r="11" fill="#19665d"/>
 <text x="61" y="263" fill="#1b645c" font-size="20" font-weight="bold">OUTCOME</text>
 <text x="61" y="295" font-size="25" fill="#162e38">Choose its power when active</text>

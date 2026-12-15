@@ -1,14 +1,13 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The list-first protocol asks for one class and position per object before requesting totals.
-    The decoder accepts declared names, maps allowed synonyms and counts records by class. The evaluation
-    pairs predictions and labels one to one. For a screen click, the system instead groups candidate points,
-    chooses a representative for each group and selects a final point. When the list fails the checks
-    in Section 5, the counting procedure can fall back to the stated counts.
-  scope: For the opening example, the evaluator accepts a match within 20 image pixels of a target of
-    the same class. The reply uses a coordinate scale from 0 to 1000 on each axis. A rotated square remains
-    a square.
+  statement: The list-first protocol asks for one class and position per object before requesting totals. The
+    decoder accepts declared names, maps allowed synonyms and counts records by class. The evaluation pairs
+    predictions and labels one to one. For a screen click, the system instead groups candidate points, chooses
+    a representative for each group and selects a final point. When the list fails the checks in Section 5,
+    the counting procedure can fall back to the stated counts.
+  scope: For the opening example, the evaluator accepts a match within 20 image pixels of a target of the same
+    class. The reply uses a coordinate scale from 0 to 1000 on each axis. A rotated square remains a square.
   source: https://arxiv.org/html/2610.25503v1
   version: arXiv 2610.25503v1
   locator: Section 5 and Propositions 1 to 4
@@ -16,44 +15,59 @@ claims:
   kind: reported result
   statement: On 50 dense synthetic images with five classes, counting the records in the same reply reduced
     per-class count error by 71% to 84% for GPT-6.1 and Claude Sonnet 5.5. The complete single-call procedure
-    also changed the instructions and how records were accepted. Compared with asking for counts first,
-    that procedure reduced per-class count error by 85.2% for GPT-6.1 and 98.8% for Claude Sonnet 5.5.
-  scope: These are relative reductions in error by class. The first comparison holds the reply fixed.
-    The second comparison changes the request and the processing rule.
+    also changed the instructions and how records were accepted. Compared with asking for counts first, that
+    procedure reduced per-class count error by 85.2% for GPT-6.1 and 98.8% for Claude Sonnet 5.5.
+  scope: These are relative reductions in error by class. The first comparison holds the reply fixed. The second
+    comparison changes the request and the processing rule.
   source: https://arxiv.org/html/2610.25503v1#S7.T8
   version: arXiv 2610.25503v1
   locator: Section 7.2 and Table 8, same-response readout and full protocol on dense synthetic scenes
 - id: E3
   kind: mathematical result
-  statement: The paper gives an exact test for deleting detections. With equal costs for false reports
-    and missed targets, deleting records improves the set precisely when the matches lost are fewer than
-    half the reduction in scored records. The matching must be evaluated again because another record
-    may take over a match. If locations are also averaged, Proposition 3 separates that movement from
-    the effect of selection.
+  statement: The paper gives an exact test for deleting detections. With equal costs for false reports and
+    missed targets, deleting records improves the set precisely when the matches lost are fewer than half the
+    reduction in scored records. The matching must be evaluated again because another record may take over
+    a match. If locations are also averaged, Proposition 3 separates that movement from the effect of selection.
   scope: Equal costs and fixed geometric matching rules for the threshold example.
   source: https://arxiv.org/html/2610.25503v1
   version: arXiv 2610.25503v1
   locator: Propositions 1, 2 and 3
 - id: E4
   kind: saved response
-  statement: Image 028 contains 173 shapes. All 173 records matched different labeled shapes, while the
-    stated class totals added up to 188.
-  scope: The one-to-one matches establish coverage in this particular image. The aggregate evaluation
-    uses 50 images.
+  statement: Image 028 contains 173 shapes. All 173 records matched different labeled shapes, while the stated
+    class totals added up to 188.
+  scope: The one-to-one matches establish coverage in this particular image. The aggregate evaluation uses
+    50 images.
   source: https://arxiv.org/html/2610.25503v1#S7.F3
   version: arXiv 2610.25503v1
   locator: Figure 3, panels a to c, and the saved evaluation for dense image 028
 - id: E5
   kind: reported result
   statement: On 600 screen targets in the ScreenSpot-Pro benchmark, combining candidates from three models
-    gave a miss rate of 9.33%. The reported miss rates were 13.67% for two-stage zoom with GPT-6.1 and
-    12.67% for a vote over three zoom attempts. Here a miss means the final click falls outside the target
-    region.
+    gave a miss rate of 9.33%. The reported miss rates were 13.67% for two-stage zoom with GPT-6.1 and 12.67%
+    for a vote over three zoom attempts. Here a miss means the final click falls outside the target region.
   scope: ScreenSpot-Pro, 600 targets. This comparison evaluates the final click.
   source: https://arxiv.org/html/2610.25503v1#S7.SS7
   version: arXiv 2610.25503v1
   locator: Section 7.7, 600-target screen evaluation and Figure 1c
-
+- id: E6
+  kind: documented method
+  statement: The document test scores the count for each kind of page element separately. It adds the absolute
+    differences between reported and reference counts across categories. If the list omits a table and adds
+    an extra paragraph, both mistakes contribute to the error even when the total is correct.
+  scope: The document comparison uses 50 DocLayNet pages, one response per page for each model and prompt condition,
+    and paired resampling of pages for the 95% intervals.
+  source: https://arxiv.org/pdf/2610.25503v1#page=9
+  version: arXiv preprint v1
+  locator: File page 9, Definition of per-type count error
+- id: E7
+  kind: reported result
+  statement: On document pages, the effect of counting listed elements instead of reading the written counts depended on the model. When the prompt asked for counts first, using the list reduced mean error for Claude Sonnet 5.5 and increased it for Gemini 3.8.
+  scope: The document comparison uses 50 DocLayNet pages, one response per page for each model and prompt condition,
+    and paired resampling of pages for the 95% intervals.
+  source: https://arxiv.org/pdf/2610.25503v1#page=26
+  version: arXiv preprint v1
+  locator: File page 26, Table 9, DocLayNet, same response columns
 independent_validation:
   date: '2026-12-13'
   sources_checked: Preprint and its related work

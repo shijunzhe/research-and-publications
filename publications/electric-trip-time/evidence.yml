@@ -1,23 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The planner processes route data, estimates energy consumption under different road conditions and
-    predicts charging time. A mixed-integer linear program chooses among discrete route options and continuous quantities
-    such as energy under linear constraints.
-  scope: The energy model, road constraints and station data must describe the actual vehicle and route.
+  statement: The planner divides a road route into segments and locates nearby charging stations. For each
+    stop it estimates the detour and the battery charge on arrival. Subtracting the time at the arrival charge
+    from the time at the departure charge on the cumulative charging curve gives the dwell time. A mixed-integer
+    linear program chooses speeds and stops together because driving faster can bring the next charge forward.
+  scope: Simulated New York to California route. The charging model comparison uses the same route partition,
+    about 30 miles per segment, and the high-speed scenario. The speed-limited run is separate.
   source: https://doi.org/10.1109/tte.2024.3365009
-  version: IEEE Transactions on Transportation Electrification, 2024
-  locator: Abstract, route and charging modules
+  version: Author manuscript of the road trip study
+  locator: File page 7, Figures 4 to 6 and the charging approximation in Figure 7 on page 10
 - id: E2
   kind: reported result
-  statement: The simulated itinerary in the cross-country case study had a shorter total time than the real-world
-    reference time used by the authors.
-  scope: The predicted trip time combines driving and charging along the proposed itinerary. The reference time
-    comes from the journey the authors used for comparison.
+  statement: In the high-speed simulation, using a charging curve that slows as the battery fills gave a trip
+    time of 37.61 hours. With charging power fixed at 159.9 kilowatts, the plan made fewer stops and took 40.43
+    hours.
+  scope: Simulated New York to California route. The charging model comparison uses the same route partition,
+    about 30 miles per segment, and the high-speed scenario. The speed-limited run is separate.
   source: https://doi.org/10.1109/tte.2024.3365009
-  version: IEEE Transactions on Transportation Electrification, 2024
-  locator: Abstract, cross-country simulation
-
+  version: Author manuscript of the road trip study
+  locator: File pages 13 to 14, Figures 12, 15 and 16 and the speed limits comparison
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

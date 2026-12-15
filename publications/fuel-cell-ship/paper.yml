@@ -21,7 +21,6 @@ page: 192-199
 links:
   paper: https://doi.org/10.23919/ecc64448.2024.10591110
   scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:0EnyYjriUFMC
-  proceedings: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
   laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html
 topics:
 - marine propulsion
@@ -30,10 +29,30 @@ topics:
 - multiple time scales
 note:
   path: publications/fuel-cell-ship/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: proceedings version
   question: How frequently should a ship revise its power schedule?
-  summary: A ship’s power demand changes faster than some of the decisions needed to meet it. Using two
-    months of recorded demand from a container ship, the study compares how often a hybrid system should
-    revise its fuel cell and battery schedule. The results let a planner weigh the time needed to compute
-    a schedule against how close its operating cost comes to the optimum.
+  summary: A ship’s battery can cover brief changes in demand while fuel cells supply steadier power. The
+    study uses two months of container ship data to choose how often a controller should revise fuel cell
+    commands. In the modeled test, increasing the interval from 10 to 100 seconds reduced computation time
+    to one tenth at a 0.24% increase in total cost.
+  citation_focus: The study compares how often to schedule fuel cell stacks and how the battery can cover
+    changes in ship demand between decisions.
+search_aliases:
+- multi time scale optimization
+- maritime energy management
+primary_research_area: optimization
+research_areas:
+- optimization
+- control
+methods:
+- Multi-time-scale scheduling
+- Power allocation
+research_problems:
+- Scheduling frequency
+- Fuel cell dispatch
+- Fuel and degradation costs
+application_domains:
+- Fuel cell systems
+- Marine propulsion
+- Energy management

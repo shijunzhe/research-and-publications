@@ -10,7 +10,7 @@ Journal article · Journal of Energy Storage · 2022
 
 [Publication record](https://doi.org/10.1016/j.est.2022.104132) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UeHWp8X0CEIC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://arxiv.org/pdf/2012.05352v1)
 
 ### Original Abstract
 
@@ -18,7 +18,7 @@ The [preprint abstract](https://arxiv.org/abs/2012.05352v1) describes the study 
 
 ### Author Summary
 
-A charger can deliver less current than a battery requests, and the battery can also draw less current by design as it fills. The method uses the charging stage to interpret the drop in current. It tracks the shortfall while the requested current is steady and learns how current tapers once the voltage is held constant. Compared with the traditional method in the study, the error rate for time remaining fell by 73.6% during constant-current charging and 84.4% during constant-voltage charging.
+A driver needs to know when a charging session will finish. Early in the session, the estimator learns how closely the charger follows the current request. Later, it anticipates the drop in current as the battery fills. In the constant-voltage test, the reported timing error fell from 17.534 minutes to 2.735 minutes.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ How can the algorithm learn what the charger delivers? How should it forecast th
 
 ### Keywords
 
-Search terms include electric vehicles, remaining charging time, charging current and voltage control.
+Charging time estimates improve when the model tracks the delivered current early in a session and predicts the current taper near the end.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [State Estimation and Uncertainty Quantification](../../research/estimation.md) · [Machine Learning and Deep Learning](../../research/machine-learning.md) |
+| Methods | [Radial basis function networks](../by-method.md#radial-basis-function-networks) · [Charging profile prediction](../by-method.md#charging-profile-prediction) |
+| Research problems | Remaining charging time estimation · Charging current prediction |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Battery systems](../by-application.md#battery-systems) |
+| Related terms | voltage control |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The algorithm treats charger delivery error and the changing current profile as 
 
 ## Scientific Contributions
 
-![Requested and delivered current. Identify the active charging stage. Predict the remaining time.](figures/decision.svg)
+![The estimator compares requested and delivered current, identifies the charging stage and predicts how many minutes remain.](figures/decision.svg)
 
 *Comparing the current a battery requests with the current it receives tells the predictor which charging stage to use.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +66,25 @@ Update the delivered share of requested current during the first stage. Predict 
 
 ### Methodology
 
-During constant-current charging, the algorithm updates its assessment of charger accuracy from incoming observations. During constant-voltage charging, a radial basis function network combines responses centered on similar operating points to estimate battery resistance and predict the current profile.
+While the requested current is steady, the estimator compares the current that reaches the battery with the current the vehicle requests. It begins with a historical estimate of this ratio and gives the current session more weight as the target approaches. Once voltage reaches its limit, the estimator uses a model of battery resistance to predict how the current will fall as the battery fills.
 
 ### Key Findings
 
-The paper reports improvements in its remaining-time error rate of 73.6% in the constant-current stage and 84.4% in the constant-voltage stage relative to the traditional method used in the study.
+The conventional estimate had a larger root mean square error during the constant-voltage test than during the constant-current test. In that test, predicting the falling current reduced the reported error from 17.534 minutes to 2.735 minutes.
+
+The authors compute the root mean square error by squaring each difference between estimated and observed time remaining, averaging those squares and taking the square root. This measure gives larger misses more weight and expresses the result in minutes.
+
+| Charging stage | Conventional error (minutes) | Proposed error (minutes) | Reported relative reduction |
+| --- | --- | --- | --- |
+| Constant current | 7.6288 | 2.0165 | 73.6% |
+| Constant voltage | 17.534 | 2.735 | 84.4% |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. Page numbers below refer to the [source file](https://arxiv.org/pdf/2012.05352v1) (arXiv manuscript v1).
 
-- [E1](https://arxiv.org/abs/2012.05352v1) · Abstract, constant-current and constant-voltage methods
-- [E2](https://arxiv.org/abs/2012.05352v1) · Abstract, stage-specific error comparisons
+- [E1](https://arxiv.org/pdf/2012.05352v1#page=5) · File page 5, Equation 4 and the current prediction in Figures 15 to 17 on pages 12 and 13
+- [E2](https://arxiv.org/pdf/2012.05352v1#page=10) · File pages 10 to 12, Equation 14, Figures 13 to 16 and the errors in minutes
 
 ## Understanding the Results
 
@@ -79,7 +94,7 @@ Filling a tank takes longer if the available flow is lower than promised. The fi
 
 ### Examples and Counterexamples
 
-The inputs include the current request and the delivered current. A persistent shortfall moves the estimated finish later. Once voltage is held constant, extending the last current reading straight to the finish can predict an early departure.
+Figure 15 shows the current falling as charging proceeds. A timer that projects the current rate forward predicts an early finish because later minutes deliver less charge. In Figure 16 the estimated time in the left panel falls below the observed time. The right panel shows how the predictions track the remaining time when the controller anticipates the taper.
 
 ### Assumptions
 
@@ -108,7 +123,7 @@ The 2023 paper [Electric fleet charging management considering battery degradati
 
 ### Independent Validation
 
-The charging study compares prediction errors during constant-current and constant-voltage charging. An independent test would record when each prediction was made and compare it with the same baseline within each charging stage. A fleet scheduler can then use the predicted duration to assign the next vehicle.
+The authors compared prediction errors during constant-current and constant-voltage charging. A fleet operator could check a new set of charging sessions by recording when each prediction was made and how many minutes remained until the vehicle finished charging. Comparing the same prediction method and baseline within each stage would show when the estimate helps schedule the next vehicle.
 
 [Sources reviewed on 13 December 2026](evidence.yml)
 
@@ -150,7 +165,7 @@ An arrival display can update its estimate when the charger reaches voltage cont
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Preprint abstract, charging stages](https://arxiv.org/abs/2012.05352v1)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv manuscript v1](https://arxiv.org/pdf/2012.05352v1)
 
 ### Original Motivation
 
@@ -158,11 +173,11 @@ A driver deciding when to return to a vehicle needs a finish time that stays use
 
 ### Lessons Learned
 
-The same fall in current calls for different predictions at different stages. Early in a session, comparing the requested and delivered current reveals how quickly the charger is meeting the request. Near the end, the finish time depends on how the current will continue to fall. The change in charging mode determines which evidence to use.
+An unexpectedly low current can mean that a charger is delivering less than requested or that the battery is approaching its voltage limit. I would first compare the current request with the current delivered. The [comparison of charging stages](https://arxiv.org/pdf/2012.05352v1#page=10) shows why the forecast needs to anticipate the drop in current as the battery approaches its voltage limit.
 
 ### What I Would Do Differently Today
 
-A driver might set a return time on arrival and revise it when charging begins to slow. Comparing the predicted finish at those moments with the actual finish would show when a driver could rely on the estimate and how much a later update would help.
+I would evaluate the forecast at the moment a driver has to decide whether to leave the car or wait. Alongside the error in minutes, I would record how often a predicted finish before a planned departure became a late finish.
 
 ## Future Directions
 
@@ -190,15 +205,13 @@ The source uses charging profiles split into constant-current and constant-volta
 
 ### Reproduction Instructions
 
-Identify the stage transition and the target charge in the source. Compare the proposed and traditional errors within each stage before reading the percentage improvement.
+For the constant-current example, compare the fixed delivery ratio of 0.9 with the updated ratio in Figure 14. For constant voltage, follow the current trace in Figure 15 and the corresponding time predictions in Figure 16. Use the finish of each recorded session as the reference for Equation 14.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.est.2022.104132) for stage-specific estimation of charging duration. The preprint abstract reports the change in remaining-time error separately for constant current and constant voltage. Keep the traditional estimator as the reference for each stage. The [version used in this guide](https://arxiv.org/abs/2012.05352v1) gives the relevant details.
-
-Pair each percentage with its charging stage. A smaller prediction error helps forecast departure time. The time the car actually spends charging is a separate measurement.
+Cite the [journal article](https://doi.org/10.1016/j.est.2022.104132) for stage-specific estimates of charging time. Report the stage and the error in minutes beside any percentage reduction. Figures 13 and 16 show the underlying timing traces.
 
 ### BibTeX
 
@@ -213,6 +226,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Electric fleet charging management considering battery degradation and nonlinear charging profile](https://doi.org/10.1016/j.energy.2023.129094) (2023).
 
 ## Revision History
+
+On December 15, 2026, the guide added timing errors in minutes and a reading of the two charging stages. It also explains how to compare predictions made at the same charging stage.
 
 This guide was revised on December 14, 2026, using [arXiv 2012.05352v1](https://arxiv.org/abs/2012.05352v1). The [research timeline](history.yml) records the dates of the underlying work.
 

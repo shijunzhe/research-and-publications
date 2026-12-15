@@ -1,0 +1,35 @@
+[
+  {
+    "id": "shi2023fleetcharging",
+    "citation-key": "shi2023fleetcharging",
+    "type": "article-journal",
+    "title": "Electric fleet charging management considering battery degradation and nonlinear charging profile",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Teng",
+        "family": "Zeng"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2023.129094",
+    "URL": "https://doi.org/10.1016/j.energy.2023.129094",
+    "keyword": "fleet scheduling, battery aging, nonlinear charging, electric robots, mixed-integer linear programming, linearization, task scheduling, fleet charging optimization, battery degradation costs, nonlinear charging profiles, electric vehicles, fleet operations, energy management",
+    "container-title": "Energy",
+    "volume": "283",
+    "page": "129094"
+  }
+]

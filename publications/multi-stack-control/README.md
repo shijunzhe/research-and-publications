@@ -10,7 +10,7 @@ Journal article · Applied Energy · 2025
 
 [Publication record](https://doi.org/10.1016/j.apenergy.2025.126257) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Zph67rFs4hoC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Article PDF](../../fulltext/multi-stack-control/article.pdf) · [Page text](../../fulltext/multi-stack-control/article.jsonl)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ How much does separate control change cost? Can the decisions be obtained quickl
 
 ### Keywords
 
-Search terms include fuel cell stacks, battery degradation, hydrogen consumption and energy scheduling.
+The study compares individual and collective control of fuel cell stacks, including the costs of hydrogen and idling. Dynamic programming provides a separate benchmark.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Mathematical Optimization and Scheduling](../../research/optimization.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Mixed-integer quadratic programming](../by-method.md#mixed-integer-quadratic-programming) · [Dynamic programming](../by-method.md#dynamic-programming) |
+| Research problems | Fuel cell dispatch · Power allocation · Degradation-aware scheduling |
+| Applications | [Fuel cell systems](../by-application.md#fuel-cell-systems) · [Battery systems](../by-application.md#battery-systems) · [Energy management](../by-application.md#energy-management) |
+| Related terms | fuel cell stacks · battery degradation · hydrogen consumption · energy scheduling |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ Individual stack decisions bring idling and load-change losses into the same sch
 
 ## Scientific Contributions
 
-![Power demand and stack condition. Choose active stacks and battery power. Meet demand with fuel and wear priced.](figures/decision.svg)
+![The controller chooses which fuel cell stacks to run and how much power the battery supplies, accounting for fuel use and component wear.](figures/decision.svg)
 
 *Meeting a power request requires choosing which fuel cell stacks to run and how much power to draw from the battery.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -60,9 +68,22 @@ Price the decisions that change wear as well as those that consume hydrogen. Ind
 
 The scheduler uses discrete choices for stack operation and continuous choices for power. A mixed-integer quadratic program combines these with a curved cost function. Dynamic programming, which explores sequences of decisions over time, supplies a separate comparison for solution quality and speed.
 
+The two scheduling rules give the optimizer different choices at low demand. With a shared command, all stacks have to run at the same power. With individual commands, the optimizer can concentrate the load on a subset of stacks and leave the others off.
+
 ### Key Findings
 
 For the same demand in the reported case, controlling each stack separately reduced total cost by 64.68% and hydrogen use by 22% relative to controlling the stacks together. Total cost includes hydrogen, battery aging and losses associated with idling and changes in stack load.
+
+With individual commands, stacks 1, 2 and 3 supplied the fuel cell power and the other five stayed off. The largest change in Table 6 was the modeled cost of idling, which fell from 5.3798 to 0.0048 US dollars.
+
+The two columns below use the same optimizer. Table 6 reports all costs in US dollars over the test profile. The total includes battery aging, fuel, idling, high loads, changes in load and switching.
+
+| Cost over the test profile (US dollars) | Shared command | Individual commands |
+| --- | --- | --- |
+| Hydrogen | 1.9014 | 1.4829 |
+| Fuel cell idling | 5.3798 | 0.0048 |
+| Changes in stack load | 1.6626 | 0.9768 |
+| Total including all components | 10.08 | 3.56 |
 
 ### Supporting Evidence
 
@@ -70,6 +91,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 
 - [E1](https://arxiv.org/abs/2310.13208v2) · Abstract, independent stack decisions
 - [E2](https://arxiv.org/pdf/2310.13208v2#page=12) · Abstract for both reductions and page 12, Table 6 and accompanying text for the independent and collective control costs
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2310.13208v2) (Journal article on arXiv v2).
+
+- [E3](https://arxiv.org/pdf/2310.13208v2#page=11) · File page 11, Figures 17 and 18 and the active stacks
+- [E4](https://arxiv.org/pdf/2310.13208v2#page=12) · File page 12, Figures 19 to 21 and Table 6
 
 ## Understanding the Results
 
@@ -79,7 +105,7 @@ A kitchen can keep every burner barely lit or use a smaller number at a useful s
 
 ### Examples and Counterexamples
 
-When demand falls, a controller may stop drawing power from a stack and use the battery to smooth the change. With a shared command, every stack must follow the same policy.
+Figure 20 shows how an operating decision accumulates a cost. At low demand, several lightly loaded stacks can spend time idling. The lower panel tracks the cumulative cost in dollars over time in seconds. The blue curve for collective control climbs while the orange curve for individual control stays close to zero.
 
 ### Assumptions
 
@@ -110,7 +136,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original study compares cost and hydrogen use for the same power demand. Mei and colleagues consider how differences in stack health affect the allocation. To isolate the effect of health, keep the demand trace and the costs of idling and changing load fixed.
+The authors compared operating cost and hydrogen consumption for the same power demand. Mei and colleagues studied how differences in stack health affect power allocation. A comparison across health conditions could hold the demand record and the costs of idling and changing load fixed, then measure how much power each stack supplies.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4411460558)
 
@@ -152,7 +178,7 @@ A large saving from independent commands points to the economic value of control
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 6, individual and collective commands](https://arxiv.org/pdf/2310.13208v2#page=12)
+[Reading notes, 15 December 2026](retrospective.md) · [Journal article on arXiv v2](https://arxiv.org/pdf/2310.13208v2)
 
 ### Original Motivation
 
@@ -160,11 +186,11 @@ Meeting a power request can be cheap in hydrogen and expensive in equipment wear
 
 ### Lessons Learned
 
-A schedule that saves hydrogen can also change the wear on the equipment. A schedule can change how long a stack sits idle and how often it changes load, even when the demand stays the same. Those changes have a price in the study’s model and can affect which schedule an operator would choose.
+At low power demand, the first decision is how many fuel cell stacks to run. Even an idling stack contributes to wear. [Figures 17 and 18](https://arxiv.org/pdf/2310.13208v2#page=11) show which stacks carried the load, and [Table 6](https://arxiv.org/pdf/2310.13208v2#page=12) shows that the largest cost reduction came from cutting idling. I would choose the active stacks before dividing the requested power among them.
 
 ### What I Would Do Differently Today
 
-An operator considering individual stack controls would benefit from knowing when that flexibility changes the schedule. Holding demand fixed and varying the cost assigned to idling could identify the point where keeping another stack ready becomes more economical than turning it off.
+I would follow the same stacks over repeated duty cycles. Tracking cumulative operating hours and wear for each unit would show when rotating the active stacks justifies the extra switching cost.
 
 ## Future Directions
 
@@ -192,13 +218,13 @@ The case study uses a power demand profile, limits on battery and stack operatio
 
 ### Reproduction Instructions
 
-Locate the case with identical demand for both control modes. Read hydrogen use and each degradation component before the total, then use the dynamic programming comparison only for execution time and solution quality.
+Use Figure 18 to identify the active stacks. Read Figures 19 and 20 for hydrogen and idling over the same seconds. In [Table 6](https://arxiv.org/pdf/2310.13208v2#page=12) compare the middle and right columns for the effect of independent commands. The left and middle columns keep the shared command and change the optimization method.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.apenergy.2025.126257) for independent control of multiple stacks. The [public manuscript](https://arxiv.org/pdf/2310.13208v2) gives the hydrogen comparison in its abstract and the costs in Table 6. Both use collective stack control as the baseline. The comparison with dynamic programming concerns computation time.
+Cite the [journal article](https://doi.org/10.1016/j.apenergy.2025.126257) for independent stack control. The abstract reports the change in hydrogen use. [Table 6](https://arxiv.org/pdf/2310.13208v2#page=12) gives the modeled costs and Figure 20 shows how idling contributes to the total.
 
 ### BibTeX
 
@@ -214,6 +240,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System](https://doi.org/10.23919/ecc64448.2024.10591110) (2024).
 
 ## Revision History
+
+On December 15, 2026, the guide added the active stack schedule and the cost of idling with the optimization method held fixed. It also explains how to test the effect of differences in stack health.
 
 This guide was revised on December 14, 2026, using [arXiv 2310.13208v2](https://arxiv.org/abs/2310.13208v2). The [research timeline](history.yml) records the dates of the underlying work.
 

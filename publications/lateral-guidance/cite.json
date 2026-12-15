@@ -1,0 +1,40 @@
+[
+  {
+    "id": "zhou2026lateralguidance",
+    "citation-key": "zhou2026lateralguidance",
+    "type": "article-journal",
+    "title": "A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance",
+    "author": [
+      {
+        "given": "Xingyu",
+        "family": "Zhou"
+      },
+      {
+        "given": "Zhenwu",
+        "family": "Fang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Jinhao",
+        "family": "Liang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1177/09544070251387214",
+    "URL": "https://doi.org/10.1177/09544070251387214",
+    "keyword": "vehicle lateral guidance, adaptive control, tracking error, disturbance rejection, nonlinear control, prescribed performance control, trajectory tracking, tracking error bounds, intelligent transportation systems, vehicle dynamics",
+    "container-title": "Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering",
+    "volume": "240",
+    "issue": "10-11",
+    "page": "7562-7575"
+  }
+]

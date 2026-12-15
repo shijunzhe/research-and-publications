@@ -1,28 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: Q-learning estimates the future reward of taking an action and then continuing under a learned
-    policy. The study compares initializations derived from supervisory controllers with cold starts that
-    use zero or random values.
-  scope: The source controller must map meaningfully into the learner’s states and actions. Learning comparisons
-    also need the same stopping rule.
-  source: https://doi.org/10.1109/tte.2020.3019009
-  version: Journal abstract, IEEE Transactions on Transportation Electrification (2021)
-  locator: Abstract, initialization procedures
+  statement: The learning table assigns a value to each choice of how the engine and electric motor share torque.
+    A warm start fills that table with information from a controller that already drives the vehicle. One starting
+    controller uses a rule of thumb. The other expresses electrical energy in equivalent fuel units so that
+    it can compare engine and motor choices on the same scale.
+  scope: Simulation of a parallel hybrid on the Urban Dynamometer Driving Schedule. Figure 13 shows the mean
+    of five runs. Table 4 transfers the trained controller to other cycles.
+  source: https://arxiv.org/pdf/2010.14575v1#page=9
+  version: arXiv manuscript v1
+  locator: File page 9, Table 2 and the initialization procedure on pages 12 to 16
 - id: E2
   kind: reported result
-  statement: In the reported driving cycle, the learner initialized from a controller that expresses electrical
-    energy use as an equivalent fuel cost reached 59 miles per gallon after 250 iterations. The cold start
-    took 800 iterations to reach the same target. The authors report a 68.8% reduction in iterations.
-    Their separate comparison of fuel economy reports an improvement of 10% to 16% relative to the controller
-    that supplied the initial values.
-  scope: Fewer learning iterations measure an interaction saving. Elapsed time also includes initialization
-    and the work performed in each update.
+  statement: The fuel-based initialization reached 59 miles per gallon after 250 iterations on the urban training
+    cycle. The cold start took 800 iterations to reach that target. The authors report a 68.8% reduction in
+    iterations.
+  scope: Simulation of a parallel hybrid on the Urban Dynamometer Driving Schedule. Figure 13 shows the mean
+    of five runs. Table 4 transfers the trained controller to other cycles.
   source: https://arxiv.org/pdf/2010.14575v1#page=17
-  version: arXiv 2010.14575v1, full text and abstract
-  locator: Page 17, paragraph introducing Table 3, 59 miles per gallon target, and abstract for the separate
-    fuel economy comparison
-
+  version: arXiv manuscript v1
+  locator: File pages 17 to 18, Figure 13 and Table 3, with separate validation in Table 4 on page 22
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "jiang2024relaxestimatetrack",
+    "citation-key": "jiang2024relaxestimatetrack",
+    "type": "article",
+    "title": "Relax, Estimate, and Track: a Simple Battery State-of-charge and State-of-health Estimation Method",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2408.01127",
+    "URL": "https://arxiv.org/abs/2408.01127",
+    "keyword": "voltage relaxation, state of health, state of charge, battery tracking, voltage relaxation analysis, joint state estimation, current integration, state of charge estimation, state of health estimation, battery systems",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2408.01127",
+    "version": "v3"
+  }
+]

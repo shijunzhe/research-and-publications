@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">The filter adjusts how much it learns from voltage according to how clearly that voltage distinguishes nearby charge levels.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Current and terminal voltage. Estimate how informative voltage is. Adjust the charge estimate.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The estimator uses measured current to track charge and gives voltage more weight where a change in charge produces a clearer voltage change.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

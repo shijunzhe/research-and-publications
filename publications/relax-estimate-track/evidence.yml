@@ -1,25 +1,44 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The method uses voltage relaxation during a few minutes at zero current to estimate open-circuit voltage
-    and its rate of change. Two relationships constrain charge and health. An iterative solution supplies an anchor
-    for subsequent charge tracking.
-  scope: The derivation treats health as constant over a cycle and uses a constant-temperature relationship. The
-    charging process must allow a controlled pause.
+  statement: The method uses voltage relaxation during a few minutes at zero current to estimate open-circuit
+    voltage and its rate of change. Two relationships constrain charge and health. An iterative solution supplies
+    an anchor for subsequent charge tracking.
+  scope: The derivation treats health as constant over a cycle and uses a constant-temperature relationship.
+    The charging process must allow a controlled pause.
   source: https://arxiv.org/html/2408.01127v3
   version: arXiv 2408.01127v3
   locator: Sections 2 to 4 and Appendix A
 - id: E2
   kind: reported result
-  statement: Across six batteries tested at different charging rates and temperatures, the preprint reports root
-    mean square errors of about 3% for health and 1.5% for charge. The metric gives larger deviations more weight
-    by squaring them before averaging.
-  scope: The pause supplies a new estimate of charge. The current measurements after the pause determine how that
-    estimate changes over time.
+  statement: Across six batteries tested at different charging rates and temperatures, the preprint reports
+    root mean square errors of about 3% for health and 1.5% for charge. The metric gives larger deviations
+    more weight by squaring them before averaging.
+  scope: The pause supplies a new estimate of charge. The current measurements after the pause determine how
+    that estimate changes over time.
   source: https://arxiv.org/html/2408.01127v3
   version: arXiv 2408.01127v3
   locator: Section 5 and abstract, experimental results
-
+- id: E3
+  kind: documented method
+  statement: The experimental comparison uses a reference curve relating resting voltage to charge. For each
+    test cell, the default curve comes from the other cells. A separate row in Table 1 shows what changes when
+    that curve comes from the test cell itself.
+  scope: These are the experimental cases at 25 degrees Celsius with resistance compensation. The default voltage
+    curve uses measurements from the other cells.
+  source: https://arxiv.org/pdf/2408.01127v3#page=26
+  version: arXiv preprint v3
+  locator: File pages 26 to 27, Experimental inputs for the error analysis
+- id: E4
+  kind: reported result
+  statement: At 25 degrees Celsius the default estimate of battery health had its smallest error at the slowest
+    of the reported rates. Charge error peaked at the middle rate. A charger designer can read the two results
+    separately when choosing a rate.
+  scope: These are the experimental cases at 25 degrees Celsius with resistance compensation. The default voltage
+    curve uses measurements from the other cells.
+  source: https://arxiv.org/pdf/2408.01127v3#page=27
+  version: arXiv preprint v3
+  locator: File page 27, Table 1, experimental data, default row
 independent_validation:
   date: '2026-12-13'
   sources_checked: Preprint and references linked in the guide

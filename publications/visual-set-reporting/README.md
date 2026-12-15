@@ -6,11 +6,11 @@
 
 Junzhe Shi, Yuan Gan, Shida Jiang
 
-Preprint · arXiv · 2026 · Not submitted for publication
+arXiv preprint · 2026
 
 [Publication record](https://arxiv.org/abs/2610.25503) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:7PzlFSSx8tAC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Input and reply](example/README.md) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Input and reply](example/README.md) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Article PDF](../../fulltext/visual-set-reporting/article.pdf) · [Page text](../../fulltext/visual-set-reporting/article.jsonl)
 
 ### Original Abstract
 
@@ -30,7 +30,15 @@ Can a different way of reading the same reply improve the final answer? Which er
 
 ### Keywords
 
-Search terms include visual counting, vision-language models, object localization, set prediction and screen interaction.
+The study traces a counting error from object locations to the reported total. It compares written counts with lists on DocLayNet pages and follows screen locations through the choice of a final click.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Vision-Language Models and Visual Reasoning](../../research/vision-and-language.md) · [Artificial Intelligence (AI) Reliability and Model Evaluation](../../research/model-evaluation.md) |
+| Methods | [List-first prompting](../by-method.md#list-first-prompting) · [One-to-one matching](../by-method.md#one-to-one-matching) · [Set prediction](../by-method.md#set-prediction) · [Candidate selection](../by-method.md#candidate-selection) |
+| Research problems | Visual counting · Object localization · Visual set generation · Screen grounding |
+| Applications | [Computer vision](../by-application.md#computer-vision) · [Graphical user interfaces](../by-application.md#graphical-user-interfaces) |
+| Related terms | screen interaction |
 
 ## Historical Context
 
@@ -56,7 +64,7 @@ The study isolates the effect of reading an answer by holding the entire model r
 
 ## Scientific Contributions
 
-![One reply with locations and counts. Read the locations by class. Compare the list with the stated totals.](figures/decision.svg)
+![The program groups the reported locations by class and compares each group’s size with the number written in the same reply.](figures/decision.svg)
 
 *Counting the locations in a saved answer by class reveals whether the written totals agree with the list.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -70,13 +78,13 @@ The list-first protocol asks for one class and position per object before reques
 
 The paper gives an exact test for deleting detections. With equal costs for false reports and missed targets, deleting records improves the set precisely when the matches lost are fewer than half the reduction in scored records. The matching must be evaluated again because another record may take over a match. If locations are also averaged, Proposition 3 separates that movement from the effect of selection.
 
+The document test scores the count for each kind of page element separately. It adds the absolute differences between reported and reference counts across categories. If the list omits a table and adds an extra paragraph, both mistakes contribute to the error even when the total is correct.
+
 ### Key Findings
 
 On 50 dense synthetic images with five classes, counting the records in the same reply reduced per-class count error by 71% to 84% for GPT-6.1 and Claude Sonnet 5.5. The complete single-call procedure also changed the instructions and how records were accepted. Compared with asking for counts first, that procedure reduced per-class count error by 85.2% for GPT-6.1 and 98.8% for Claude Sonnet 5.5.
 
 On 600 screen targets in the ScreenSpot-Pro benchmark, combining candidates from three models gave a miss rate of 9.33%. The reported miss rates were 13.67% for two-stage zoom with GPT-6.1 and 12.67% for a vote over three zoom attempts. Here a miss means the final click falls outside the target region.
-
-The error measure adds up the absolute differences between predicted and actual counts for each class. An extra circle and a missed square both contribute to the error even if the overall total is correct.
 
 The choice of comparison depends on the decision a developer faces.
 
@@ -85,6 +93,15 @@ The choice of comparison depends on the decision a developer faces.
 | Can software recover a count from this answer? | The image, instructions and complete reply stay fixed. | [Figure 3](https://arxiv.org/html/2610.25503v1#S7.F3) shows the locations, their matching labels and the totals in one reply. |
 | Should the next request ask for a list first? | Both procedures use the same images and one model call per image. | [Table 8](https://arxiv.org/html/2610.25503v1#S7.T8) separates the effect of reading the list from the complete change of procedure. |
 | Which candidate should a program click? | Each method is evaluated on the same 600 screen targets. | [Section 7.7](https://arxiv.org/html/2610.25503v1#S7.SS7) reports the proportion of selected clicks outside the target. |
+
+On document pages, the effect of counting listed elements instead of reading the written counts depended on the model. When the prompt asked for counts first, using the list reduced mean error for Claude Sonnet 5.5 and increased it for Gemini 3.8.
+
+Table 9 compares the written counts and the counts from each list on 50 pages from DocLayNet, a collection of documents with labeled page elements. The first two columns of numbers give the mean sum of absolute count errors per page. The authors estimated the 95% intervals for the relative change by resampling paired pages.
+
+| Model on document pages | Written counts | Counts from the list | Change in error | 95% interval for change |
+| --- | --- | --- | --- | --- |
+| Claude Sonnet 5.5 | 8.6 | 6.9 | 19.9% lower | 10.1% to 32.5% lower |
+| Gemini 3.8 | 9.4 | 11.2 | 19.2% higher | 1.6% to 41.0% higher |
 
 ### Supporting Evidence
 
@@ -95,6 +112,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 - [E3](https://arxiv.org/html/2610.25503v1) · Propositions 1, 2 and 3
 - [E4](https://arxiv.org/html/2610.25503v1#S7.F3) · Figure 3, panels a to c, and the saved evaluation for dense image 028
 - [E5](https://arxiv.org/html/2610.25503v1#S7.SS7) · Section 7.7, 600-target screen evaluation and Figure 1c
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2610.25503v1) (arXiv preprint v1).
+
+- [E6](https://arxiv.org/pdf/2610.25503v1#page=9) · File page 9, Definition of per-type count error
+- [E7](https://arxiv.org/pdf/2610.25503v1#page=26) · File page 26, Table 9, DocLayNet, same response columns
 
 ## Understanding the Results
 
@@ -126,7 +148,7 @@ Comparing the written total with the length of the list tests whether the reply 
 
 ### Publication Timeline
 
-The preprint is public on arXiv and has not been submitted for publication.
+As of 15 December 2026, the article is an arXiv preprint and has not been submitted for publication.
 
 - [2026-10-18](https://arxiv.org/abs/2610.25503v1) · The authors posted the first arXiv version.
 
@@ -138,7 +160,9 @@ The [October 30 revision of the companion paper](https://arxiv.org/abs/2610.0931
 
 ### Independent Validation
 
-Table 8 of the preprint isolates the effect of counting records in a fixed reply. The [image and archived answer](example/README.md) let readers compare the written totals, the listed shapes and the labels. The studies of internal representations examine an earlier step, how the model encodes the objects.
+The authors compared the written class totals with counts taken from the same model replies in [Table 8](https://arxiv.org/html/2610.25503v1#S7.T8). The [archived answer for image 028](example/README.md) shows how the two readings diverge even when every listed position matches a labeled shape.
+
+An independent team could apply both rules to a new set of labeled images. Keeping the reply fixed for each image would let the team measure how much the counting rule changes the error for each class.
 
 [Sources reviewed on 13 December 2026](evidence.yml)
 
@@ -180,19 +204,21 @@ A visual system can expose an audit trail by keeping the raw locations, the choi
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 8, counts from the same reply](https://arxiv.org/html/2610.25503v1#S7.T8)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv preprint v1](https://arxiv.org/pdf/2610.25503v1)
 
 ### Original Motivation
 
-A wrong count can arise at several stages. The model may miss a shape, the program may discard a valid entry, or the written totals may disagree with the list. The study asks which of these failures can be identified and corrected using the response already available to the user.
+The study asks when a program can recover the right count from a reply the model has already produced. A model may omit a shape, a program may discard a valid entry, or the written totals may disagree with the list. Each case calls for a different check.
 
 ### Lessons Learned
 
-A developer can check whether the list agrees with the written totals before inspecting the image. For [image 028](example/README.md), the model listed 173 shapes and reported class counts that added up to 188. Matching each entry to a labeled shape shows why counting the list gives the correct answer.
+When a model gives the wrong answer, I look for the last step at which the correct answer was still available. In the [reply for image 028](example/README.md), every entry matched a different labeled shape of the right class. The model listed 173 shapes and wrote counts that added up to 188. [Figure 3](https://arxiv.org/html/2610.25503v1#S7.F3) shows how counting the entries recovered the right quantity in every class.
+
+For a reader extracting tables from a document, the important count is the number of tables the model found. An extra paragraph can make the total look right while a table is missing. For that task, I use the [comparison by element type in Table 9](https://arxiv.org/html/2610.25503v1#S7.T9) to judge the counting rule.
 
 ### What I Would Do Differently Today
 
-A useful test for a screen task would trace each proposed click from the model’s reply to the final selection. If every candidate falls outside the target, the search needs attention. If a candidate lands inside the target and the program selects a point outside it, the selection rule is the place to look.
+For the [screen task](https://arxiv.org/html/2610.25503v1#S7.SS7), I would keep every proposed point and the final click. If the list includes a point inside the button and the system clicks outside it, I would check the selection rule first. If all points miss, I would examine the view of the screen that the model received.
 
 ## Future Directions
 
@@ -222,11 +248,15 @@ The synthetic scene release includes the images, labels, prompts and replies. Th
 
 Open [image 028 and the original messages](example/README.md). The system message defines the coordinate scale. The user message requests a list and then totals. Compare the [raw answer](example/reply.json) with the [saved evaluation](example/reported.json). The fields `matched` and `stated_total` give the number of matched records and the sum of the stated counts. Figure 3 links those quantities to the original image. For a comparison across images, follow the rows of Table 8 for the same model and instructions before reading the rows that change the request.
 
+In [Table 9](https://arxiv.org/pdf/2610.25503v1#page=26), choose the document rows and read the columns labeled “Same response” together. The columns labeled “Full method” also change the order in which the model produces its answer.
+
 ## Citation
 
 ### When to Cite
 
 Cite [Figure 3](https://arxiv.org/html/2610.25503v1#S7.F3) for the single response that contained 173 matched records and written totals of 188. Use [Table 8](https://arxiv.org/html/2610.25503v1#S7.T8) to distinguish the effect of counting an existing list from the effect of changing the entire procedure. Cite the [600-target evaluation](https://arxiv.org/html/2610.25503v1#S7.SS7) for click selection. Propositions 1 to 3 specify when deleting or moving points improves the matched set.
+
+Cite [Table 9](https://arxiv.org/pdf/2610.25503v1#page=26) for the comparison on document pages. State whether the program counts the list in a saved reply or the model receives a new prompt asking for the list first.
 
 ### BibTeX
 
@@ -242,6 +272,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Why VLMs Miss Small Objects, and When Zooming In Is Safe](https://arxiv.org/abs/2610.09313) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the paired comparison of written and list counts on document pages. It also explains the difference between checking an archived answer and testing a counting rule on new images.
 
 This guide was revised on December 14, 2026, using [arXiv 2610.25503v1](https://arxiv.org/html/2610.25503v1). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,5 +1,6 @@
 id: imoe
-title: 'iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts'
+title: 'iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of
+  experts'
 authors:
 - given: Xinghao
   family: Huang
@@ -49,11 +50,49 @@ topics:
 - capacity trajectories
 note:
   path: publications/imoe/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
-  question: Can a short test at retirement tell us how a battery will age in its next job?
+  question: Can a short test predict how a retired battery will age in its next job?
   summary: A buyer deciding how to reuse a retired battery needs to know how much capacity it will retain
     in its next job. The model combines a short record of charging and the voltage after charging stops
-    with the intended operating schedule. It predicts the capacity available after each future cycle,
-    even when the battery’s earlier use is poorly documented. The reported mean absolute percentage error
-    for the 50-cycle forecast was 0.95%.
+    with the intended operating schedule. It predicts the capacity available after each future cycle, even
+    when the battery’s earlier use is poorly documented. The reported mean absolute percentage error for
+    the 50-cycle forecast was 0.95%.
+  citation_focus: The study forecasts capacity after battery reuse and compares fixed and variable operating
+    schedules under uncertain future conditions.
+search_aliases:
+- iMOE
+- MoE
+- RNN
+- second life battery
+- capacity forecasting
+- ML
+- interpretable mixture of experts
+- battery degradation prediction
+- battery degradation forecast
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- model-evaluation
+methods:
+- Mixture of experts
+- Deep learning
+- Recurrent neural networks
+- Time series forecasting
+research_problems:
+- Battery degradation forecasting
+- Interpretable prediction
+application_domains:
+- Battery systems
+- Battery reuse
+full_text:
+  version: Journal article
+  source: https://www.nature.com/articles/s41467-026-69369-1.pdf
+  pages: 14
+  license: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://www.nature.com/articles/s41467-026-69369-1.pdf#page=14
+  pdf: fulltext/imoe/article.pdf
+  text: fulltext/imoe/article.jsonl
+  sha256: 8ce987ec239023fb13d43f97824d0606b38ebf7f9605e39521aa44744f1bc17b
+  text_sha256: 19182fde85df951d35d77048d51920ded617acc19637f29b973d1bac992b64a2
+  supplement: https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf

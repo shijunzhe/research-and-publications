@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TYPES = {
     "journal": "article", "conference": "inproceedings",
     "preprint": "misc",
-    "software": "misc", "working-paper": "misc",
+    "software": "misc",
 }
 
 
@@ -68,7 +68,7 @@ def outputs():
         "# Generated from publications/*/paper.yml by scripts/build_catalog.py\n"
         + yaml.safe_dump(records, allow_unicode=True, sort_keys=False, width=100)
     )
-    files.update(pages(records))
+    files.update(pages(records, citation))
     return files
 
 
@@ -81,7 +81,7 @@ if __name__ == "__main__":
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 stale.append(str(path.relative_to(ROOT)))
-        else:
+        elif not path.exists() or path.read_text(encoding="utf-8") != content:
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_text(content, encoding="utf-8")
     if stale:

@@ -4,22 +4,41 @@ claims:
   statement: The method accumulates measured current and infers charge separately from voltage. A three-dimensional
     map relates open-circuit voltage, charge and hysteresis, the dependence of voltage on recent charging history.
     The estimator adjusts the fusion weights as the current varies and the voltage curve changes slope.
-  scope: The voltage map and the assumed measurement noise must describe the cell and temperature in use. A useful
-    correction also needs sufficient variation in the observed signal.
+  scope: The voltage map and the assumed measurement noise must describe the cell and temperature in use. A
+    useful correction also needs sufficient variation in the observed signal.
   source: https://doi.org/10.1016/j.egyai.2026.100693
   version: Journal abstract, Energy and AI (2026)
   locator: Abstract, fusion of current and voltage
 - id: E2
   kind: reported result
-  statement: In a physical cell tested on four realistic driving cycles, the authors report a reduction of up to
-    about 80% in charge estimation error relative to the unscented Kalman filter, which propagates representative
-    states through a nonlinear model.
-  scope: The largest relative reduction in charge estimation error across the four driving cycles was about 80%.
-    The percentage uses the comparison filter’s error as its denominator.
+  statement: In the journal article, the authors report results for a physical cell tested on four driving
+    cycles. The largest reported reduction in charge estimation error was about 80% relative to the unscented
+    Kalman filter, which propagates representative states through a nonlinear model.
+  scope: The largest relative reduction in charge estimation error across the four driving cycles was about
+    80%. The percentage uses the comparison filter’s error as its denominator.
   source: https://doi.org/10.1016/j.egyai.2026.100693
   version: Journal abstract, Energy and AI (2026)
   locator: Abstract, single-cell driving cycles and unscented filter comparison
-
+- id: E3
+  kind: documented method
+  statement: The estimator updates the cell parameters using 100 seconds of measurements sampled once per second.
+    Averaging information across a window reduces sensitivity to noise. Making that window longer also delays
+    the response to a change in the cell.
+  scope: Figure 11 in the manuscript follows the cell between 20% and 80% charge at 25 degrees Celsius over
+    about 24 hours. The largest relative reduction across tests is reported separately in the journal abstract.
+  source: https://arxiv.org/pdf/2507.01173v1#page=7
+  version: arXiv manuscript v1
+  locator: File page 7, Parameter estimation window and voltage history
+- id: E4
+  kind: reported result
+  statement: Figure 11 of the arXiv manuscript follows a cell that starts at 20% charge while the estimator
+    starts at 100%. At 25 degrees Celsius, the root mean square error over the test was 2.54% of full capacity
+    for the adaptive method and 6.69% for the unscented Kalman filter.
+  scope: Figure 11 in the manuscript follows the cell between 20% and 80% charge at 25 degrees Celsius over
+    about 24 hours. The largest relative reduction across tests is reported separately in the journal abstract.
+  source: https://arxiv.org/pdf/2507.01173v1#page=14
+  version: arXiv manuscript v1
+  locator: File pages 14 to 15, Figures 10 and 11
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

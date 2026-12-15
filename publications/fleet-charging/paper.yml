@@ -25,11 +25,32 @@ topics:
 - electric robots
 note:
   path: publications/fleet-charging/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: When is a fast charge worth the wear it adds to a fleet battery?
-  summary: Fast charging can free a vehicle for another job. The value of that job determines how much
-    additional battery wear and electricity cost the operator can justify. The study schedules work and
-    charging together, accounting for how charging slows as a battery fills. Its fleet case shows how
-    battery condition enters the choice between normal and fast charging and how that choice affects
-    operating profit.
+  summary: An operator earns revenue while a robot works and pays for the electricity and battery wear that
+    make its next job possible. The study schedules those decisions together. In a simulated fleet sharing
+    a charger, the robot with the middle-aged battery worked the longest and earned the most. Its schedule
+    shows how charger access and the rate at which each battery accepts energy shape the value of a job.
+  citation_focus: The scheduler uses linear approximations of nonlinear charging and battery aging to assign
+    jobs and charging times to robots that share a charger.
+search_aliases:
+- MILP
+- EV fleet scheduling
+- charging scheduling
+- mixed integer optimization
+primary_research_area: optimization
+research_areas:
+- optimization
+methods:
+- Mixed-integer linear programming
+- Linearization
+- Task scheduling
+research_problems:
+- Fleet charging optimization
+- Battery degradation costs
+- Nonlinear charging profiles
+application_domains:
+- Electric vehicles
+- Fleet operations
+- Energy management

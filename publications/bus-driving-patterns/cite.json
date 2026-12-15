@@ -1,0 +1,39 @@
+[
+  {
+    "id": "shi2022busdrivingpatterns",
+    "citation-key": "shi2022busdrivingpatterns",
+    "type": "article-journal",
+    "title": "Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Yimin",
+        "family": "Shen"
+      },
+      {
+        "given": "Jingbo",
+        "family": "Wu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2021.122752",
+    "URL": "https://doi.org/10.1016/j.energy.2021.122752",
+    "keyword": "electric city buses, driving patterns, clustering, battery wear, supercapacitors, dynamic programming, rule extraction, driving pattern recognition, power allocation, intelligent transportation systems, electric vehicles, energy management",
+    "container-title": "Energy",
+    "volume": "243",
+    "page": "122752"
+  }
+]

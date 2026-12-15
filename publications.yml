@@ -45,7 +45,7 @@
   - time series
   note:
     path: publications/material-price-forecasting/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Which price should an estimator forecast when a bid specifies a particular construction
       material?
@@ -54,7 +54,36 @@
       in construction estimates. A neural network adapted to the price series gave the lowest errors.
       For each category, the authors averaged the absolute percentage errors over time. The median of
       those averages was 1.60% across categories in Wood, Plastics and Composites.
+    citation_focus: The study compares quarterly forecasts of construction material prices by specification
+      and traces each prediction through the next data update.
   online_date: '2026-11-02'
+  search_aliases:
+  - LSTM
+  - construction costs
+  - cost forecasting
+  - ML
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  methods:
+  - Time series forecasting
+  - Long short-term memory networks
+  - Econometric modeling
+  research_problems:
+  - Material price forecasting
+  - Forecast comparison
+  application_domains:
+  - Construction and cost estimation
+  full_text:
+    version: Journal article on arXiv v2
+    source: https://arxiv.org/pdf/2512.09360v2
+    pages: 22
+    license: https://creativecommons.org/licenses/by/4.0/
+    license_source: https://arxiv.org/pdf/2512.09360v2#page=1
+    pdf: fulltext/material-price-forecasting/article.pdf
+    text: fulltext/material-price-forecasting/article.jsonl
+    sha256: 17ab0e0dfb035c8cbff169816fc6251d4407dd87bf1acd61c14b23aebcd5f4e5
+    text_sha256: 0fb543d614da517e226c7a2648a71b7854260ae9f0d328bb920f22b397af4a4b
 - id: cell-throughput-control
   title: Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime
     Extension via Cell-Level Inverters
@@ -95,7 +124,7 @@
   - usable capacity
   note:
     path: publications/cell-throughput-control/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Why let neighboring battery cells reach different charge levels?
     summary: The first cell to reach its discharge limit can end a trip while other cells still hold energy.
@@ -104,6 +133,28 @@
       lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. These simulations used
       health estimates with random errors centered on zero and a standard deviation of two percentage
       points.
+    citation_focus: The controller distributes energy use across cells according to their charge and health.
+  search_aliases:
+  - battery pack control
+  - cell level power allocation
+  - battery management
+  primary_research_area: control
+  research_areas:
+  - control
+  methods:
+  - Cell-level control
+  - Energy allocation
+  research_problems:
+  - Battery lifetime management
+  - Range preservation
+  application_domains:
+  - Battery systems
+  - Electric vehicles
+  - Energy management
+  full_text:
+    version: IEEE author manuscript with repository cover
+    source: https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf
+    pages: 14
 - id: covariance-recalibration
   title: Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration
   authors:
@@ -151,7 +202,7 @@
   - uncertainty calibration
   note:
     path: publications/covariance-recalibration/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Why can a filter get closer to the right answer yet become too confident?
     summary: A filter can use a new sensor reading to improve a prediction and still become too confident
@@ -159,6 +210,34 @@
       measurement can carry different information before and after the correction. The paper shows how
       to update the uncertainty at the corrected estimate while keeping the original rule for applying
       the measurement. The paper establishes when the recalibrated estimate of uncertainty is unbiased.
+    citation_focus: The study derives a correction for covariance in nonlinear filters and uses tracking
+      simulations to compare reported uncertainty with observed errors.
+  search_aliases:
+  - nonlinear state estimation
+  - Kalman filter consistency
+  - UQ
+  - uncertainty estimation
+  - uncertainty calibration
+  - Kalman filter overconfidence
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  - model-evaluation
+  methods:
+  - Nonlinear Kalman filtering
+  - Covariance recalibration
+  - Uncertainty quantification
+  research_problems:
+  - Filter overconfidence
+  - Uncertainty calibration
+  - State estimation
+  application_domains:
+  - Dynamical systems
+  - Battery systems
+  full_text:
+    version: arXiv manuscript v13
+    source: https://arxiv.org/pdf/2407.05717v13
+    pages: 17
 - id: fisher-information-lfp
   title: An adaptive estimation approach based on fisher information to overcome the flat voltage plateau
     challenges of SOC estimation in LFP batteries
@@ -199,7 +278,7 @@
   - voltage hysteresis
   note:
     path: publications/fisher-information-lfp/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: When a battery voltage barely changes, how much should it influence the charge estimate?
     summary: A lithium iron phosphate (LFP) cell can lose substantial charge while its voltage barely
@@ -207,6 +286,28 @@
       it by tracking the current that flows into and out of the cell and by reading the voltage. It gives
       voltage more weight when a reading can distinguish nearby charge levels. Tests on a physical cell
       found up to about 80% lower charge estimation error than with the unscented Kalman filter.
+    citation_focus: The estimator adjusts the weight of voltage measurements when large changes in charge
+      produce little change in voltage.
+  search_aliases:
+  - LFP
+  - SOC
+  - battery state estimation
+  - battery management
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  methods:
+  - Fisher information
+  - Adaptive sensor fusion
+  research_problems:
+  - State of charge estimation
+  - Flat voltage plateaus
+  application_domains:
+  - Battery systems
+  full_text:
+    version: arXiv manuscript v1
+    source: https://arxiv.org/pdf/2507.01173v1
+    pages: 31
 - id: imoe
   title: 'iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of
     experts'
@@ -259,14 +360,52 @@
   - capacity trajectories
   note:
     path: publications/imoe/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
-    question: Can a short test at retirement tell us how a battery will age in its next job?
+    question: Can a short test predict how a retired battery will age in its next job?
     summary: A buyer deciding how to reuse a retired battery needs to know how much capacity it will retain
       in its next job. The model combines a short record of charging and the voltage after charging stops
       with the intended operating schedule. It predicts the capacity available after each future cycle,
       even when the battery’s earlier use is poorly documented. The reported mean absolute percentage
       error for the 50-cycle forecast was 0.95%.
+    citation_focus: The study forecasts capacity after battery reuse and compares fixed and variable operating
+      schedules under uncertain future conditions.
+  search_aliases:
+  - iMOE
+  - MoE
+  - RNN
+  - second life battery
+  - capacity forecasting
+  - ML
+  - interpretable mixture of experts
+  - battery degradation prediction
+  - battery degradation forecast
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - model-evaluation
+  methods:
+  - Mixture of experts
+  - Deep learning
+  - Recurrent neural networks
+  - Time series forecasting
+  research_problems:
+  - Battery degradation forecasting
+  - Interpretable prediction
+  application_domains:
+  - Battery systems
+  - Battery reuse
+  full_text:
+    version: Journal article
+    source: https://www.nature.com/articles/s41467-026-69369-1.pdf
+    pages: 14
+    license: https://creativecommons.org/licenses/by/4.0/
+    license_source: https://www.nature.com/articles/s41467-026-69369-1.pdf#page=14
+    pdf: fulltext/imoe/article.pdf
+    text: fulltext/imoe/article.jsonl
+    sha256: 8ce987ec239023fb13d43f97824d0606b38ebf7f9605e39521aa44744f1bc17b
+    text_sha256: 19182fde85df951d35d77048d51920ded617acc19637f29b973d1bac992b64a2
+    supplement: https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf
 - id: lateral-guidance
   title: A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance
   authors:
@@ -297,13 +436,33 @@
   - disturbance rejection
   note:
     path: publications/lateral-guidance/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: How quickly can a vehicle reduce a steering error while keeping it inside a chosen boundary?
     summary: A vehicle can finish a lane change in the right place and still stray too far along the way.
       The controller sets a limit on the allowed distance from the intended path and gradually tightens
       that limit as the vehicle turns. In simulations of sharp lane changes, it reduced the largest sideways
       deviation by up to 66% relative to the comparison controllers.
+    citation_focus: The controller adapts to uncertain vehicle parameters to keep tracking errors within
+      a prescribed range for the modeled disturbances.
+  search_aliases:
+  - lateral control
+  - path tracking
+  - vehicle steering
+  primary_research_area: control
+  research_areas:
+  - control
+  methods:
+  - Adaptive control
+  - Nonlinear control
+  - Prescribed performance control
+  research_problems:
+  - Trajectory tracking
+  - Disturbance rejection
+  - Tracking error bounds
+  application_domains:
+  - Intelligent transportation systems
+  - Vehicle dynamics
 - id: oracle-interval
   title: 'oracle-interval: a sequential-decision model of waiting, verdicts and hand-off from an AI agent'
   authors:
@@ -333,7 +492,7 @@
   - irreversible choices
   note:
     path: publications/oracle-interval/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: V1.0.1
     question: What can a person still change after an automated agent hands over a decision?
     summary: A person reviewing an artificial intelligence (AI) agent’s decision may still be able to
@@ -341,6 +500,24 @@
       the action or keep checking. In a saved simulation, the agent weighed the evidence correctly and
       each of four types of decision maker had equal weight. Requiring extra checks reduced avoidable
       actions and lowered the average payoff compared with letting the reviewer choose whether to check.
+    citation_focus: The software models how a person uses additional evidence after an automated agent
+      hands over a decision.
+  search_aliases:
+  - human in the loop
+  - AI agent oversight
+  - human AI handoff
+  primary_research_area: reinforcement-learning
+  research_areas:
+  - reinforcement-learning
+  methods:
+  - Sequential decision modeling
+  - Simulation
+  research_problems:
+  - Human oversight
+  - Stopping decisions
+  - Evidence collection
+  application_domains:
+  - Human oversight of automated decisions
 - id: visual-set-reporting
   title: 'From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models'
   authors:
@@ -378,17 +555,69 @@
   - visual reasoning
   - AI reliability
   - model evaluation
+  - visual set generation
+  - screen grounding
   note:
     path: publications/visual-set-reporting/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: v1
     question: How can a model list every shape correctly and still give the wrong count?
     summary: A vision-language model can locate every object in an image and still give the wrong count.
       In a saved reply, GPT-6.1 listed all 173 shapes correctly, but its counts for the different shapes
       added up to 188. Counting the entries in that same reply recovered the correct answer without another
       model call.
+    citation_focus: The study traces a counting error from object locations to the reported total. It
+      compares written counts with lists on DocLayNet pages and follows screen locations through the choice
+      of a final click.
   search_aliases:
+  - visual counting error
+  - counting after localization
+  - written counts and object lists
   - FSR
+  - VLM
+  - VLMs
+  - object counting
+  - GUI grounding
+  - ScreenSpot-Pro
+  - multimodal models
+  - count aggregation
+  - artificial intelligence
+  - vision language model evaluation
+  - multimodal large language models
+  - MLLM
+  primary_research_area: vision-and-language
+  research_areas:
+  - vision-and-language
+  - vision-language-models
+  - visual-reasoning
+  - model-evaluation
+  methods:
+  - List-first prompting
+  - One-to-one matching
+  - Set prediction
+  - Candidate selection
+  research_problems:
+  - Visual counting
+  - Object localization
+  - Visual set generation
+  - Screen grounding
+  application_domains:
+  - Computer vision
+  - Graphical user interfaces
+  full_text:
+    version: arXiv preprint v1
+    source: https://arxiv.org/pdf/2610.25503v1
+    pages: 56
+    license: https://creativecommons.org/licenses/by/4.0/
+    license_source: https://arxiv.org/abs/2610.25503v1
+    pdf: fulltext/visual-set-reporting/article.pdf
+    text: fulltext/visual-set-reporting/article.jsonl
+    sha256: 6a3ab912bc899827463d4c9b16fd09ae5277e24056c6c05c2245031fb53f79dd
+    text_sha256: 5617bc6924fbf5d4e204e24021577b8d3702c5d05fe21ddd8766ffac4f88ce45
+  example_archive:
+    kind: image
+    id: 028
+    file: example/reported.json
 - id: vlm-small-objects
   title: Why VLMs Miss Small Objects, and When Zooming In Is Safe
   authors:
@@ -424,9 +653,11 @@
   - visual counting
   - visual reasoning
   - model evaluation
+  - symbol spotting in engineering drawings
+  - recall guarantees
   note:
     path: publications/vlm-small-objects/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: v3
     planner_commit: 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
     question: When does zooming in recover more symbols but give a worse count?
@@ -435,44 +666,56 @@
       these effects and uses them to plan overlapping views before the first model call. On the LegendSpot
       drawings, the planned views improved mean matched recall for Gemini 3.8. The archived examples show
       why a more complete search can still give a worse count.
+    citation_focus: The study separates the effect of magnification from the amount of content a model
+      searches in each view. On LegendSpot drawings it also compares tiling with candidate verification.
   venue: arXiv
-- id: inverter-working-paper
-  title: Advanced Control of H-Bridge-Based Cell-Level Inverters for Longer Range and Battery Life in
-    Electric Vehicles
-  authors:
-  - given: Shida
-    family: Jiang
-  - given: Vincent
-    family: Molina
-  - given: Junzhe
-    family: Shi
-    orcid: 0000-0003-2337-231X
-  - given: Scott
-    family: Moura
-  status: working-paper
-  year: 2025
-  venue: SSRN
-  citekey: jiang2025inverterworkingpaper
-  collection: supplement
-  doi: 10.2139/ssrn.5348587
-  links:
-    paper: https://doi.org/10.2139/ssrn.5348587
-    scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:4TOpqqG69KYC
-    source: https://ecal-ucb.github.io/ecal_website/papers/jiang2025advanced.html
-  topics:
-  - cell-level inverters
-  - H-bridges
-  - battery lifetime
-  - electric vehicle range
-  - publication history
-  note:
-    path: publications/inverter-working-paper/README.md
-    reviewed_on: '2026-12-14'
-    paper_version: 2025 SSRN record
-    question: Which record should a reader cite for the early cell-level inverter study?
-    summary: The 2025 working paper connects control of individual battery cells to vehicle range and
-      battery life. It gives readers a dated record of the design question. The journal article describes
-      a rule for distributing work among cells and reports lifetime gains under specified conditions.
+  search_aliases:
+  - small object detection in large images
+  - missed small objects
+  - false positives in symbol detection
+  - VLM
+  - VLMs
+  - symbol spotting
+  - small object localization
+  - zooming
+  - LegendSpot
+  - multimodal models
+  - artificial intelligence
+  - vision language model evaluation
+  - multimodal large language models
+  - MLLM
+  primary_research_area: vision-and-language
+  research_areas:
+  - vision-and-language
+  - vision-language-models
+  - visual-reasoning
+  - model-evaluation
+  methods:
+  - Image tiling
+  - Scale-controlled comparisons
+  - Geometric coverage analysis
+  research_problems:
+  - Small-object detection
+  - Visual search
+  - Recall guarantees
+  - Visual counting
+  application_domains:
+  - Engineering drawings
+  - Computer vision
+  full_text:
+    version: arXiv preprint v3
+    source: https://arxiv.org/pdf/2610.09313v3
+    pages: 47
+    license: https://creativecommons.org/licenses/by/4.0/
+    license_source: https://arxiv.org/abs/2610.09313v3
+    pdf: fulltext/vlm-small-objects/article.pdf
+    text: fulltext/vlm-small-objects/article.jsonl
+    sha256: 991e7f6c2864ea32005747105a1ff56d3e9b74af6a83ca4b234ce2efbf797353
+    text_sha256: 743fd79f1c47833471636f46d06c7610b979d7f07bfba8a2248b42ec1d399d9c
+  example_archive:
+    kind: drawing
+    column: drawing
+    file: example/legendspot.csv
 - id: mixed-platoons
   title: Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies
   authors:
@@ -504,13 +747,33 @@
   - traffic efficiency
   note:
     path: publications/mixed-platoons/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Where should an automated vehicle sit in a line of human drivers?
-    summary: The position of an automated vehicle in a line of human drivers can change how a speed disturbance
-      travels through the group. The study rearranges the same vehicles and compares energy use and traffic
-      flow under different driving conditions. The preferred order varies with the scenario, so a planner
-      needs to specify the driving conditions and the outcome the formation should improve.
+    summary: Two lines of vehicles can contain the same share of automation and consume different amounts
+      of energy. The study varies the order of human-driven and automated vehicles and measures both energy
+      use and travel time. The largest differences in the author draft occur when the vehicle at the front
+      can also change how the entire line accelerates.
+    citation_focus: The study compares vehicle orders with the same mix of drivers and distinguishes a
+      change in leader speed from a change in the order of followers.
+  search_aliases:
+  - mixed autonomy
+  - mixed traffic flow
+  - vehicle platooning
+  primary_research_area: control
+  research_areas:
+  - control
+  methods:
+  - Car-following models
+  - Dynamic system modeling
+  - Formation analysis
+  research_problems:
+  - Vehicle platoon formation
+  - Traffic efficiency
+  - Energy efficiency
+  application_domains:
+  - Intelligent transportation systems
+  - Vehicle dynamics
 - id: multi-stack-control
   title: Health-aware energy management for multiple stack hydrogen fuel cell and battery hybrid systems
   authors:
@@ -551,7 +814,7 @@
   - energy scheduling
   note:
     path: publications/multi-stack-control/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: What does a hybrid system gain by controlling each fuel cell stack separately?
     summary: A hybrid power system can meet the same demand with different combinations of fuel cell stacks
@@ -560,6 +823,37 @@
       the stacks separately reduced total cost by 64.68% and hydrogen use by 22% relative to controlling
       them together. The cost calculation includes battery aging and the effects of idling and changing
       stack loads.
+    citation_focus: The study compares individual and collective control of fuel cell stacks, including
+      the costs of hydrogen and idling. Dynamic programming provides a separate benchmark.
+  search_aliases:
+  - MIQP
+  - mixed integer optimization
+  - fuel cell stack scheduling
+  primary_research_area: optimization
+  research_areas:
+  - optimization
+  - control
+  methods:
+  - Mixed-integer quadratic programming
+  - Dynamic programming
+  research_problems:
+  - Fuel cell dispatch
+  - Power allocation
+  - Degradation-aware scheduling
+  application_domains:
+  - Fuel cell systems
+  - Battery systems
+  - Energy management
+  full_text:
+    version: Journal article on arXiv v2
+    source: https://arxiv.org/pdf/2310.13208v2
+    pages: 14
+    license: https://creativecommons.org/licenses/by/4.0/
+    license_source: https://arxiv.org/pdf/2310.13208v2#page=1
+    pdf: fulltext/multi-stack-control/article.pdf
+    text: fulltext/multi-stack-control/article.jsonl
+    sha256: 542caca478c398b4ab9e9067c02c32d500bef4300f2b8897583fab17a0d2b255
+    text_sha256: 16c05e800db47a1f8999eee7c7cb62090f32fc7fd2e32b450730ff9dd4b2280b
 - id: second-life-capacity
   title: Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via
     deep generative transfer learning
@@ -610,13 +904,39 @@
   - generative transfer learning
   note:
     path: publications/second-life-capacity/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: How can a buyer estimate a retired battery’s capacity from a short voltage response?
     summary: A short pulse of current can help a buyer estimate the capacity of a used battery even when
       its starting charge is unknown. The model learns from voltage responses in cylindrical cells. To
       adapt it to cells in flexible pouches, the researchers use examples with measured capacities. It
       estimates the initial charge before predicting how much capacity the cell retains.
+    citation_focus: The study uses pulse measurements and transfer learning to estimate starting charge
+      and remaining capacity in retired pouch cells.
+  search_aliases:
+  - generative transfer learning
+  - second life battery
+  - deep learning
+  - ML
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - estimation
+  methods:
+  - Transfer learning
+  - Deep generative modeling
+  - Data augmentation
+  - Deep learning
+  research_problems:
+  - Battery capacity estimation
+  - Learning with limited labels
+  application_domains:
+  - Battery systems
+  - Battery reuse
+  full_text:
+    version: Institutional manuscript
+    source: https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf
+    pages: 26
 - id: connected-bus-reliability
   title: Cybersecurity of Hybrid Electric City Bus With V2C Connectivity
   authors:
@@ -645,16 +965,41 @@
   - service availability
   - energy management
   - vehicle-to-cloud communication
+  - cybersecurity
+  - distributed denial of service
   note:
     path: publications/connected-bus-reliability/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: How much of a city bus’s energy management performance depends on cloud availability?
-    summary: A bus can use route updates from a remote service to plan how it draws power. The study follows
-      a disruption from the availability of those updates to their effect on energy use and battery life.
-      The reported performance comparison concerns a device that retained service. A fleet operator can
-      pair that result with the share of buses still receiving updates to assess both service quality
-      and coverage.
+    summary: A bus can receive enough remote guidance to manage energy efficiently while other buses on
+      its route lose access. The study examines service availability and follows a bus that retains service
+      through a simulated drive. Its combined cost of electrical losses and battery wear differed by 0.2288%
+      from the reference controller that knew the complete drive.
+    citation_focus: The study relates remote service availability to the combined cost of electrical losses
+      and battery wear for a bus that retains service.
+  search_aliases:
+  - DDoS
+  - V2C
+  - vehicular cybersecurity
+  - cyber physical systems security
+  - denial of service
+  - electric bus
+  primary_research_area: cybersecurity
+  research_areas:
+  - cybersecurity
+  methods:
+  - Service availability modeling
+  - Network protection
+  - Network simulation
+  research_problems:
+  - Distributed denial of service
+  - Service continuity
+  - Vehicle-to-cloud security
+  application_domains:
+  - Intelligent transportation systems
+  - Connected vehicles
+  - Energy management
 - id: electric-trip-time
   title: The Nature and Strategy of Minimizing the Total Travel Time for Long-Distance Driving of an EV
   authors:
@@ -683,13 +1028,33 @@
   - route optimization
   note:
     path: publications/electric-trip-time/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Why might a longer route get an electric vehicle to its destination sooner?
-    summary: A longer drive can lead to an earlier arrival if it takes an electric vehicle to a faster
-      charger. The planner chooses a route and charging stops together, using the energy each road segment
-      requires and the time needed to recharge. In the cross-country case study, the simulated itinerary
-      took less time than the real trip used for comparison.
+    summary: A shorter charging stop can justify another stop later in the trip. This route planner weighs
+      driving time, detours and the rate at which the battery accepts energy. In the simulated cross-country
+      trip, accounting for the slowdown near full charge produced a faster itinerary with more stops.
+      The study also reports a separate schedule that follows posted speed limits.
+    citation_focus: The study compares charging curves and constant charging power when planning driving
+      speeds and charging stops together.
+  search_aliases:
+  - MILP
+  - EV routing
+  - charging station selection
+  - mixed integer optimization
+  primary_research_area: optimization
+  research_areas:
+  - optimization
+  methods:
+  - Mixed-integer linear programming
+  - Route planning
+  - Charging time prediction
+  research_problems:
+  - Travel time minimization
+  - Charging stop selection
+  application_domains:
+  - Electric vehicles
+  - Intelligent transportation systems
 - id: fractional-battery-model
   title: Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries
     in Electric Vehicles
@@ -719,7 +1084,7 @@
   - physics-informed learning
   note:
     path: publications/fractional-battery-model/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: proceedings version
     question: What information about past current should a battery voltage model remember?
     summary: A battery’s voltage depends on its recent current history as well as the load it carries
@@ -727,6 +1092,29 @@
       part of the voltage response that the physical model leaves unexplained. In the reported tests on
       lithium iron phosphate cells, the combined model predicted voltage more accurately and required
       less computation than the models used for comparison.
+    citation_focus: The neural network uses the internal states of a physical model to predict how battery
+      voltage changes under load.
+  search_aliases:
+  - PINN
+  - PINNs
+  - FO-PINN
+  - LFP
+  - lithium iron phosphate
+  - ML
+  - physics informed neural network
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - control
+  methods:
+  - Physics-informed neural networks
+  - Fractional-order modeling
+  research_problems:
+  - Terminal voltage prediction
+  - Nonlinear system modeling
+  application_domains:
+  - Battery systems
+  - Electric vehicles
 - id: fuel-cell-ship
   title: Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System
   authors:
@@ -750,7 +1138,6 @@
   links:
     paper: https://doi.org/10.23919/ecc64448.2024.10591110
     scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:0EnyYjriUFMC
-    proceedings: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
     laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html
   topics:
   - marine propulsion
@@ -759,13 +1146,33 @@
   - multiple time scales
   note:
     path: publications/fuel-cell-ship/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: proceedings version
     question: How frequently should a ship revise its power schedule?
-    summary: A ship’s power demand changes faster than some of the decisions needed to meet it. Using
-      two months of recorded demand from a container ship, the study compares how often a hybrid system
-      should revise its fuel cell and battery schedule. The results let a planner weigh the time needed
-      to compute a schedule against how close its operating cost comes to the optimum.
+    summary: A ship’s battery can cover brief changes in demand while fuel cells supply steadier power.
+      The study uses two months of container ship data to choose how often a controller should revise
+      fuel cell commands. In the modeled test, increasing the interval from 10 to 100 seconds reduced
+      computation time to one tenth at a 0.24% increase in total cost.
+    citation_focus: The study compares how often to schedule fuel cell stacks and how the battery can
+      cover changes in ship demand between decisions.
+  search_aliases:
+  - multi time scale optimization
+  - maritime energy management
+  primary_research_area: optimization
+  research_areas:
+  - optimization
+  - control
+  methods:
+  - Multi-time-scale scheduling
+  - Power allocation
+  research_problems:
+  - Scheduling frequency
+  - Fuel cell dispatch
+  - Fuel and degradation costs
+  application_domains:
+  - Fuel cell systems
+  - Marine propulsion
+  - Energy management
 - id: joint-battery-estimation
   title: Weaknesses and Improvements of the Extended Kalman Filter for Battery State-of-Charge and State-of-Health
     Estimation
@@ -796,7 +1203,7 @@
   - open-circuit voltage
   note:
     path: publications/joint-battery-estimation/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: proceedings version
     question: When an older cell gives an unexpected voltage, should a filter revise charge or health?
     summary: A battery loses charge during a trip and loses the capacity to hold charge as it ages. The
@@ -804,6 +1211,26 @@
       adjusts the relationship between voltage and charge as the battery ages and updates how much confidence
       the estimator places in each estimate. In simulations, the method improved joint estimates of charge
       and health compared with two conventional filters.
+    citation_focus: The study examines how aging and uncertainty in sensor measurements affect joint estimates
+      of battery charge and health.
+  search_aliases:
+  - EKF
+  - SOC
+  - SOH
+  - Kalman filter
+  - battery management
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  methods:
+  - Extended Kalman filtering
+  - Joint state estimation
+  research_problems:
+  - State of charge estimation
+  - State of health estimation
+  - Covariance estimation
+  application_domains:
+  - Battery systems
 - id: relax-estimate-track
   title: 'Relax, Estimate, and Track: a Simple Battery State-of-charge and State-of-health Estimation
     Method'
@@ -841,13 +1268,37 @@
   - battery tracking
   note:
     path: publications/relax-estimate-track/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: v3
     question: What can a short pause during charging reveal about battery health?
     summary: A brief pause during charging can reveal both how much charge a battery holds now and how
       much it can hold when full. The method estimates charge and health from the way voltage settles
       after the current stops. When charging resumes, the estimate at the end of the pause gives the system
       a fresh starting point for tracking charge.
+    citation_focus: The method uses the change in voltage during a charging pause to estimate both charge
+      and health before tracking resumes.
+  search_aliases:
+  - SOC
+  - SOH
+  - open circuit voltage
+  - battery state estimation
+  - battery management
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  methods:
+  - Voltage relaxation analysis
+  - Joint state estimation
+  - Current integration
+  research_problems:
+  - State of charge estimation
+  - State of health estimation
+  application_domains:
+  - Battery systems
+  full_text:
+    version: arXiv preprint v3
+    source: https://arxiv.org/pdf/2408.01127v3
+    pages: 36
 - id: fleet-charging
   title: Electric fleet charging management considering battery degradation and nonlinear charging profile
   authors:
@@ -875,14 +1326,36 @@
   - electric robots
   note:
     path: publications/fleet-charging/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: When is a fast charge worth the wear it adds to a fleet battery?
-    summary: Fast charging can free a vehicle for another job. The value of that job determines how much
-      additional battery wear and electricity cost the operator can justify. The study schedules work
-      and charging together, accounting for how charging slows as a battery fills. Its fleet case shows
-      how battery condition enters the choice between normal and fast charging and how that choice affects
-      operating profit.
+    summary: An operator earns revenue while a robot works and pays for the electricity and battery wear
+      that make its next job possible. The study schedules those decisions together. In a simulated fleet
+      sharing a charger, the robot with the middle-aged battery worked the longest and earned the most.
+      Its schedule shows how charger access and the rate at which each battery accepts energy shape the
+      value of a job.
+    citation_focus: The scheduler uses linear approximations of nonlinear charging and battery aging to
+      assign jobs and charging times to robots that share a charger.
+  search_aliases:
+  - MILP
+  - EV fleet scheduling
+  - charging scheduling
+  - mixed integer optimization
+  primary_research_area: optimization
+  research_areas:
+  - optimization
+  methods:
+  - Mixed-integer linear programming
+  - Linearization
+  - Task scheduling
+  research_problems:
+  - Fleet charging optimization
+  - Battery degradation costs
+  - Nonlinear charging profiles
+  application_domains:
+  - Electric vehicles
+  - Fleet operations
+  - Energy management
 - id: online-lfp-estimation
   title: Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter
     Estimation and Deep Neural Networks
@@ -910,7 +1383,6 @@
     paper: https://doi.org/10.1016/j.ifacol.2023.12.012
     scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Se3iqnhoufwC
     laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html
-    proceedings_series: https://ifac-control.org/publications/what-is-ifac-papersonline/
   topics:
   - lithium iron phosphate
   - current sensor bias
@@ -918,14 +1390,36 @@
   - neural networks
   note:
     path: publications/online-lfp-estimation/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: conference proceedings
     question: How can a charge estimator cope with a current sensor that is consistently wrong?
-    summary: A small, persistent error in a current sensor can grow into a large error in the charge remaining
-      in a lithium iron phosphate cell. The method updates the cell model as measurements arrive. A neural
-      network uses the updated information to estimate charge, and a filter combines estimates over time
-      according to their uncertainty. This gives the estimator a way to follow changes in the cell even
-      when the voltage varies little.
+    summary: A small offset in a current sensor can make the estimated charge drift throughout a bus trip.
+      This study uses the cell’s voltage response to correct errors that accumulate as a controller adds
+      up current. On a simulated bus drive with a positive bias of 0.2 amperes, the combined estimator
+      reduced the root mean square error in remaining charge from 10.535% for the neural network alone
+      to 2.248% of capacity.
+    citation_focus: The estimator combines an updated battery model with neural network predictions to
+      track charge when the current sensor has a bias.
+  search_aliases:
+  - LFP
+  - SOC
+  - DNN
+  - deep learning
+  - ML
+  - battery management
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  - machine-learning
+  methods:
+  - Online parameter estimation
+  - Adaptive Kalman filtering
+  - Deep neural networks
+  research_problems:
+  - State of charge estimation
+  - Current sensor bias
+  application_domains:
+  - Battery systems
 - id: bus-driving-patterns
   title: Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving
     pattern recognition
@@ -957,15 +1451,38 @@
   - supercapacitors
   note:
     path: publications/bus-driving-patterns/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: How can a bus use a different power rule for stop-and-go traffic without solving a full
       trip plan on board?
-    summary: A bus can adapt to changing traffic without planning the entire trip on board. The method
-      groups similar driving patterns in advance and prepares a rule for sharing power between a battery
-      and a supercapacitor, which handles short bursts of power. The bus selects a rule from its recent
-      speed and acceleration. In simulation, the combined cost of electricity and battery aging fell by
-      13.89% relative to the conventional rule used for comparison.
+    summary: An electric bus can prepare for a burst of acceleration by choosing how to draw power from
+      its battery and supercapacitor. This study uses a traffic forecast to select a rule prepared for
+      a similar driving pattern. On the simulated bus cycle, the combined cost of electricity and battery
+      wear fell by 13.89% against a fixed rule and by 6.81% against a controller using recent driving
+      history.
+    citation_focus: The study compares power allocation based on a traffic forecast, recent driving history
+      and a fixed rule on the same simulated bus cycle.
+  search_aliases:
+  - electric bus
+  - unsupervised learning
+  - driving cycle recognition
+  - ML
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - optimization
+  - control
+  methods:
+  - Clustering
+  - Dynamic programming
+  - Rule extraction
+  research_problems:
+  - Driving pattern recognition
+  - Power allocation
+  application_domains:
+  - Intelligent transportation systems
+  - Electric vehicles
+  - Energy management
 - id: charging-time
   title: Electric vehicle battery remaining charging time estimation considering charging accuracy and
     charging profile prediction
@@ -1004,15 +1521,37 @@
   - voltage control
   note:
     path: publications/charging-time/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Why does the charging countdown become unreliable near the end of a session?
-    summary: A charger can deliver less current than a battery requests, and the battery can also draw
-      less current by design as it fills. The method uses the charging stage to interpret the drop in
-      current. It tracks the shortfall while the requested current is steady and learns how current tapers
-      once the voltage is held constant. Compared with the traditional method in the study, the error
-      rate for time remaining fell by 73.6% during constant-current charging and 84.4% during constant-voltage
-      charging.
+    summary: A driver needs to know when a charging session will finish. Early in the session, the estimator
+      learns how closely the charger follows the current request. Later, it anticipates the drop in current
+      as the battery fills. In the constant-voltage test, the reported timing error fell from 17.534 minutes
+      to 2.735 minutes.
+    citation_focus: Charging time estimates improve when the model tracks the delivered current early
+      in a session and predicts the current taper near the end.
+  search_aliases:
+  - RBF
+  - time to full charge
+  - EV charging
+  - ML
+  primary_research_area: estimation
+  research_areas:
+  - estimation
+  - machine-learning
+  methods:
+  - Radial basis function networks
+  - Charging profile prediction
+  research_problems:
+  - Remaining charging time estimation
+  - Charging current prediction
+  application_domains:
+  - Electric vehicles
+  - Battery systems
+  full_text:
+    version: arXiv manuscript v1
+    source: https://arxiv.org/pdf/2012.05352v1
+    pages: 15
 - id: driving-conditions
   title: A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods
   authors:
@@ -1043,14 +1582,36 @@
   - fuel economy
   note:
     path: publications/driving-conditions/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Which mistakes in recognizing driving conditions actually cost fuel?
-    summary: A hybrid vehicle can use its recent speed history to recognize driving conditions and choose
-      how to supply power. The study compares classifiers individually and in combination. Letting the
-      models vote gave 91.76% recognition accuracy, compared with 90.26% for the strongest individual
-      method. A separate vehicle simulation evaluated fuel economy, giving engineers a way to judge the
-      decisions made with those labels.
+    summary: A driving label matters to a hybrid vehicle when it changes the work assigned to the engine
+      and the motor. The study compares classifiers on vehicle motion and then tests the resulting control
+      decisions in simulation. Voting recognized the largest share of driving conditions correctly at
+      91.76%. Weighted averaging produced the highest fuel economy, a 5.82% improvement over the fixed
+      reference.
+    citation_focus: The study compares recognition accuracy with the fuel economy of a hybrid vehicle
+      that uses the predicted driving class to select motor torque.
+  search_aliases:
+  - driving cycle classification
+  - ensemble learning
+  - downstream evaluation
+  - ML
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - model-evaluation
+  methods:
+  - Supervised learning
+  - Ensemble voting
+  - Classifier comparison
+  research_problems:
+  - Driving condition recognition
+  - Classification accuracy
+  - Fuel economy evaluation
+  application_domains:
+  - Intelligent transportation systems
+  - Energy management
 - id: hierarchical-q-learning
   title: Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and
     battery life of the battery/ultracapacitor electric vehicle
@@ -1082,15 +1643,38 @@
   - power allocation
   note:
     path: publications/hierarchical-q-learning/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Should a vehicle decide when to use its energy buffer separately from how much power to
       draw?
-    summary: A vehicle controller can learn when to use an ultracapacitor separately from how much power
-      to assign it. An ultracapacitor stores and releases energy in short bursts. The controller keeps
-      separate estimates of the value of activating the device and the value of each power setting while
-      it is active. In the modeled driving cycles, the authors report 8% less battery capacity loss than
-      with the comparison methods.
+    summary: A vehicle can use an ultracapacitor to handle short bursts of power. This study teaches a
+      controller to decide when to use the device and how much power to assign it. After 1,200 simulated
+      validation cycles, the battery lost 1.14% of its capacity under hierarchical control and 1.21% under
+      a single-layer controller using the same hardware.
+    citation_focus: The controller learns when to use an ultracapacitor and how much power it should supply.
+  search_aliases:
+  - RL
+  - hierarchical Q learning
+  - supercapacitors
+  primary_research_area: reinforcement-learning
+  research_areas:
+  - reinforcement-learning
+  - control
+  methods:
+  - Hierarchical reinforcement learning
+  - Q-learning
+  - Supervisory control
+  research_problems:
+  - Power allocation
+  - Battery lifetime management
+  application_domains:
+  - Electric vehicles
+  - Energy management
+  - Battery systems
+  full_text:
+    version: Journal article with repository cover
+    source: https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf
+    pages: 13
 - id: passenger-load
   title: A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger
     load prediction
@@ -1129,13 +1713,44 @@
   - cloud computing
   note:
     path: publications/passenger-load/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: What can a bus do differently if it knows how many passengers will board?
     summary: Predicting how many passengers will board a bus can change how much it costs to run the route.
       The study uses the forecast to plan when the battery should supply power and when a supercapacitor,
       a device that stores and releases energy quickly, should help. The bus follows a rule derived from
       the plan as it travels.
+    citation_focus: The study links passenger load forecast errors to the operating cost of sharing power
+      between a battery and a supercapacitor.
+  search_aliases:
+  - passenger demand
+  - electric bus
+  - decision tree ensembles
+  - ML
+  - gradient boosted decision trees
+  - GBDT
+  - passenger load forecasting
+  primary_research_area: machine-learning
+  research_areas:
+  - machine-learning
+  - optimization
+  - control
+  methods:
+  - Decision trees
+  - Gradient boosting
+  - Dynamic programming
+  - Rule extraction
+  research_problems:
+  - Passenger load prediction
+  - Power allocation
+  application_domains:
+  - Intelligent transportation systems
+  - Energy management
+  - Electric vehicles
+  full_text:
+    version: arXiv manuscript v2
+    source: https://arxiv.org/pdf/2010.15239v2
+    pages: 31
 - id: ultracapacitor-q-learning
   title: Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor
     electric vehicle
@@ -1174,15 +1789,39 @@
   - battery degradation
   note:
     path: publications/ultracapacitor-q-learning/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: How much of a range or lifetime gain comes from the controller and how much from adding
       a power buffer?
-    summary: An ultracapacitor can handle brief demands for power that would otherwise fall on the battery.
-      The controller learns how to share power by observing the effects of its choices on energy use and
-      battery wear. The study compares that combination of hardware and software with a vehicle without
-      an ultracapacitor. Across the learning and validation cycles, the equipped vehicle showed 13% to
-      20% slower battery degradation and 1.5% to 2% greater range.
+    summary: A vehicle can save battery wear by directing short power bursts to an ultracapacitor. The
+      study learns separate rules for accelerating and braking. In the validation simulation, the learned
+      controller and a prepared rule both produced a reported 0.54% battery capacity loss after 500 cycles.
+      Their driving ranges differed, which matters when choosing a controller for a fixed route.
+    citation_focus: The study learns separate power thresholds for charging and discharging an ultracapacitor
+      and compares battery wear and range on the same vehicle.
+  search_aliases:
+  - RL
+  - supercapacitors
+  - battery aging
+  primary_research_area: reinforcement-learning
+  research_areas:
+  - reinforcement-learning
+  - control
+  methods:
+  - Q-learning
+  - Supervisory control
+  research_problems:
+  - Power allocation
+  - Battery lifetime management
+  - Energy consumption reduction
+  application_domains:
+  - Electric vehicles
+  - Energy management
+  - Battery systems
+  full_text:
+    version: arXiv manuscript v1
+    source: https://arxiv.org/pdf/2010.14115v1
+    pages: 21
 - id: warm-start
   title: Learning Time Reduction Using Warm-Start Methods for a Reinforcement Learning-Based Supervisory
     Control in Hybrid Electric Vehicle Applications
@@ -1226,7 +1865,7 @@
   - hybrid vehicles
   note:
     path: publications/warm-start/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: Can an existing hybrid vehicle controller give a learning algorithm a useful head start?
     summary: Starting from an existing controller’s power choices can reduce the training a hybrid vehicle
@@ -1234,6 +1873,30 @@
       per gallon after 250 iterations with this starting information. Starting without it took 800 iterations.
       The reported 68.8% reduction measures how many learning iterations it took to reach the same fuel
       economy target.
+    citation_focus: The study measures how starting from an existing control policy changes the number
+      of learning iterations needed to reach a fuel economy target.
+  search_aliases:
+  - RL
+  - warm start reinforcement learning
+  - warm starting
+  primary_research_area: reinforcement-learning
+  research_areas:
+  - reinforcement-learning
+  - control
+  methods:
+  - Q-learning
+  - Policy initialization
+  - Supervisory control
+  research_problems:
+  - Learning time reduction
+  - Knowledge transfer
+  application_domains:
+  - Electric vehicles
+  - Energy management
+  full_text:
+    version: arXiv manuscript v1
+    source: https://arxiv.org/pdf/2010.14575v1
+    pages: 25
 - id: electrode-disintegration
   title: Disintegration of Meatball Electrodes for LiNi x Mn y Co z O2 Cathode Materials
   authors:
@@ -1243,6 +1906,7 @@
     family: de Vasconcelos
   - given: J.
     family: Shi
+    orcid: 0000-0003-2337-231X
   - given: J.
     family: Li
   - given: K.
@@ -1266,11 +1930,36 @@
   - electrode connectivity
   note:
     path: publications/electrode-disintegration/README.md
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-15'
     paper_version: journal record
     question: What breaks inside a cathode particle as a battery cycles?
-    summary: A particle in a battery’s positive electrode can lose electrical contact within its own structure.
-      By following the same regions under a microscope during repeated charging and discharging, the study
-      identified gaps opening between the smaller grains that make up the particle. Losing those contacts
-      can interrupt the paths that carry current and raise the cell’s impedance, a measure of how much
-      it opposes a varying current.
+    summary: An electrode particle can lose contact between its grains as a battery charges and discharges.
+      The researchers returned to marked regions under a microscope and compared the images with the cells’
+      electrical response. Over 100 cycles in the same voltage window, the slower of the tested rates
+      produced more grain separation and higher resistance. The result connects a visible change inside
+      a particle to a change measurable at the cell terminals.
+    citation_focus: The study relates grain separation in microscope images to measured impedance and
+      modeled stress in a battery electrode.
+  search_aliases:
+  - Junzhe Shi
+  - finite element analysis
+  - cathode fracture
+  - finite element method
+  - FEM
+  primary_research_area: mechanics
+  research_areas:
+  - mechanics
+  methods:
+  - Microscopy
+  - Finite element modeling
+  - Fracture modeling
+  research_problems:
+  - Particle fracture
+  - Loss of electrical contact
+  application_domains:
+  - Materials science
+  - Battery systems
+  full_text:
+    version: Manuscript at OSTI
+    source: https://www.osti.gov/servlets/purl/1424455
+    pages: 20

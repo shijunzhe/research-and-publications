@@ -1,0 +1,39 @@
+[
+  {
+    "id": "xu2022hierarchicalqlearning",
+    "citation-key": "xu2022hierarchicalqlearning",
+    "type": "article-journal",
+    "title": "Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery life of the battery/ultracapacitor electric vehicle",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Quan",
+        "family": "Zhou"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.est.2021.103925",
+    "URL": "https://doi.org/10.1016/j.est.2021.103925",
+    "keyword": "hierarchical reinforcement learning, q-learning, battery aging, power allocation, supervisory control, battery lifetime management, electric vehicles, energy management, battery systems",
+    "container-title": "Journal of Energy Storage",
+    "volume": "46",
+    "page": "103925"
+  }
+]

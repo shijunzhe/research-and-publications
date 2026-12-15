@@ -1,0 +1,43 @@
+[
+  {
+    "id": "xu2021ultracapacitorqlearning",
+    "citation-key": "xu2021ultracapacitorqlearning",
+    "type": "article-journal",
+    "title": "Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor electric vehicle",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      },
+      {
+        "given": "Zhe",
+        "family": "Wang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2021.120705",
+    "URL": "https://doi.org/10.1016/j.energy.2021.120705",
+    "keyword": "ultracapacitors, electric vehicle range, q-learning, battery degradation, supervisory control, power allocation, battery lifetime management, energy consumption reduction, electric vehicles, energy management, battery systems",
+    "container-title": "Energy",
+    "volume": "229",
+    "page": "120705"
+  }
+]

@@ -1,4 +1,8 @@
 events:
+- date: '2025'
+  type: related-work
+  description: Jiang, Molina, Shi and Moura described cell-level inverter control for driving range and battery life.
+  source: https://doi.org/10.2139/ssrn.5348587
 - date: '2026-04-08'
   type: preprint-v1
   description: The arXiv title for v1 is “Model-Agnostic Energy Throughput Control for Range and Lifetime Extension

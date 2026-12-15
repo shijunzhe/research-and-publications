@@ -1,6 +1,6 @@
 id: hierarchical-q-learning
-title: Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery life
-  of the battery/ultracapacitor electric vehicle
+title: Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery
+  life of the battery/ultracapacitor electric vehicle
 authors:
 - given: Bin
   family: Xu
@@ -29,11 +29,34 @@ topics:
 - power allocation
 note:
   path: publications/hierarchical-q-learning/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Should a vehicle decide when to use its energy buffer separately from how much power to draw?
-  summary: A vehicle controller can learn when to use an ultracapacitor separately from how much power to
-    assign it. An ultracapacitor stores and releases energy in short bursts. The controller keeps
-    separate estimates of the value of activating the device and the value of each power setting while it
-    is active. In the modeled driving cycles, the authors report 8% less battery capacity loss than with
-    the comparison methods.
+  summary: A vehicle can use an ultracapacitor to handle short bursts of power. This study teaches a controller
+    to decide when to use the device and how much power to assign it. After 1,200 simulated validation cycles,
+    the battery lost 1.14% of its capacity under hierarchical control and 1.21% under a single-layer controller
+    using the same hardware.
+  citation_focus: The controller learns when to use an ultracapacitor and how much power it should supply.
+search_aliases:
+- RL
+- hierarchical Q learning
+- supercapacitors
+primary_research_area: reinforcement-learning
+research_areas:
+- reinforcement-learning
+- control
+methods:
+- Hierarchical reinforcement learning
+- Q-learning
+- Supervisory control
+research_problems:
+- Power allocation
+- Battery lifetime management
+application_domains:
+- Electric vehicles
+- Energy management
+- Battery systems
+full_text:
+  version: Journal article with repository cover
+  source: https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf
+  pages: 13

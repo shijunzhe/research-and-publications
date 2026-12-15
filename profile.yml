@@ -1,9 +1,9 @@
 name: Junzhe Shi
 degree: PhD
-summary: I develop methods to improve the reliability of artificial intelligence (AI) systems. My current research focuses on vision-language models (VLMs), visual reasoning and model evaluation.
-focus: My recent work examines why vision-language models miss small objects in complex images and how they can report an incorrect count even when they locate every object. I develop theoretical and computational methods to address these failures.
-affiliation: I am the Chief Technology Officer at [Quotr.ai](https://quotr.ai/), where we build AI systems that interpret construction drawings and estimate project costs.
-education: I earned my Ph.D. at UC Berkeley, where I focused on systems engineering.
+summary: Junzhe Shi develops theoretical and computational methods to improve the reliability of artificial intelligence (AI) systems. His current research focuses on vision-language models (VLMs), visual reasoning and model evaluation.
+focus: His recent work examines why VLMs miss small objects in complex images and how they can locate every object yet report an incorrect count.
+affiliation: Shi is the Chief Technology Officer at [Quotr.ai](https://quotr.ai/), where he and his team build AI systems that interpret construction drawings and estimate project costs.
+education: He earned his PhD at UC Berkeley, where his research focused on systems engineering.
 background:
   - id: imoe
     text: The battery forecasting study uses a short charging record and the proposed duty cycle to predict how a retired cell will age.
@@ -18,3 +18,4 @@ profiles:
   Google Scholar: https://scholar.google.com/citations?user=Fh8qFr4AAAAJ&hl=en
   ORCID: https://orcid.org/0000-0003-2337-231X
   GitHub: https://github.com/shijunzhe
+  Email: mailto:junzhe@berkeley.edu

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "huang2026imoe",
+    "citation-key": "huang2026imoe",
+    "type": "article-journal",
+    "title": "iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts",
+    "author": [
+      {
+        "given": "Xinghao",
+        "family": "Huang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Chen",
+        "family": "Liang"
+      },
+      {
+        "given": "Yining",
+        "family": "Tang"
+      },
+      {
+        "given": "Jiawei",
+        "family": "Chen"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuqi",
+        "family": "Li"
+      },
+      {
+        "given": "Bizhong",
+        "family": "Xia"
+      },
+      {
+        "given": "Guangmin",
+        "family": "Zhou"
+      },
+      {
+        "given": "Xuan",
+        "family": "Zhang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41467-026-69369-1",
+    "URL": "https://doi.org/10.1038/s41467-026-69369-1",
+    "keyword": "second-life batteries, degradation forecasting, mixture of experts, partial charging, capacity trajectories, deep learning, recurrent neural networks, time series forecasting, battery degradation forecasting, interpretable prediction, battery systems, battery reuse",
+    "container-title": "Nature Communications",
+    "volume": "17",
+    "issue": "1",
+    "page": "2549"
+  }
+]

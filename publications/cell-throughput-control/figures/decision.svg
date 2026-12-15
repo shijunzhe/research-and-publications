@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
-<title id="title">Routing more work through healthier cells can help a pack deliver more energy before a cell reaches its limit.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Cell health and charge. Route more work to healthier cells. Preserve usable discharge energy.</desc>
+<title id="title">The controller favors healthier cells during charging and balances their remaining usable charge during driving.</title>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The controller assigns more of the load to healthier cells so the pack can deliver more of its stored energy.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

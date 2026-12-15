@@ -1,0 +1,42 @@
+[
+  {
+    "id": "shi2024fuelcellship",
+    "citation-key": "shi2024fuelcellship",
+    "type": "paper-conference",
+    "title": "Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Ulf Jakob Flø",
+        "family": "Aarsnes"
+      },
+      {
+        "given": "Dagfinn",
+        "family": "Nærheim"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/ecc64448.2024.10591110",
+    "URL": "https://doi.org/10.23919/ecc64448.2024.10591110",
+    "keyword": "marine propulsion, fuel cells, power scheduling, multiple time scales, multi-time-scale scheduling, power allocation, scheduling frequency, fuel cell dispatch, fuel and degradation costs, fuel cell systems, energy management",
+    "container-title": "2024 European Control Conference (ECC)",
+    "page": "192-199"
+  }
+]

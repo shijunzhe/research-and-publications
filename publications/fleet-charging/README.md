@@ -10,15 +10,15 @@ Journal article · Energy · 2023
 
 [Publication record](https://doi.org/10.1016/j.energy.2023.129094) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:LkGwnXOMwfcC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1016/j.energy.2023.129094) appears in *Energy*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1016/j.energy.2023.129094) appears in *Energy*.
 
 ### Author Summary
 
-Fast charging can free a vehicle for another job. The value of that job determines how much additional battery wear and electricity cost the operator can justify. The study schedules work and charging together, accounting for how charging slows as a battery fills. Its fleet case shows how battery condition enters the choice between normal and fast charging and how that choice affects operating profit.
+An operator earns revenue while a robot works and pays for the electricity and battery wear that make its next job possible. The study schedules those decisions together. In a simulated fleet sharing a charger, the robot with the middle-aged battery worked the longest and earned the most. Its schedule shows how charger access and the rate at which each battery accepts energy shape the value of a job.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Which vehicles should work and which should charge? When does the next job justi
 
 ### Keywords
 
-Search terms include fleet scheduling, battery aging, nonlinear charging and electric robots.
+The scheduler uses linear approximations of nonlinear charging and battery aging to assign jobs and charging times to robots that share a charger.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Mathematical Optimization and Scheduling](../../research/optimization.md) |
+| Methods | [Mixed-integer linear programming](../by-method.md#mixed-integer-linear-programming) · [Linearization](../by-method.md#linearization) · [Task scheduling](../by-method.md#task-scheduling) |
+| Research problems | Fleet charging optimization · Battery degradation costs · Nonlinear charging profiles |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Fleet operations](../by-application.md#fleet-operations) · [Energy management](../by-application.md#energy-management) |
+| Related terms | fleet scheduling · battery aging · electric robots |
 
 ## Historical Context
 
@@ -48,9 +56,9 @@ The fleet objective includes both the time a connector is occupied and a cost fo
 
 ## Scientific Contributions
 
-![Jobs, chargers and battery condition. Schedule work and charging together. Value the next available departure.](figures/decision.svg)
+![The scheduler assigns jobs and charging times together, so the next job and the electricity price both affect which vehicle uses a charger.](figures/decision.svg)
 
-*Scheduling charging alongside vehicle assignments reveals how a charging decision affects the next departure.* The green markers show the starting point, decision and outcome from top to bottom.
+*When electricity prices peak, the fleet can switch the charger to a robot that needs less power.* The green markers show the starting point, decision and outcome from top to bottom.
 
 ### Core Ideas
 
@@ -58,18 +66,26 @@ Represent changes in charging speed and battery wear in a form that a fleet sche
 
 ### Methodology
 
-The authors replace nonlinear relationships with linear approximations. A mixed-integer linear program assigns work and charging modes while tracking energy and capacity constraints. Its objective balances operating income with electricity and aging costs.
+The scheduler assigns each robot an activity for each five-minute interval of a three-hour shift. A robot can work, return, wait or charge at a normal or fast rate. The model limits how many robots can charge together. It approximates the energy gained and the battery wear in each interval with straight line segments, so a mixed-integer linear program can choose a feasible sequence that maximizes revenue after electricity and wear costs.
 
 ### Key Findings
 
-The numerical case study shows how battery health affects fleet operation and how the choice between normal and fast charging enters the profit calculation.
+In the simulation with one charger, the robot with the middle-aged battery earned the highest profit. It worked for 100 minutes and used fast charging for 60 minutes.
+
+Table III reports work and charging time during a three-hour shift. The robots shared a charger and earned 100 US dollars per hour of work.
+
+| Robot and battery condition | Work (minutes) | Normal charging (minutes) | Fast charging (minutes) |
+| --- | --- | --- | --- |
+| 1, beginning of life | 95 | 5 | 55 |
+| 2, middle of life | 100 | 0 | 60 |
+| 3, end of life | 60 | 20 | 25 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the September 2023 author manuscript. The links lead to the [publication record](https://doi.org/10.1016/j.energy.2023.129094).
 
-- [E1](https://doi.org/10.1016/j.energy.2023.129094) · Abstract, linear approximations and scheduling objective
-- [E2](https://doi.org/10.1016/j.energy.2023.129094) · Abstract, numerical fleet case and managerial insights
+- [E1](https://doi.org/10.1016/j.energy.2023.129094) · File page 5, Figure 3 and constraint 18, with the scheduling horizon on page 8
+- [E2](https://doi.org/10.1016/j.energy.2023.129094) · File page 12, Table III and Figures 17 and 18, with the switch at minute 115 in Figures 13 to 16 on page 11
 
 ## Understanding the Results
 
@@ -79,7 +95,7 @@ The value of a faster charge depends on the job it makes possible and on who nee
 
 ### Examples and Counterexamples
 
-A dispatcher may have a nearly full vehicle at the connector and another due to depart soon. The scheduler weighs the extra energy the first vehicle could take against the time left for the next one. If a second connector is free, the conflict between those departures disappears. This example illustrates how a shared resource changes the value of a minute of charging.
+The price of electricity reaches its peak at minute 115. Robot 1 stops fast charging and waits, while Robot 3 takes the connector at the normal rate. Figures 13 and 15 show the handover. Figure 16 shows why the fleet can pay less for electricity at that instant even as the price rises.
 
 ### Assumptions
 
@@ -108,7 +124,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The fleet study compares schedules for a specified set of jobs and available chargers. Leijon reviews how charging affects battery wear. Comparing schedules on the same jobs and chargers would isolate how the assumed cost of wear changes the choice of charging rate.
+The authors compared schedules for a specified set of jobs and available chargers. Leijon reviewed how charging choices affect battery wear. A dispatcher could test the scheduling consequence by changing the assumed cost of wear while holding jobs, charger availability and electricity prices fixed, then comparing the chosen rates and completion times.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4386700242)
 
@@ -150,7 +166,7 @@ A charger reservation has an opportunity cost. Keeping it occupied for one vehic
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, fleet scheduling](https://doi.org/10.1016/j.energy.2023.129094)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1016/j.energy.2023.129094)
 
 ### Original Motivation
 
@@ -158,11 +174,11 @@ The time a vehicle spends at a charger affects which jobs it can take and when t
 
 ### Lessons Learned
 
-The value of another minute at a charger depends on the next departure. A nearly full vehicle may gain little energy in that minute. Giving the slot to a vehicle close to its departure deadline could make an entire job feasible. That is why a charging schedule needs to be evaluated alongside the work schedule.
+The charger changes hands at the moment electricity reaches its peak price. At [minute 115 in Figures 13 to 16 on page 11](https://doi.org/10.1016/j.energy.2023.129094), Robot 1 stops fast charging and Robot 3 begins charging at the normal rate. The fleet draws less power. For a dispatcher, I would show the handover alongside the electricity price and each robot’s next assignment.
 
 ### What I Would Do Differently Today
 
-A dispatcher facing a delay could compare the next feasible departure under normal and fast charging for both vehicles sharing a connector. Showing the jobs each choice preserves and the extra cost of charging would make the trade visible while a reassignment is still possible.
+I would give a dispatcher the option to hold the current reservation or transfer it to the waiting robot. For each choice I would display the next job each robot could finish, the expected energy bill and the wear cost.
 
 ## Future Directions
 
@@ -190,13 +206,13 @@ The numerical case uses job availability, charger limits and information about b
 
 ### Reproduction Instructions
 
-Begin with the [journal abstract](https://doi.org/10.1016/j.energy.2023.129094) and identify the decisions to assign jobs and choose a charging mode. For a particular schedule, follow an available vehicle from its starting charge to its next departure. Compare the income from feasible jobs with electricity and aging costs. Reconstructing a numerical schedule requires the job windows, connector limits, prices and battery parameters for that case.
+Start with the battery conditions in Table II and the price trace in Figure 12. Read the action of each robot at minute 115 in Figure 13, then follow its energy level and charging rate in Figures 14 and 15. Use Table III for the single charger schedule and Table IV for the separate case with three chargers.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.energy.2023.129094) for fleet scheduling with charging taper and battery wear. The journal abstract describes a numerical scheduling case with normal and fast charging. A profit comparison needs the job windows, electricity prices and battery aging assumptions.
+Cite the [journal article](https://doi.org/10.1016/j.energy.2023.129094) for the scheduling formulation. Identify the number of chargers and the task payment when citing the allocation of time in Tables III and IV of the author manuscript.
 
 ### BibTeX
 
@@ -211,6 +227,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Charging strategies and battery ageing for electric vehicles: A review](https://doi.org/10.1016/j.esr.2025.101641) (2025).
 
 ## Revision History
+
+On December 15, 2026, the guide added a comparison of the robots’ schedules and the handover at peak electricity price. It also explains how to compare charging schedules under different assumptions about wear.
 
 This guide was revised on December 14, 2026, using [Energy, 2023](https://doi.org/10.1016/j.energy.2023.129094). The [research timeline](history.yml) records the dates of the underlying work.
 

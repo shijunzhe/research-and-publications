@@ -25,7 +25,6 @@ links:
   paper: https://doi.org/10.1016/j.ifacol.2023.12.012
   scholar: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Se3iqnhoufwC
   laboratory: https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html
-  proceedings_series: https://ifac-control.org/publications/what-is-ifac-papersonline/
 topics:
 - lithium iron phosphate
 - current sensor bias
@@ -33,11 +32,33 @@ topics:
 - neural networks
 note:
   path: publications/online-lfp-estimation/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: conference proceedings
   question: How can a charge estimator cope with a current sensor that is consistently wrong?
-  summary: A small, persistent error in a current sensor can grow into a large error in the charge
-    remaining in a lithium iron phosphate cell. The method updates the cell model as measurements arrive.
-    A neural network uses the updated information to estimate charge, and a filter combines estimates
-    over time according to their uncertainty. This gives the estimator a way to follow changes in the
-    cell even when the voltage varies little.
+  summary: A small offset in a current sensor can make the estimated charge drift throughout a bus trip.
+    This study uses the cell’s voltage response to correct errors that accumulate as a controller adds up
+    current. On a simulated bus drive with a positive bias of 0.2 amperes, the combined estimator reduced
+    the root mean square error in remaining charge from 10.535% for the neural network alone to 2.248% of
+    capacity.
+  citation_focus: The estimator combines an updated battery model with neural network predictions to track
+    charge when the current sensor has a bias.
+search_aliases:
+- LFP
+- SOC
+- DNN
+- deep learning
+- ML
+- battery management
+primary_research_area: estimation
+research_areas:
+- estimation
+- machine-learning
+methods:
+- Online parameter estimation
+- Adaptive Kalman filtering
+- Deep neural networks
+research_problems:
+- State of charge estimation
+- Current sensor bias
+application_domains:
+- Battery systems

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "jiang2026covariancerecalibration",
+    "citation-key": "jiang2026covariancerecalibration",
+    "type": "article-journal",
+    "title": "Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.automatica.2026.113295",
+    "URL": "https://doi.org/10.1016/j.automatica.2026.113295",
+    "keyword": "nonlinear kalman filters, covariance estimation, measurement updates, uncertainty calibration, nonlinear kalman filtering, covariance recalibration, uncertainty quantification, filter overconfidence, state estimation, dynamical systems, battery systems",
+    "container-title": "Automatica",
+    "volume": "194",
+    "page": "113295"
+  }
+]

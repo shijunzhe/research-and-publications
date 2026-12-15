@@ -10,15 +10,15 @@ Journal article · IEEE Transactions on Transportation Electrification · 2022
 
 [Publication record](https://doi.org/10.1109/tte.2021.3127194) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:W7OEmFMy1HYC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1109/tte.2021.3127194) appears in *IEEE Transactions on Transportation Electrification*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1109/tte.2021.3127194) appears in *IEEE Transactions on Transportation Electrification*.
 
 ### Author Summary
 
-A hybrid vehicle can use its recent speed history to recognize driving conditions and choose how to supply power. The study compares classifiers individually and in combination. Letting the models vote gave 91.76% recognition accuracy, compared with 90.26% for the strongest individual method. A separate vehicle simulation evaluated fuel economy, giving engineers a way to judge the decisions made with those labels.
+A driving label matters to a hybrid vehicle when it changes the work assigned to the engine and the motor. The study compares classifiers on vehicle motion and then tests the resulting control decisions in simulation. Voting recognized the largest share of driving conditions correctly at 91.76%. Weighted averaging produced the highest fuel economy, a 5.82% improvement over the fixed reference.
 
 ### Research Questions
 
@@ -26,7 +26,14 @@ Does combining supervised models improve recognition on unseen examples? Does th
 
 ### Keywords
 
-Search terms include driving condition recognition, supervised learning, ensemble voting and fuel economy.
+The study compares recognition accuracy with the fuel economy of a hybrid vehicle that uses the predicted driving class to select motor torque.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) · [Artificial Intelligence (AI) Reliability and Model Evaluation](../../research/model-evaluation.md) |
+| Methods | [Supervised learning](../by-method.md#supervised-learning) · [Ensemble voting](../by-method.md#ensemble-voting) · [Classifier comparison](../by-method.md#classifier-comparison) |
+| Research problems | Driving condition recognition · Classification accuracy · Fuel economy evaluation |
+| Applications | [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) · [Energy management](../by-application.md#energy-management) |
 
 ## Historical Context
 
@@ -48,7 +55,7 @@ Testing combinations of classifiers alongside vehicle outcomes makes recognition
 
 ## Scientific Contributions
 
-![Labeled movement histories. Combine classifier predictions. Use the predicted driving condition.](figures/decision.svg)
+![The system combines predictions from classifiers trained on labeled vehicle movements and uses the selected driving condition to choose a control rule.](figures/decision.svg)
 
 *Combining the predictions of several classifiers gives the controller a driving condition it can use to select a rule.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +65,27 @@ Compare individual classifiers and combinations of their decisions. Follow the p
 
 ### Methodology
 
-The authors compare twelve supervised methods trained on labeled driving patterns. One combination assigns different weights to the outputs. Another lets the models vote. A separate held-out set checks recognition away from the training examples.
+The recognizer uses a moving window of vehicle motion. It summarizes each window with 22 features and assigns a driving class. The study compares individual classifiers with two ways to combine them. One averages their estimates with weights, and the other lets the classifiers vote. The vehicle controller uses the selected class to change how much torque the electric motor supplies at a given level of battery charge.
 
 ### Key Findings
 
-The leading individual tree method reached 90.26% recognition accuracy. Weighted averaging reached 90.43% and voting reached 91.76%. In the plug-in hybrid simulation, the paper reports fuel economy improvements of 3.88% to 5.82% against its baseline.
+Voting gave the highest recognition accuracy. Weighted averaging gave the highest duration-weighted fuel economy in the vehicle simulation.
+
+The recognition percentages come from the classifier comparison on page 5. [Table 2 on page 7](https://doi.org/10.1109/tte.2021.3127194) weights each driving cycle by its duration. The fuel economy column expresses the combined fuel and electricity use as miles per gallon of gasoline equivalent. The fixed reference uses a controller setting that combines 55% urban and 45% highway driving.
+
+| Control input | Correct driving labels | Equivalent miles per gallon | Improvement over fixed reference |
+| --- | --- | --- | --- |
+| Fixed reference | Fixed setting | 23.75 | Reference |
+| Best individual classifier (Extra Tree) | 90.26% | 24.70 | 3.88% |
+| Weighted estimates | 90.43% | 25.21 | 5.82% |
+| Vote | 91.76% | 25.18 | 5.69% |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the early IEEE article. The links lead to the [publication record](https://doi.org/10.1109/tte.2021.3127194).
 
-- [E1](https://doi.org/10.1109/tte.2021.3127194) · Abstract, supervised classifiers and combinations
-- [E2](https://doi.org/10.1109/tte.2021.3127194) · Abstract, recognition accuracy and vehicle simulation
+- [E1](https://doi.org/10.1109/tte.2021.3127194) · File page 5, Figures 6 to 8 and the holdout examples in Figure 9 on page 6
+- [E2](https://doi.org/10.1109/tte.2021.3127194) · File page 7, Table 2 and the discussion of duration weighting, with recognition scores on page 5
 
 ## Understanding the Results
 
@@ -79,7 +95,7 @@ Mislabeling two similar trips may leave the power split unchanged. A rarer error
 
 ### Examples and Counterexamples
 
-A speed history enters the classifier and a driving condition label comes out. Two candidate labels can select the same action at a given battery charge, making their disagreement irrelevant at that instant.
+An urban drive can contain a sustained stretch at highway speed. A short window can place the entire observation inside that stretch. Figure 6 shows how recognition changes with the window length. Figure 9 shows the practical cost of using 180 seconds of history, since the first prediction arrives after the window fills.
 
 ### Assumptions
 
@@ -108,7 +124,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original study measures recognition on held-out data and fuel economy in a vehicle simulation. To test the link between them, compare the labels on the same driving cycles and use the same rule to translate each label into a power command.
+The authors evaluated recognition on trips held out of training and fuel economy in a vehicle simulation. Another team could compare classifiers on the same driving cycles and keep the rule that converts a label into a power command fixed. The resulting commands would show which classification errors change fuel use.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W3214035158)
 
@@ -152,7 +168,7 @@ A confusion matrix can be annotated with the action each mistaken label triggere
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, recognition and fuel economy](https://doi.org/10.1109/tte.2021.3127194)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1109/tte.2021.3127194)
 
 ### Original Motivation
 
@@ -160,11 +176,13 @@ A controller needs to recognize a change in driving conditions in time to choose
 
 ### Lessons Learned
 
-The fuel cost of a classification error depends on which power command the controller sends. Two labels can select the same power setting. A rarer confusion can switch the power source during acceleration. Following the label into the controller connects prediction accuracy to the cost of acting on a mistake.
+The choice of measure changed which method came out ahead. Voting classified the driving conditions most accurately, with 91.76% correct labels. In the simulation, weighted averaging delivered the highest fuel economy when each driving cycle was weighted by its duration. [Table 2 on page 7](https://doi.org/10.1109/tte.2021.3127194) reports 25.21 miles per gallon of gasoline equivalent for weighted averaging and 25.18 for voting.
+
+I pay particular attention to mistakes during acceleration. A label changes fuel use through the command that divides the work between the engine and the motor. Two labels can lead to the same command while the car coasts and different commands as it accelerates.
 
 ### What I Would Do Differently Today
 
-A useful evaluation would pair each mistaken label with the power decision it changed. Comparing fuel use under the predicted and reference labels at the same demand and battery charge would help identify which distinctions deserve more attention during training.
+I would replay the same speed trace from the same starting charge and mark the moments when the predicted and correct labels call for different amounts of motor torque. Following the resulting energy use through the rest of the drive would show which classification errors matter most for fuel economy.
 
 ## Future Directions
 
@@ -192,13 +210,13 @@ The paper separates labeled driving-cycle data, a held-out recognition test and 
 
 ### Reproduction Instructions
 
-Read recognition accuracy for the individual tree, weighted combination and vote. Then locate the vehicle simulation baseline and keep fuel economy separate from the held-out recognition score.
+Compare the labeled cycles in Figure 1 with the input windows in Figure 6. Use Figure 9 to locate a change in the predicted label, then follow the motor torque rule in Figure 11. In Table 2, read each driving cycle before comparing the duration-weighted rows against the combined fixed setting.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1109/tte.2021.3127194) for the distinction between driving classification and simulated fuel economy. The abstract reports recognition accuracy for individual and combined classifiers. The fuel economy comparison comes from a separate vehicle simulation with its own baseline.
+Cite the [journal article](https://doi.org/10.1109/tte.2021.3127194) for the effect of combining classifiers. Use the recognition results for classification accuracy and Table 2 for simulated fuel economy. The two rankings answer different engineering questions.
 
 ### BibTeX
 
@@ -214,6 +232,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition](https://doi.org/10.1016/j.energy.2021.122752) (2022).
 
 ## Revision History
+
+On December 15, 2026, the guide added the classifier rankings, the fuel economy reference and the cost of waiting for a full observation window. It also explains how to trace classification errors into power commands.
 
 This guide was revised on December 14, 2026, using [IEEE Transactions on Transportation Electrification, 2022](https://doi.org/10.1109/tte.2021.3127194). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,25 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The microscopy follows regions over time. A finite element model divides a larger particle into small
-    regions to estimate lithium concentration and stress. A fracture model lets interfaces progressively lose their
-    ability to carry load.
-  scope: The comparison depends on the material, particle structure and cycling protocol. The fracture analysis
-    depends on the assumed mechanical properties of the interfaces.
-  source: https://doi.org/10.1007/s11340-017-0292-0
-  version: Experimental Mechanics, 2018
-  locator: Abstract, marked regions and particle modeling
+  statement: The researchers made a small crack as a landmark and used a scanning electron microscope to return
+    to the same clusters of grains after cycling. Matching locations makes a gap that opened during cycling
+    easier to distinguish from a gap already present when the electrode was made.
+  scope: The rate comparison uses nickel manganese cobalt oxide electrodes cycled 100 times between 3 and 4.3
+    volts. The resistance values come from fitting the measured electrical response.
+  source: https://www.osti.gov/servlets/purl/1424455#page=9
+  version: Manuscript at OSTI
+  locator: File pages 9 to 10, Description of Figures 3 to 5
 - id: E2
   kind: reported result
-  statement: The authors identify separation of primary particles as a major source of damage and connect lost conducting
-    paths to increased impedance, the opposition to varying current. Under the tested conditions, slower charging
-    produced more structural damage, with comparatively weak sensitivity to the cycling voltage window.
-  scope: The charging-rate comparison tracks structural damage in the tested cathodes. To connect that damage
-    to driving range, measure how much usable energy the cell delivers after cycling.
-  source: https://doi.org/10.1007/s11340-017-0292-0
-  version: Experimental Mechanics, 2018
-  locator: Abstract, interface separation, charging rate and voltage window
-
+  statement: After 100 cycles between 3 and 4.3 volts, the marked regions showed more separation between grains
+    at 0.5C than at 2C. These rates correspond to currents that would transfer the nominal capacity in two
+    hours and half an hour, respectively. The half cells cycled at 0.5C also had higher fitted resistance to
+    transport through the surface layer and to charge transfer at the interface.
+  scope: The rate comparison uses nickel manganese cobalt oxide electrodes cycled 100 times between 3 and 4.3
+    volts. The resistance values come from fitting the measured electrical response.
+  source: https://www.osti.gov/servlets/purl/1424455#page=13
+  version: Manuscript at OSTI
+  locator: File page 13, Table 3 discussion and interpretation of the microscopy
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

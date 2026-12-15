@@ -1,8 +1,8 @@
 # Revisiting The Nature and Strategy of Minimizing the Total Travel Time for Long-Distance Driving of an EV
 
-## 2026-12-14
+## 2026-12-15
 
-[Journal abstract, simulated itinerary](https://doi.org/10.1109/tte.2024.3365009) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1109/tte.2024.3365009) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,10 @@ A driver choosing a route also chooses which charging stations are within reach.
 
 ### Lessons Learned
 
-The station that changes the route decision can be more important than the longest stop. A few extra minutes at a particular charger may erase the time saved on the road. That comparison explains why the charging curve for the actual vehicle belongs in a route planner.
+Counting stops would have led me to prefer the slower itinerary in the [charging model comparison](https://doi.org/10.1109/tte.2024.3365009). The deciding quantity is the time spent gaining the last part of a charge relative to driving to another station and plugging in again.
 
 ### What I Would Do Differently Today
 
-When two itineraries have similar arrival times, the planner could identify the delay at a charging stop that would make the other route faster. A driver could then decide whether a fresh estimate of the queue at that station is worth obtaining before taking the detour.
+I would show the driver how long the next station could keep the car waiting before charging longer at the current stop becomes faster. I would update that comparison as the queue and the predicted charge on arrival change.
 
 [Return to the guide](README.md#authors-retrospective)

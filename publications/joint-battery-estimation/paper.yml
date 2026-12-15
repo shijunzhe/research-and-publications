@@ -28,11 +28,31 @@ topics:
 - open-circuit voltage
 note:
   path: publications/joint-battery-estimation/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: proceedings version
   question: When an older cell gives an unexpected voltage, should a filter revise charge or health?
   summary: A battery loses charge during a trip and loses the capacity to hold charge as it ages. The
     same voltage reading can therefore mean different things at different stages of its life. The study
-    adjusts the relationship between voltage and charge as the battery ages and updates how much
-    confidence the estimator places in each estimate. In simulations, the method improved joint estimates
-    of charge and health compared with two conventional filters.
+    adjusts the relationship between voltage and charge as the battery ages and updates how much confidence
+    the estimator places in each estimate. In simulations, the method improved joint estimates of charge
+    and health compared with two conventional filters.
+  citation_focus: The study examines how aging and uncertainty in sensor measurements affect joint estimates
+    of battery charge and health.
+search_aliases:
+- EKF
+- SOC
+- SOH
+- Kalman filter
+- battery management
+primary_research_area: estimation
+research_areas:
+- estimation
+methods:
+- Extended Kalman filtering
+- Joint state estimation
+research_problems:
+- State of charge estimation
+- State of health estimation
+- Covariance estimation
+application_domains:
+- Battery systems

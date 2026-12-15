@@ -1,0 +1,37 @@
+[
+  {
+    "id": "shi2026zoomin",
+    "citation-key": "shi2026zoomin",
+    "type": "article",
+    "title": "Why VLMs Miss Small Objects, and When Zooming In Is Safe",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuan",
+        "family": "Gan"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2610.09313",
+    "URL": "https://arxiv.org/abs/2610.09313",
+    "keyword": "vision-language models, small-object detection, visual search, image tiling, engineering drawings, visual counting, visual reasoning, model evaluation, symbol spotting in engineering drawings, recall guarantees, scale-controlled comparisons, geometric coverage analysis, computer vision",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2610.09313",
+    "version": "v3"
+  }
+]

@@ -1,25 +1,26 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The study represents driving segments with ten features and groups them into sixteen patterns using
-    a clustering method that assigns similar observations to a common center. Dynamic programming supplies power
-    decisions from which the authors extract rules for the battery and supercapacitor.
-  scope: The group centers must cover the operating patterns encountered on the route. The power rules also depend
-    on the characteristics of the storage devices.
+  statement: The authors group driving segments into sixteen patterns using ten features of vehicle motion.
+    For each representative segment, the authors use dynamic programming to compare how each power choice affects
+    the cost of the rest of the drive. Each pattern receives a rule the bus can apply during operation. The
+    controller with cloud assistance selects a pattern using the forecast for the next 300 seconds. The controller
+    using local history looks back 100 seconds.
+  scope: China Bus Driving Cycle simulation. The controller with cloud assistance uses a 300-second forecast.
+    The controller using driving history uses 100 seconds of past motion.
   source: https://doi.org/10.1016/j.energy.2021.122752
-  version: Energy, 2022
-  locator: Abstract and Figure 1, pattern recognition and rule extraction
+  version: Journal proof
+  locator: File page 6, Pattern selection and the prediction window, with the comparison controllers on pages
+    7 and 8
 - id: E2
   kind: reported result
-  statement: The simulation reports a 13.89% reduction in combined electricity and battery aging cost relative
-    to the conventional rule-based method. The comparison includes both the recognition step and the rules used
-    after recognition.
-  scope: The 13.89% saving combines the cost of electricity and the value assigned to battery aging. The comparison
-    uses the conventional rule as its baseline.
+  statement: The controller with a traffic forecast reduced the combined cost of electricity and battery wear
+    by 13.89% relative to a fixed rule and by 6.81% relative to recognition using past motion.
+  scope: China Bus Driving Cycle simulation. The controller with cloud assistance uses a 300-second forecast.
+    The controller using driving history uses 100 seconds of past motion.
   source: https://doi.org/10.1016/j.energy.2021.122752
-  version: Energy, 2022
-  locator: Highlights and abstract, conventional rule comparison
-
+  version: Journal proof
+  locator: File page 8, Costs of the three strategies and Figure 12 on page 10
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

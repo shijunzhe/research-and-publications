@@ -10,11 +10,11 @@ Journal article · IEEE Transactions on Transportation Electrification · 2026 �
 
 [Publication record](https://doi.org/10.1109/tte.2026.3725087) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:QIV2ME_5wuYC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf)
 
 ### Original Abstract
 
-The [journal record](https://doi.org/10.1109/tte.2026.3725087) and the [preprint abstract](https://arxiv.org/abs/2604.06681v1) use different titles. The reference case below follows the journal abstract. The preprint gives a range across parameter settings. The [indexed journal abstract](https://openalex.org/W7203675772) records the reference noise assumption.
+The [journal record](https://doi.org/10.1109/tte.2026.3725087) gives the formal citation. The [author manuscript](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=2) opens with the authors’ summary of the control rules and the reference simulation.
 
 ### Author Summary
 
@@ -26,7 +26,15 @@ Can a controller protect the weakest cell while preserving usable energy? Does t
 
 ### Keywords
 
-Search terms include cell-level inverters, battery lifetime, energy throughput and usable capacity.
+The controller distributes energy use across cells according to their charge and health.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Cell-level control](../by-method.md#cell-level-control) · [Energy allocation](../by-method.md#energy-allocation) |
+| Research problems | Battery lifetime management · Range preservation |
+| Applications | [Battery systems](../by-application.md#battery-systems) · [Electric vehicles](../by-application.md#electric-vehicles) · [Energy management](../by-application.md#energy-management) |
+| Related terms | cell-level inverters · energy throughput · usable capacity |
 
 ## Historical Context
 
@@ -48,9 +56,9 @@ The 2026 formulation separates how cells share wear during charging from how the
 
 ## Scientific Contributions
 
-![Cell health and charge. Route more work to healthier cells. Preserve usable discharge energy.](figures/decision.svg)
+![The controller assigns more of the load to healthier cells so the pack can deliver more of its stored energy.](figures/decision.svg)
 
-*Routing more work through healthier cells can help a pack deliver more energy before a cell reaches its limit.* The green markers show the starting point, decision and outcome from top to bottom.
+*The controller favors healthier cells during charging and balances their remaining usable charge during driving.* The green markers show the starting point, decision and outcome from top to bottom.
 
 ### Core Ideas
 
@@ -58,27 +66,29 @@ Give healthier cells more work while charging and bring remaining usable capacit
 
 ### Methodology
 
-A cell-level inverter controls how individual cells contribute to pack output. The controller uses estimates of charge and health to route energy subject to cell limits. The authors evaluated the rule with two different mathematical descriptions of aging and a vehicle charge and discharge profile.
+Charging and driving call for different allocation rules. While charging, the controller directs more energy through healthier cells. During discharge, it favors the cells with more usable charge above their lower limit. This lets the pack use energy that would otherwise remain in some cells when a weaker cell reached its limit.
 
 ### Key Findings
 
-In the reference simulations, health estimates had zero-mean noise with a standard deviation of two percentage points. The reported lifetime gains were 13.0% for lithium iron phosphate and 8.9% for lithium manganese oxide.
+Relative to balancing cells by charge alone, the controller extended simulated pack life by 13.0% for lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. The reference simulation used health estimates with errors centered on zero and a standard deviation of two percentage points.
 
-| Conditions and outcomes in the [journal reference simulations](https://doi.org/10.1109/tte.2026.3725087) | Reported value |
-| --- | --- |
-| Mean error in the health estimates | Zero |
-| Standard deviation of that error | 2 percentage points |
-| Battery life for lithium iron phosphate cells | 13.0% longer |
-| Battery life for lithium manganese oxide cells | 8.9% longer |
-| Usable energy | Maintained |
+Table I shows how the assumed aging process affects the benefit of balancing cell health. When the model omits the acceleration of aging late in cell life, the simulated lifetime gains fall to 0.0% for lithium iron phosphate and 1.6% for lithium manganese oxide.
+
+The same table shows what happens when the uncertainty in the health estimates changes. Uncertainty is the standard deviation of the error in health estimates. Lifetime gains use charge balancing as the reference.
+
+| Uncertainty in estimated cell health | Lifetime gain for lithium iron phosphate | Lifetime gain for lithium manganese oxide |
+| --- | --- | --- |
+| Exact health information | 13.0% | 9.7% |
+| 2 percentage points | 13.0% | 8.9% |
+| 5 percentage points | 11.5% | 8.7% |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. Page numbers below refer to the [source file](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf) (IEEE author manuscript with repository cover).
 
-- [E1](https://doi.org/10.1109/tte.2026.3725087) · Abstract, charging and discharging rules
-- [E2](https://doi.org/10.1109/tte.2026.3725087) · Abstract, reference case with health estimation noise
-- [E3](https://arxiv.org/abs/2604.06681v1) · Abstract and the long-term aging comparison
+- [E1](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=3) · File pages 3 to 6, Control objectives, cell limits and allocation of current
+- [E2](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=12) · File pages 12 to 13, Figure 8 and Table I
+- [E3](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=13) · File page 13, Table I, reference case and conclusion
 
 ## Understanding the Results
 
@@ -88,7 +98,7 @@ Two tanks can both be half full while holding different amounts. A trip that end
 
 ### Examples and Counterexamples
 
-A cell-level inverter can assign more of the load to the healthier of two cells. In a fixed series connection, the same current flows through both cells.
+Cells with the same percentage charge can have different usable capacities. If a healthier cell can deliver more charge before reaching its limit, the inverter can draw more from it during the trip. Figure 8 follows how the cells age over many such trips. Table I then asks what happens if the rate of aging changes late in life.
 
 ### Assumptions
 
@@ -106,8 +116,9 @@ The controller shares the load using estimates of charge and health. The researc
 
 ### Publication Timeline
 
-The preprint reports a 7% to 38% lifetime improvement against charge-only balancing across fourteen settings. The journal abstract reports the chemistry-specific reference case. These summaries describe different comparisons.
+The April 2026 preprint reports a 7% to 38% increase in battery life relative to balancing by charge alone across fourteen simulation settings. The journal article reports the gains for each battery chemistry under the reference conditions.
 
+- [2025](https://doi.org/10.2139/ssrn.5348587) · Jiang and colleagues described how control of individual cells could extend driving range and battery life.
 - [2026-04-08](https://arxiv.org/abs/2604.06681v1) · The arXiv title for v1 is “Model-Agnostic Energy Throughput Control for Range and Lifetime Extension of Electric Vehicles via Cell-Level Inverters”.
 - [2026](https://doi.org/10.1109/tte.2026.3725087) · IEEE lists the paper in Early Access.
 
@@ -119,7 +130,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The journal article reports lifetime gains for each chemistry in its reference simulations. Agilan and colleagues describe how battery management systems estimate cell health. A comparison across controllers needs the same distribution of errors in those estimates, since the errors can change which cells carry the load.
+The original simulations estimate battery lifetime separately for each cell chemistry. The review by Agilan and colleagues describes how a battery management system estimates cell health. To test how much the control rule contributes to lifetime, another team could give each controller the same pattern of errors in the health estimates and compare which cells carry the load.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Available OpenAlex citation record](https://api.openalex.org/works?filter=cites:W7203675772)
 
@@ -153,7 +164,7 @@ Workload allocation across aging servers faces a similar decision when the least
 
 ### Connections to My Other Research
 
-The earlier working paper documents the hardware question. The journal article supplies the controller description and chemistry-specific comparisons used here. Read the companion guide to [Advanced Control of H-Bridge-Based Cell-Level Inverters for Longer Range and Battery Life in Electric Vehicles](../inverter-working-paper/README.md).
+The battery controller and the [controller for multiple fuel cell stacks](../multi-stack-control/README.md#methodology) both distribute power demand among components that can operate independently. The battery controller assigns more work to healthier cells. The fuel cell controller chooses which stacks to run and how much power each supplies.
 
 ### Modern Interpretations
 
@@ -161,7 +172,7 @@ A pack has a distribution of health states. Tracking which cell constrains the n
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, reference simulations](https://doi.org/10.1109/tte.2026.3725087)
+[Reading notes, 15 December 2026](retrospective.md) · [IEEE author manuscript with repository cover](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf)
 
 ### Original Motivation
 
@@ -169,11 +180,11 @@ Cells in the same battery pack age at different rates. The study asks how much e
 
 ### Lessons Learned
 
-The cell that limits today’s trip may differ from the cell that will wear out first. Remaining charge determines how much a cell can supply now. Its health helps determine how much of the repeated work it should carry. A controller can use both estimates to distribute the load across the pack.
+The benefit of moving work between cells depends on how quickly a worn cell ages near the end of its life. I use the comparison in [Table I](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=13) to see why. When the simulation omits the acceleration of aging late in life, balancing cell health adds less time to the life of the pack. Protecting a cell matters most when the next period of heavy use would move it into faster wear.
 
 ### What I Would Do Differently Today
 
-When the health estimates are uncertain, the most consequential error may be a reversal in which cell appears healthier. Comparing the load assigned before and after such a reversal would show when better estimates would actually change how the pack is used.
+I would measure how much usable energy remains in each cell at the end of a trip and follow the same cells into the period of faster aging. These records would connect a decision made during charging to both the next trip and the replacement date.
 
 ## Future Directions
 
@@ -201,15 +212,13 @@ The comparison uses a Tesla Model 3 operating profile and aging models for two c
 
 ### Reproduction Instructions
 
-Read the journal abstract for the chemistry-specific reference case. In the preprint, locate the conventional charge-balancing baseline and the fourteen settings before quoting its range. Keep the two sets of estimates attached to their sources.
+Read the trajectories in Figure 8 and identify the pack and cell retirement rules. In Table I, compare the reference row with the row for exact health information and then the row with a standard deviation of five percentage points. For the effect of aging assumptions, return to the reference row and change the acceleration of aging.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1109/tte.2026.3725087) for the reference noise setting and the chemistry-specific gains. Use the [April preprint](https://arxiv.org/abs/2604.06681v1) for the range over the fourteen simulation settings.
-
-For the earlier framing of the problem, the [working paper record](../inverter-working-paper/README.md#publication-timeline) preserves its separate title and author list.
+Cite the [journal article](https://doi.org/10.1109/tte.2026.3725087) for the charge and discharge rules. Use [Table I](https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=13) for the gain relative to charge balancing and name the chemistry, health estimation error and aging assumption.
 
 ### BibTeX
 
@@ -225,6 +234,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 
 ## Revision History
 
-This guide was revised on December 14, 2026, using [Journal abstract, IEEE Transactions on Transportation Electrification (2026)](https://doi.org/10.1109/tte.2026.3725087). The [research timeline](history.yml) records the dates of the underlying work.
+On December 15, 2026, the guide added the effect of health estimation errors and accelerated aging on the lifetime comparison. It also explains the role of health estimates in a comparison of cell controllers.
+
+This guide was revised on December 15, 2026, using [Journal abstract, IEEE Transactions on Transportation Electrification (2026)](https://doi.org/10.1109/tte.2026.3725087). The [research timeline](history.yml) records the dates of the underlying work.
 
 [Browse by topic](../README.md) · [Browse by year](../by-year.md) · [Research home](../../README.md)

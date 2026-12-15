@@ -29,10 +29,30 @@ topics:
 - traffic efficiency
 note:
   path: publications/mixed-platoons/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Where should an automated vehicle sit in a line of human drivers?
-  summary: The position of an automated vehicle in a line of human drivers can change how a speed
-    disturbance travels through the group. The study rearranges the same vehicles and compares energy use
-    and traffic flow under different driving conditions. The preferred order varies with the scenario, so
-    a planner needs to specify the driving conditions and the outcome the formation should improve.
+  summary: Two lines of vehicles can contain the same share of automation and consume different amounts
+    of energy. The study varies the order of human-driven and automated vehicles and measures both energy
+    use and travel time. The largest differences in the author draft occur when the vehicle at the front
+    can also change how the entire line accelerates.
+  citation_focus: The study compares vehicle orders with the same mix of drivers and distinguishes a change
+    in leader speed from a change in the order of followers.
+search_aliases:
+- mixed autonomy
+- mixed traffic flow
+- vehicle platooning
+primary_research_area: control
+research_areas:
+- control
+methods:
+- Car-following models
+- Dynamic system modeling
+- Formation analysis
+research_problems:
+- Vehicle platoon formation
+- Traffic efficiency
+- Energy efficiency
+application_domains:
+- Intelligent transportation systems
+- Vehicle dynamics

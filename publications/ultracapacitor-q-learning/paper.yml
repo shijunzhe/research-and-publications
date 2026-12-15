@@ -36,11 +36,36 @@ topics:
 - battery degradation
 note:
   path: publications/ultracapacitor-q-learning/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
-  question: How much of a range or lifetime gain comes from the controller and how much from adding a power buffer?
-  summary: An ultracapacitor can handle brief demands for power that would otherwise fall on the battery.
-    The controller learns how to share power by observing the effects of its choices on energy use and
-    battery wear. The study compares that combination of hardware and software with a vehicle without an
-    ultracapacitor. Across the learning and validation cycles, the equipped vehicle showed 13% to 20%
-    slower battery degradation and 1.5% to 2% greater range.
+  question: How much of a range or lifetime gain comes from the controller and how much from adding a power
+    buffer?
+  summary: A vehicle can save battery wear by directing short power bursts to an ultracapacitor. The study
+    learns separate rules for accelerating and braking. In the validation simulation, the learned controller
+    and a prepared rule both produced a reported 0.54% battery capacity loss after 500 cycles. Their driving
+    ranges differed, which matters when choosing a controller for a fixed route.
+  citation_focus: The study learns separate power thresholds for charging and discharging an ultracapacitor
+    and compares battery wear and range on the same vehicle.
+search_aliases:
+- RL
+- supercapacitors
+- battery aging
+primary_research_area: reinforcement-learning
+research_areas:
+- reinforcement-learning
+- control
+methods:
+- Q-learning
+- Supervisory control
+research_problems:
+- Power allocation
+- Battery lifetime management
+- Energy consumption reduction
+application_domains:
+- Electric vehicles
+- Energy management
+- Battery systems
+full_text:
+  version: arXiv manuscript v1
+  source: https://arxiv.org/pdf/2010.14115v1
+  pages: 21

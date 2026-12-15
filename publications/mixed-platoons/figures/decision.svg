@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">Changing the order of the same vehicles can change how a speed disturbance travels through the line.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Same vehicles in different orders. Follow the speed change down the line. Compare energy and traffic outcomes.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The comparison changes the order of the same vehicles and follows each speed change through the group to measure travel and energy use.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

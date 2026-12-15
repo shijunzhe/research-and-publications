@@ -27,11 +27,29 @@ topics:
 - irreversible choices
 note:
   path: publications/oracle-interval/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: V1.0.1
   question: What can a person still change after an automated agent hands over a decision?
-  summary: A person reviewing an artificial intelligence (AI) agent’s decision may still be able to
-    collect evidence after the agent stops. This software models the reviewer’s choice to act, abandon
-    the action or keep checking. In a saved simulation, the agent weighed the evidence correctly and each
-    of four types of decision maker had equal weight. Requiring extra checks reduced avoidable actions
-    and lowered the average payoff compared with letting the reviewer choose whether to check.
+  summary: A person reviewing an artificial intelligence (AI) agent’s decision may still be able to collect
+    evidence after the agent stops. This software models the reviewer’s choice to act, abandon the action
+    or keep checking. In a saved simulation, the agent weighed the evidence correctly and each of four
+    types of decision maker had equal weight. Requiring extra checks reduced avoidable actions and lowered
+    the average payoff compared with letting the reviewer choose whether to check.
+  citation_focus: The software models how a person uses additional evidence after an automated agent hands
+    over a decision.
+search_aliases:
+- human in the loop
+- AI agent oversight
+- human AI handoff
+primary_research_area: reinforcement-learning
+research_areas:
+- reinforcement-learning
+methods:
+- Sequential decision modeling
+- Simulation
+research_problems:
+- Human oversight
+- Stopping decisions
+- Evidence collection
+application_domains:
+- Human oversight of automated decisions

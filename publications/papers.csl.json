@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "lyu2027materialpriceforecasting",
+    "citation-key": "lyu2027materialpriceforecasting",
+    "type": "article-journal",
+    "title": "Granular Framework for Construction Material Price Forecasting: Econometric and Machine-Learning Approaches",
+    "author": [
+      {
+        "given": "Boge",
+        "family": "Lyu"
+      },
+      {
+        "given": "Qianye",
+        "family": "Yin"
+      },
+      {
+        "given": "Iris Denise",
+        "family": "Tommelein"
+      },
+      {
+        "given": "Hanyang",
+        "family": "Liu"
+      },
+      {
+        "given": "Karnamohit",
+        "family": "Ranka"
+      },
+      {
+        "given": "Karthik",
+        "family": "Yeluripati"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2027
+        ]
+      ]
+    },
+    "DOI": "10.1061/jcemd4.coeng-18794",
+    "URL": "https://doi.org/10.1061/jcemd4.coeng-18794",
+    "keyword": "construction cost estimation, material price forecasting, masterformat, time series, time series forecasting, long short-term memory networks, econometric modeling, forecast comparison, construction and cost estimation",
+    "container-title": "Journal of Construction Engineering and Management",
+    "volume": "153",
+    "issue": "1",
+    "page": "04026242",
+    "note": "Published online 2 November 2026, assigned to the January 2027 issue"
+  },
+  {
+    "id": "jiang2026cellthroughputcontrol",
+    "citation-key": "jiang2026cellthroughputcontrol",
+    "type": "article-journal",
+    "title": "Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime Extension via Cell-Level Inverters",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Vincent",
+        "family": "Molina"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2026.3725087",
+    "URL": "https://doi.org/10.1109/tte.2026.3725087",
+    "keyword": "cell-level inverters, battery lifetime, energy throughput, usable capacity, cell-level control, energy allocation, battery lifetime management, range preservation, battery systems, electric vehicles, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "note": "Early Access"
+  },
+  {
+    "id": "jiang2026covariancerecalibration",
+    "citation-key": "jiang2026covariancerecalibration",
+    "type": "article-journal",
+    "title": "Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.automatica.2026.113295",
+    "URL": "https://doi.org/10.1016/j.automatica.2026.113295",
+    "keyword": "nonlinear kalman filters, covariance estimation, measurement updates, uncertainty calibration, nonlinear kalman filtering, covariance recalibration, uncertainty quantification, filter overconfidence, state estimation, dynamical systems, battery systems",
+    "container-title": "Automatica",
+    "volume": "194",
+    "page": "113295"
+  },
+  {
+    "id": "shi2026fisherinformationlfp",
+    "citation-key": "shi2026fisherinformationlfp",
+    "type": "article-journal",
+    "title": "An adaptive estimation approach based on fisher information to overcome the flat voltage plateau challenges of SOC estimation in LFP batteries",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Jaewong",
+        "family": "Lee"
+      },
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.egyai.2026.100693",
+    "URL": "https://doi.org/10.1016/j.egyai.2026.100693",
+    "keyword": "lithium iron phosphate, state of charge, fisher information, voltage hysteresis, adaptive sensor fusion, state of charge estimation, flat voltage plateaus, battery systems",
+    "container-title": "Energy and AI",
+    "volume": "24",
+    "page": "100693"
+  },
+  {
+    "id": "huang2026imoe",
+    "citation-key": "huang2026imoe",
+    "type": "article-journal",
+    "title": "iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts",
+    "author": [
+      {
+        "given": "Xinghao",
+        "family": "Huang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Chen",
+        "family": "Liang"
+      },
+      {
+        "given": "Yining",
+        "family": "Tang"
+      },
+      {
+        "given": "Jiawei",
+        "family": "Chen"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuqi",
+        "family": "Li"
+      },
+      {
+        "given": "Bizhong",
+        "family": "Xia"
+      },
+      {
+        "given": "Guangmin",
+        "family": "Zhou"
+      },
+      {
+        "given": "Xuan",
+        "family": "Zhang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41467-026-69369-1",
+    "URL": "https://doi.org/10.1038/s41467-026-69369-1",
+    "keyword": "second-life batteries, degradation forecasting, mixture of experts, partial charging, capacity trajectories, deep learning, recurrent neural networks, time series forecasting, battery degradation forecasting, interpretable prediction, battery systems, battery reuse",
+    "container-title": "Nature Communications",
+    "volume": "17",
+    "issue": "1",
+    "page": "2549"
+  },
+  {
+    "id": "zhou2026lateralguidance",
+    "citation-key": "zhou2026lateralguidance",
+    "type": "article-journal",
+    "title": "A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance",
+    "author": [
+      {
+        "given": "Xingyu",
+        "family": "Zhou"
+      },
+      {
+        "given": "Zhenwu",
+        "family": "Fang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Jinhao",
+        "family": "Liang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1177/09544070251387214",
+    "URL": "https://doi.org/10.1177/09544070251387214",
+    "keyword": "vehicle lateral guidance, adaptive control, tracking error, disturbance rejection, nonlinear control, prescribed performance control, trajectory tracking, tracking error bounds, intelligent transportation systems, vehicle dynamics",
+    "container-title": "Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering",
+    "volume": "240",
+    "issue": "10-11",
+    "page": "7562-7575"
+  },
+  {
+    "id": "shi2026visualsetreporting",
+    "citation-key": "shi2026visualsetreporting",
+    "type": "article",
+    "title": "From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuan",
+        "family": "Gan"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2610.25503",
+    "URL": "https://arxiv.org/abs/2610.25503",
+    "keyword": "visual counting, vision-language models, object localization, set prediction, screen interaction, visual reasoning, ai reliability, model evaluation, visual set generation, screen grounding, list-first prompting, one-to-one matching, candidate selection, computer vision, graphical user interfaces",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2610.25503",
+    "version": "v1"
+  },
+  {
+    "id": "shi2026zoomin",
+    "citation-key": "shi2026zoomin",
+    "type": "article",
+    "title": "Why VLMs Miss Small Objects, and When Zooming In Is Safe",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuan",
+        "family": "Gan"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2610.09313",
+    "URL": "https://arxiv.org/abs/2610.09313",
+    "keyword": "vision-language models, small-object detection, visual search, image tiling, engineering drawings, visual counting, visual reasoning, model evaluation, symbol spotting in engineering drawings, recall guarantees, scale-controlled comparisons, geometric coverage analysis, computer vision",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2610.09313",
+    "version": "v3"
+  },
+  {
+    "id": "dong2025mixedplatoons",
+    "citation-key": "dong2025mixedplatoons",
+    "type": "article-journal",
+    "title": "Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies",
+    "author": [
+      {
+        "given": "Haoxuan",
+        "family": "Dong"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Weichao",
+        "family": "Zhuang"
+      },
+      {
+        "given": "Zhaojian",
+        "family": "Li"
+      },
+      {
+        "given": "Ziyou",
+        "family": "Song"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.apenergy.2024.124448",
+    "URL": "https://doi.org/10.1016/j.apenergy.2024.124448",
+    "keyword": "mixed traffic, vehicle platoons, energy efficiency, traffic efficiency, car-following models, dynamic system modeling, formation analysis, vehicle platoon formation, intelligent transportation systems, vehicle dynamics",
+    "container-title": "Applied Energy",
+    "volume": "377",
+    "page": "124448"
+  },
+  {
+    "id": "shi2025multistackcontrol",
+    "citation-key": "shi2025multistackcontrol",
+    "type": "article-journal",
+    "title": "Health-aware energy management for multiple stack hydrogen fuel cell and battery hybrid systems",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Ulf Jakob Flø",
+        "family": "Aarsnes"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Ruiting",
+        "family": "Wang"
+      },
+      {
+        "given": "Dagfinn",
+        "family": "Nærheim"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.apenergy.2025.126257",
+    "URL": "https://doi.org/10.1016/j.apenergy.2025.126257",
+    "keyword": "fuel cell stacks, battery degradation, hydrogen consumption, energy scheduling, mixed-integer quadratic programming, dynamic programming, fuel cell dispatch, power allocation, degradation-aware scheduling, fuel cell systems, battery systems, energy management",
+    "container-title": "Applied Energy",
+    "volume": "397",
+    "page": "126257"
+  },
+  {
+    "id": "tao2025secondlifecapacity",
+    "citation-key": "tao2025secondlifecapacity",
+    "type": "article-journal",
+    "title": "Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via deep generative transfer learning",
+    "author": [
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Ruohan",
+        "family": "Guo"
+      },
+      {
+        "given": "Jaewoong",
+        "family": "Lee"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      },
+      {
+        "given": "Lluc Canals",
+        "family": "Casals"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Stephen",
+        "family": "Harris"
+      },
+      {
+        "given": "Tongda",
+        "family": "Zhang"
+      },
+      {
+        "given": "Chi Yung",
+        "family": "Chung"
+      },
+      {
+        "given": "Guangmin",
+        "family": "Zhou"
+      },
+      {
+        "given": "Jinpeng",
+        "family": "Tian"
+      },
+      {
+        "given": "Xuan",
+        "family": "Zhang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1039/d5ee02217g",
+    "URL": "https://doi.org/10.1039/d5ee02217g",
+    "keyword": "second-life batteries, capacity screening, pulse response, generative transfer learning, transfer learning, deep generative modeling, data augmentation, deep learning, battery capacity estimation, learning with limited labels, battery systems, battery reuse",
+    "container-title": "Energy & Environmental Science",
+    "volume": "18",
+    "issue": "15",
+    "page": "7413-7426"
+  },
+  {
+    "id": "shi2024connectedbusreliability",
+    "citation-key": "shi2024connectedbusreliability",
+    "type": "article-journal",
+    "title": "Cybersecurity of Hybrid Electric City Bus With V2C Connectivity",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Jingbo",
+        "family": "Wu"
+      },
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Ziyou",
+        "family": "Song"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/tiv.2023.3281032",
+    "URL": "https://doi.org/10.1109/tiv.2023.3281032",
+    "keyword": "connected buses, service availability, energy management, vehicle-to-cloud communication, cybersecurity, distributed denial of service, service availability modeling, network protection, network simulation, service continuity, vehicle-to-cloud security, intelligent transportation systems, connected vehicles",
+    "container-title": "IEEE Transactions on Intelligent Vehicles",
+    "volume": "9",
+    "issue": "2",
+    "page": "4070-4084"
+  },
+  {
+    "id": "shi2024electrictriptime",
+    "citation-key": "shi2024electrictriptime",
+    "type": "article-journal",
+    "title": "The Nature and Strategy of Minimizing the Total Travel Time for Long-Distance Driving of an EV",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Teng",
+        "family": "Zeng"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2024.3365009",
+    "URL": "https://doi.org/10.1109/tte.2024.3365009",
+    "keyword": "electric vehicles, trip planning, charging time, route optimization, mixed-integer linear programming, route planning, charging time prediction, travel time minimization, charging stop selection, intelligent transportation systems",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "volume": "10",
+    "issue": "4",
+    "page": "9761-9776"
+  },
+  {
+    "id": "borah2024fractionalbatterymodel",
+    "citation-key": "borah2024fractionalbatterymodel",
+    "type": "paper-conference",
+    "title": "Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries in Electric Vehicles",
+    "author": [
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/acc60939.2024.10644590",
+    "URL": "https://doi.org/10.23919/acc60939.2024.10644590",
+    "keyword": "fractional dynamics, battery modeling, terminal voltage, physics-informed learning, physics-informed neural networks, fractional-order modeling, terminal voltage prediction, nonlinear system modeling, battery systems, electric vehicles",
+    "container-title": "2024 American Control Conference (ACC)",
+    "page": "1429-1434"
+  },
+  {
+    "id": "shi2024fuelcellship",
+    "citation-key": "shi2024fuelcellship",
+    "type": "paper-conference",
+    "title": "Multiple Time Scale Energy Management for a Fuel Cell Ship Propulsion System",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Ulf Jakob Flø",
+        "family": "Aarsnes"
+      },
+      {
+        "given": "Dagfinn",
+        "family": "Nærheim"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/ecc64448.2024.10591110",
+    "URL": "https://doi.org/10.23919/ecc64448.2024.10591110",
+    "keyword": "marine propulsion, fuel cells, power scheduling, multiple time scales, multi-time-scale scheduling, power allocation, scheduling frequency, fuel cell dispatch, fuel and degradation costs, fuel cell systems, energy management",
+    "container-title": "2024 European Control Conference (ECC)",
+    "page": "192-199"
+  },
+  {
+    "id": "jiang2024jointbatteryestimation",
+    "citation-key": "jiang2024jointbatteryestimation",
+    "type": "paper-conference",
+    "title": "Weaknesses and Improvements of the Extended Kalman Filter for Battery State-of-Charge and State-of-Health Estimation",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/acc60939.2024.10644628",
+    "URL": "https://doi.org/10.23919/acc60939.2024.10644628",
+    "keyword": "joint state estimation, battery health, extended kalman filter, open-circuit voltage, extended kalman filtering, state of charge estimation, state of health estimation, covariance estimation, battery systems",
+    "container-title": "2024 American Control Conference (ACC)",
+    "page": "1441-1448"
+  },
+  {
+    "id": "jiang2024relaxestimatetrack",
+    "citation-key": "jiang2024relaxestimatetrack",
+    "type": "article",
+    "title": "Relax, Estimate, and Track: a Simple Battery State-of-charge and State-of-health Estimation Method",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2408.01127",
+    "URL": "https://arxiv.org/abs/2408.01127",
+    "keyword": "voltage relaxation, state of health, state of charge, battery tracking, voltage relaxation analysis, joint state estimation, current integration, state of charge estimation, state of health estimation, battery systems",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2408.01127",
+    "version": "v3"
+  },
+  {
+    "id": "shi2023fleetcharging",
+    "citation-key": "shi2023fleetcharging",
+    "type": "article-journal",
+    "title": "Electric fleet charging management considering battery degradation and nonlinear charging profile",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Teng",
+        "family": "Zeng"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2023.129094",
+    "URL": "https://doi.org/10.1016/j.energy.2023.129094",
+    "keyword": "fleet scheduling, battery aging, nonlinear charging, electric robots, mixed-integer linear programming, linearization, task scheduling, fleet charging optimization, battery degradation costs, nonlinear charging profiles, electric vehicles, fleet operations, energy management",
+    "container-title": "Energy",
+    "volume": "283",
+    "page": "129094"
+  },
+  {
+    "id": "shi2023onlinelfpestimation",
+    "citation-key": "shi2023onlinelfpestimation",
+    "type": "paper-conference",
+    "title": "Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter Estimation and Deep Neural Networks",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Dylan",
+        "family": "Kato"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Chitra",
+        "family": "Dangwal"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.ifacol.2023.12.012",
+    "URL": "https://doi.org/10.1016/j.ifacol.2023.12.012",
+    "keyword": "lithium iron phosphate, current sensor bias, online parameter estimation, neural networks, adaptive kalman filtering, deep neural networks, state of charge estimation, battery systems",
+    "container-title": "IFAC-PapersOnLine",
+    "volume": "56",
+    "issue": "3",
+    "page": "127-132"
+  },
+  {
+    "id": "shi2022busdrivingpatterns",
+    "citation-key": "shi2022busdrivingpatterns",
+    "type": "article-journal",
+    "title": "Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Yimin",
+        "family": "Shen"
+      },
+      {
+        "given": "Jingbo",
+        "family": "Wu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2021.122752",
+    "URL": "https://doi.org/10.1016/j.energy.2021.122752",
+    "keyword": "electric city buses, driving patterns, clustering, battery wear, supercapacitors, dynamic programming, rule extraction, driving pattern recognition, power allocation, intelligent transportation systems, electric vehicles, energy management",
+    "container-title": "Energy",
+    "volume": "243",
+    "page": "122752"
+  },
+  {
+    "id": "shi2022chargingtime",
+    "citation-key": "shi2022chargingtime",
+    "type": "article-journal",
+    "title": "Electric vehicle battery remaining charging time estimation considering charging accuracy and charging profile prediction",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Min",
+        "family": "Tian"
+      },
+      {
+        "given": "Sangwoo",
+        "family": "Han"
+      },
+      {
+        "given": "Tung-Yan",
+        "family": "Wu"
+      },
+      {
+        "given": "Yifan",
+        "family": "Tang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.est.2022.104132",
+    "URL": "https://doi.org/10.1016/j.est.2022.104132",
+    "keyword": "electric vehicles, remaining charging time, charging current, voltage control, radial basis function networks, charging profile prediction, remaining charging time estimation, charging current prediction, battery systems",
+    "container-title": "Journal of Energy Storage",
+    "volume": "49",
+    "page": "104132"
+  },
+  {
+    "id": "xu2022drivingconditions",
+    "citation-key": "xu2022drivingconditions",
+    "type": "article-journal",
+    "title": "A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2021.3127194",
+    "URL": "https://doi.org/10.1109/tte.2021.3127194",
+    "keyword": "driving condition recognition, supervised learning, ensemble voting, fuel economy, classifier comparison, classification accuracy, fuel economy evaluation, intelligent transportation systems, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "volume": "8",
+    "issue": "2",
+    "page": "1665-1673"
+  },
+  {
+    "id": "xu2022hierarchicalqlearning",
+    "citation-key": "xu2022hierarchicalqlearning",
+    "type": "article-journal",
+    "title": "Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery life of the battery/ultracapacitor electric vehicle",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Quan",
+        "family": "Zhou"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.est.2021.103925",
+    "URL": "https://doi.org/10.1016/j.est.2021.103925",
+    "keyword": "hierarchical reinforcement learning, q-learning, battery aging, power allocation, supervisory control, battery lifetime management, electric vehicles, energy management, battery systems",
+    "container-title": "Journal of Energy Storage",
+    "volume": "46",
+    "page": "103925"
+  },
+  {
+    "id": "shi2022passengerload",
+    "citation-key": "shi2022passengerload",
+    "type": "article-journal",
+    "title": "A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger load prediction",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Xingyu",
+        "family": "Zhou"
+      },
+      {
+        "given": "Jun",
+        "family": "Hou"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.est.2021.103749",
+    "URL": "https://doi.org/10.1016/j.est.2021.103749",
+    "keyword": "passenger load, electric city buses, energy management, dynamic programming, cloud computing, decision trees, gradient boosting, rule extraction, passenger load prediction, power allocation, intelligent transportation systems, electric vehicles",
+    "container-title": "Journal of Energy Storage",
+    "volume": "45",
+    "page": "103749"
+  },
+  {
+    "id": "xu2021ultracapacitorqlearning",
+    "citation-key": "xu2021ultracapacitorqlearning",
+    "type": "article-journal",
+    "title": "Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor electric vehicle",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      },
+      {
+        "given": "Zhe",
+        "family": "Wang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.energy.2021.120705",
+    "URL": "https://doi.org/10.1016/j.energy.2021.120705",
+    "keyword": "ultracapacitors, electric vehicle range, q-learning, battery degradation, supervisory control, power allocation, battery lifetime management, energy consumption reduction, electric vehicles, energy management, battery systems",
+    "container-title": "Energy",
+    "volume": "229",
+    "page": "120705"
+  },
+  {
+    "id": "xu2021warmstart",
+    "citation-key": "xu2021warmstart",
+    "type": "article-journal",
+    "title": "Learning Time Reduction Using Warm-Start Methods for a Reinforcement Learning-Based Supervisory Control in Hybrid Electric Vehicle Applications",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Jun",
+        "family": "Hou"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      },
+      {
+        "given": "Dhruvang",
+        "family": "Rathod"
+      },
+      {
+        "given": "Zhe",
+        "family": "Wang"
+      },
+      {
+        "given": "Zoran",
+        "family": "Filipi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2020.3019009",
+    "URL": "https://doi.org/10.1109/tte.2020.3019009",
+    "keyword": "reinforcement learning, warm start, supervisory control, hybrid vehicles, q-learning, policy initialization, learning time reduction, knowledge transfer, electric vehicles, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "volume": "7",
+    "issue": "2",
+    "page": "626-635"
+  },
+  {
+    "id": "xu2018electrodedisintegration",
+    "citation-key": "xu2018electrodedisintegration",
+    "type": "article-journal",
+    "title": "Disintegration of Meatball Electrodes for LiNi x Mn y Co z O2 Cathode Materials",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Xu"
+      },
+      {
+        "given": "L. S.",
+        "family": "de Vasconcelos"
+      },
+      {
+        "given": "J.",
+        "family": "Shi"
+      },
+      {
+        "given": "J.",
+        "family": "Li"
+      },
+      {
+        "given": "K.",
+        "family": "Zhao"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "DOI": "10.1007/s11340-017-0292-0",
+    "URL": "https://doi.org/10.1007/s11340-017-0292-0",
+    "keyword": "cathode mechanics, particle fracture, lithium-ion batteries, electrode connectivity, microscopy, finite element modeling, fracture modeling, loss of electrical contact, materials science, battery systems",
+    "container-title": "Experimental Mechanics",
+    "volume": "58",
+    "issue": "4",
+    "page": "549-559"
+  }
+]

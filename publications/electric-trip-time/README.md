@@ -10,15 +10,15 @@ Journal article · IEEE Transactions on Transportation Electrification · 2024
 
 [Publication record](https://doi.org/10.1109/tte.2024.3365009) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:UebtZRa9Y70C)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1109/tte.2024.3365009) appears in *IEEE Transactions on Transportation Electrification*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1109/tte.2024.3365009) appears in *IEEE Transactions on Transportation Electrification*.
 
 ### Author Summary
 
-A longer drive can lead to an earlier arrival if it takes an electric vehicle to a faster charger. The planner chooses a route and charging stops together, using the energy each road segment requires and the time needed to recharge. In the cross-country case study, the simulated itinerary took less time than the real trip used for comparison.
+A shorter charging stop can justify another stop later in the trip. This route planner weighs driving time, detours and the rate at which the battery accepts energy. In the simulated cross-country trip, accounting for the slowdown near full charge produced a faster itinerary with more stops. The study also reports a separate schedule that follows posted speed limits.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Which stops minimize total time? How do road conditions and time spent charging 
 
 ### Keywords
 
-Search terms include electric vehicles, trip planning, charging time and route optimization.
+The study compares charging curves and constant charging power when planning driving speeds and charging stops together.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Mathematical Optimization and Scheduling](../../research/optimization.md) |
+| Methods | [Mixed-integer linear programming](../by-method.md#mixed-integer-linear-programming) · [Route planning](../by-method.md#route-planning) · [Charging time prediction](../by-method.md#charging-time-prediction) |
+| Research problems | Travel time minimization · Charging stop selection |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) |
+| Related terms | trip planning · route optimization |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The planner evaluates a charging stop through its effect on arrival time for the
 
 ## Scientific Contributions
 
-![Road options and available chargers. Combine driving and charging time. Choose a feasible itinerary.](figures/decision.svg)
+![The planner compares driving and charging time along feasible routes before selecting an itinerary.](figures/decision.svg)
 
 *The quickest feasible trip depends on time spent charging as well as time spent driving.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +66,20 @@ Treat the charging stop and its duration as part of choosing the route. A change
 
 ### Methodology
 
-The planner processes route data, estimates energy consumption under different road conditions and predicts charging time. A mixed-integer linear program chooses among discrete route options and continuous quantities such as energy under linear constraints.
+The planner divides a road route into segments and locates nearby charging stations. For each stop it estimates the detour and the battery charge on arrival. Subtracting the time at the arrival charge from the time at the departure charge on the cumulative charging curve gives the dwell time. A mixed-integer linear program chooses speeds and stops together because driving faster can bring the next charge forward.
 
 ### Key Findings
 
-The simulated itinerary in the cross-country case study had a shorter total time than the real-world reference time used by the authors.
+In the high-speed simulation, using a charging curve that slows as the battery fills gave a trip time of 37.61 hours. With charging power fixed at 159.9 kilowatts, the plan made fewer stops and took 40.43 hours.
+
+The authors report a separate time of 46 hours and 11 minutes when the planner observes the posted speed limits. Figure 16 then varies how far apart the route points are, which changes the set of stations available to the planner.
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the author manuscript of the road trip study. The links lead to the [publication record](https://doi.org/10.1109/tte.2024.3365009).
 
-- [E1](https://doi.org/10.1109/tte.2024.3365009) · Abstract, route and charging modules
-- [E2](https://doi.org/10.1109/tte.2024.3365009) · Abstract, cross-country simulation
+- [E1](https://doi.org/10.1109/tte.2024.3365009) · File page 7, Figures 4 to 6 and the charging approximation in Figure 7 on page 10
+- [E2](https://doi.org/10.1109/tte.2024.3365009) · File pages 13 to 14, Figures 12, 15 and 16 and the speed limits comparison
 
 ## Understanding the Results
 
@@ -79,7 +89,7 @@ A short detour can save time if it replaces a long wait for the last part of a c
 
 ### Examples and Counterexamples
 
-Supply a route with candidate stops and a starting charge. The output is a feasible sequence of stops and charge amounts. Removing an available charger may invalidate the proposed itinerary.
+Figure 15 shows departures clustering near the upper charge limit in the constant-power case. At a fixed rate, staying longer avoids a later detour without a penalty for a nearly full battery. In Figure 12 the charging rate falls at high charge, so the planner can save time by leaving sooner and charging again later.
 
 ### Assumptions
 
@@ -108,7 +118,7 @@ The [citation index](https://api.openalex.org/works?filter=cites:W4391697100) li
 
 ### Independent Validation
 
-The authors compare a simulated itinerary with the travel time of a real journey. A field test of the planned itinerary would time the drive, the wait for a connector and the charging stops between the same endpoints.
+The authors compared a simulated itinerary with the travel time of an actual journey. A field test of the proposed itinerary could record driving time, time spent waiting for a connector and time spent charging between the same endpoints. Those measurements would show which parts of the trip account for the difference in total time.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4391697100)
 
@@ -150,7 +160,7 @@ A useful itinerary can identify the specific delay that would justify changing s
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, simulated itinerary](https://doi.org/10.1109/tte.2024.3365009)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1109/tte.2024.3365009)
 
 ### Original Motivation
 
@@ -158,11 +168,11 @@ A driver choosing a route also chooses which charging stations are within reach.
 
 ### Lessons Learned
 
-The station that changes the route decision can be more important than the longest stop. A few extra minutes at a particular charger may erase the time saved on the road. That comparison explains why the charging curve for the actual vehicle belongs in a route planner.
+Counting stops would have led me to prefer the slower itinerary in the [charging model comparison](https://doi.org/10.1109/tte.2024.3365009). The deciding quantity is the time spent gaining the last part of a charge relative to driving to another station and plugging in again.
 
 ### What I Would Do Differently Today
 
-When two itineraries have similar arrival times, the planner could identify the delay at a charging stop that would make the other route faster. A driver could then decide whether a fresh estimate of the queue at that station is worth obtaining before taking the detour.
+I would show the driver how long the next station could keep the car waiting before charging longer at the current stop becomes faster. I would update that comparison as the queue and the predicted charge on arrival change.
 
 ## Future Directions
 
@@ -190,15 +200,13 @@ The case study combines route information, road-dependent energy estimates, a ch
 
 ### Reproduction Instructions
 
-Trace the road data, energy estimate and stop duration feeding the optimization. Keep the simulated total and the observed reference trip in separate rows and preserve the assumptions of each.
+Use the arrival and departure levels in Figure 12 to identify the interval on the charging curve in Figure 6. Read the stop time in Figure 13 and the detour in Figure 14. Compare Figure 15 at the same route spacing before examining the spacing study in Figure 16.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1109/tte.2024.3365009) for joint route and charging-time optimization in a simulated trip. The abstract compares a simulated cross-country itinerary with a recorded reference time. Identify which travel time came from the planner when quoting the result.
-
-Compare elapsed time from departure to arrival, including both time spent on the road and time assigned to charging stops. Keep any station waiting time explicit.
+Cite the [journal article](https://doi.org/10.1109/tte.2024.3365009) for joint speed and charging decisions. For the travel times, distinguish the charging model comparison from the speed-limited itinerary and from the recorded drive used as a reference.
 
 ### BibTeX
 
@@ -214,6 +222,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Electric fleet charging management considering battery degradation and nonlinear charging profile](https://doi.org/10.1016/j.energy.2023.129094) (2023).
 
 ## Revision History
+
+On December 15, 2026, the guide added the charging curve comparison and the separate speed-limited trip. It also explains how to separate driving, waiting and charging on an actual trip.
 
 This guide was revised on December 14, 2026, using [IEEE Transactions on Transportation Electrification, 2024](https://doi.org/10.1109/tte.2024.3365009). The [research timeline](history.yml) records the dates of the underlying work.
 

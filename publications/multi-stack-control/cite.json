@@ -1,0 +1,47 @@
+[
+  {
+    "id": "shi2025multistackcontrol",
+    "citation-key": "shi2025multistackcontrol",
+    "type": "article-journal",
+    "title": "Health-aware energy management for multiple stack hydrogen fuel cell and battery hybrid systems",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Ulf Jakob Flø",
+        "family": "Aarsnes"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Ruiting",
+        "family": "Wang"
+      },
+      {
+        "given": "Dagfinn",
+        "family": "Nærheim"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.apenergy.2025.126257",
+    "URL": "https://doi.org/10.1016/j.apenergy.2025.126257",
+    "keyword": "fuel cell stacks, battery degradation, hydrogen consumption, energy scheduling, mixed-integer quadratic programming, dynamic programming, fuel cell dispatch, power allocation, degradation-aware scheduling, fuel cell systems, battery systems, energy management",
+    "container-title": "Applied Energy",
+    "volume": "397",
+    "page": "126257"
+  }
+]

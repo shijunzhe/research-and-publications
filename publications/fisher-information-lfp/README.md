@@ -10,7 +10,7 @@ Journal article · Energy and AI · 2026
 
 [Publication record](https://doi.org/10.1016/j.egyai.2026.100693) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Wp0gIr-vW9MC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://arxiv.org/pdf/2507.01173v1)
 
 ### Original Abstract
 
@@ -28,7 +28,15 @@ When should the estimator rely on current? How can a voltage reading distinguish
 
 ### Keywords
 
-Search terms include lithium iron phosphate, state of charge, Fisher information and voltage hysteresis.
+The estimator adjusts the weight of voltage measurements when large changes in charge produce little change in voltage.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [State Estimation and Uncertainty Quantification](../../research/estimation.md) |
+| Methods | [Fisher information](../by-method.md#fisher-information) · [Adaptive sensor fusion](../by-method.md#adaptive-sensor-fusion) |
+| Research problems | State of charge estimation · Flat voltage plateaus |
+| Applications | [Battery systems](../by-application.md#battery-systems) |
+| Related terms | lithium iron phosphate · voltage hysteresis |
 
 ## Historical Context
 
@@ -50,7 +58,7 @@ The relative weight of a reading varies with the local information in the measur
 
 ## Scientific Contributions
 
-![Current and terminal voltage. Estimate how informative voltage is. Adjust the charge estimate.](figures/decision.svg)
+![The estimator uses measured current to track charge and gives voltage more weight where a change in charge produces a clearer voltage change.](figures/decision.svg)
 
 *The filter adjusts how much it learns from voltage according to how clearly that voltage distinguishes nearby charge levels.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -62,9 +70,15 @@ Fisher information describes how strongly a measurement can distinguish nearby s
 
 The method accumulates measured current and infers charge separately from voltage. A three-dimensional map relates open-circuit voltage, charge and hysteresis, the dependence of voltage on recent charging history. The estimator adjusts the fusion weights as the current varies and the voltage curve changes slope.
 
+The estimator updates the cell parameters using 100 seconds of measurements sampled once per second. Averaging information across a window reduces sensitivity to noise. Making that window longer also delays the response to a change in the cell.
+
 ### Key Findings
 
-In a physical cell tested on four realistic driving cycles, the authors report a reduction of up to about 80% in charge estimation error relative to the unscented Kalman filter, which propagates representative states through a nonlinear model.
+In the journal article, the authors report results for a physical cell tested on four driving cycles. The largest reported reduction in charge estimation error was about 80% relative to the unscented Kalman filter, which propagates representative states through a nonlinear model.
+
+Figure 11 of the arXiv manuscript follows a cell that starts at 20% charge while the estimator starts at 100%. At 25 degrees Celsius, the root mean square error over the test was 2.54% of full capacity for the adaptive method and 6.69% for the unscented Kalman filter.
+
+The lower panel separates recovery from accuracy after recovery. Once the estimates converged, the largest absolute errors were 3.19% of capacity for the adaptive method and 5.95% for the comparison filter. The root mean square error above gives more weight to large deviations, including those during recovery.
 
 ### Supporting Evidence
 
@@ -72,6 +86,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 
 - [E1](https://doi.org/10.1016/j.egyai.2026.100693) · Abstract, fusion of current and voltage
 - [E2](https://doi.org/10.1016/j.egyai.2026.100693) · Abstract, single-cell driving cycles and unscented filter comparison
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2507.01173v1) (arXiv manuscript v1).
+
+- [E3](https://arxiv.org/pdf/2507.01173v1#page=7) · File page 7, Parameter estimation window and voltage history
+- [E4](https://arxiv.org/pdf/2507.01173v1#page=14) · File pages 14 to 15, Figures 10 and 11
 
 ## Understanding the Results
 
@@ -81,7 +100,7 @@ On the flat part of a contour map, many positions have nearly the same elevation
 
 ### Examples and Counterexamples
 
-A nearly constant voltage and a sustained discharge current favor counting the current. Near a steep voltage transition, a new reading can help correct accumulated drift. The same voltage after charging and after discharging can imply different charge levels.
+Figure 11 starts both estimators with a full battery reading. The cell cycles between 20% and 80% charge, where voltage provides little information about small changes in charge. The lower panel shows how quickly the initial error falls. Later peaks in the same panel show how far the estimate drifts as the cell changes between charging and discharging.
 
 ### Assumptions
 
@@ -111,7 +130,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original experiment compares the filters on a single cell over four driving cycles. Zhang and colleagues study complete packs, where the measured voltage combines contributions from cells at different charge levels. A comparison at pack level needs a reference charge for the unit being estimated.
+The authors compared filters on a cell over four driving cycles. Zhang and colleagues studied complete battery packs, where the measured voltage combines contributions from cells at different charge levels. An independent test on a pack could compare each filter’s estimate with a reference charge measured for that pack, including periods when the voltage changes very little.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W7128594514)
 
@@ -153,7 +172,7 @@ A battery display could report the time since the last informative voltage obser
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, voltage and current estimates](https://doi.org/10.1016/j.egyai.2026.100693)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv manuscript v1](https://arxiv.org/pdf/2507.01173v1)
 
 ### Original Motivation
 
@@ -161,11 +180,11 @@ Tracking current works well while the sensor is accurate, but even a small persi
 
 ### Lessons Learned
 
-A precise voltage reading can still tell us very little about charge. On the flat part of the voltage curve, a wide range of charge levels fits nearly the same reading. Where the curve becomes steep, even a small change in charge can be visible above the measurement noise. That change in sensitivity explains why the best weight for voltage varies during a trip.
+An incorrect starting value tests how quickly an estimator can learn from a voltage signal that barely changes. In [Figure 11](https://arxiv.org/pdf/2507.01173v1#page=15), I look at the first correction and at later peaks separately because a driver needs a credible initial range and a stable reading over the rest of the trip.
 
 ### What I Would Do Differently Today
 
-The transition out of the flat part of the voltage curve offers a way to test the timing of a correction. Comparing the weight given to voltage with the charge error before and after the transition would show when the estimator starts to recover from an accumulated current bias.
+I would report the time to reach a chosen error tolerance alongside the error over the next complete charge and discharge cycle. Repeating that comparison at different temperatures would show when the voltage reading becomes useful again.
 
 ## Future Directions
 
@@ -193,13 +212,15 @@ The reported tests use an actual lithium iron phosphate cell and four driving cy
 
 ### Reproduction Instructions
 
-Use the journal abstract for the maximum relative error reduction. Identify the cell, cycle, starting charge error, temperature and current offset. Read the adaptive and unscented filter results under the same settings and distinguish a maximum reduction from a typical cycle.
+Match the current profiles in [Figure 10](https://arxiv.org/pdf/2507.01173v1#page=14) to the charge trajectories in Figure 11. Read time in hours along the horizontal axis. Use the upper panel for remaining charge and the lower panel for absolute error. The caption identifies the maximum errors after convergence and the root mean square errors over the test.
 
 ## Citation
 
 ### When to Cite
 
 Cite the [journal article](https://doi.org/10.1016/j.egyai.2026.100693) for information-based fusion on flat voltage plateaus. The abstract gives the largest relative reduction for a physical cell over the tested driving cycles. Name the unscented Kalman filter as the comparator when quoting that reduction.
+
+For a specific test on the flat part of the voltage curve, cite [Figure 11 in the manuscript](https://arxiv.org/pdf/2507.01173v1#page=15) and give the starting error and temperature.
 
 For the role of biased current readings, compare the earlier [conference paper](../online-lfp-estimation/README.md#key-findings), which specifies the injected bias and sensor noise.
 
@@ -217,6 +238,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter Estimation and Deep Neural Networks](https://doi.org/10.1016/j.ifacol.2023.12.012) (2023).
 
 ## Revision History
+
+On December 15, 2026, the guide added the initial charge mismatch and the distinction between recovery and subsequent accuracy. It also explains how to compare a cell test with a measurement for a complete pack.
 
 This guide was revised on December 14, 2026, using [Journal abstract, Energy and AI (2026)](https://doi.org/10.1016/j.egyai.2026.100693). The [research timeline](history.yml) records the dates of the underlying work.
 

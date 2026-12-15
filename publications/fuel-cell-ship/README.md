@@ -10,17 +10,15 @@ Conference paper · 2024 European Control Conference (ECC) · 2024
 
 [Publication record](https://doi.org/10.23919/ecc64448.2024.10591110) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:0EnyYjriUFMC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-Read the abstract on the [first page of the proceedings paper](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1). The [publisher record](https://doi.org/10.23919/ecc64448.2024.10591110) supplies the citation.
-
-The [Berkeley laboratory record](https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html) provides the conference citation and author order.
+The [conference record](https://doi.org/10.23919/ecc64448.2024.10591110) provides the original abstract. The [Berkeley laboratory entry](https://ecal-ucb.github.io/ecal_website/papers/shi2024multiple.html) lists the authors and the page range in the proceedings.
 
 ### Author Summary
 
-A ship’s power demand changes faster than some of the decisions needed to meet it. Using two months of recorded demand from a container ship, the study compares how often a hybrid system should revise its fuel cell and battery schedule. The results let a planner weigh the time needed to compute a schedule against how close its operating cost comes to the optimum.
+A ship’s battery can cover brief changes in demand while fuel cells supply steadier power. The study uses two months of container ship data to choose how often a controller should revise fuel cell commands. In the modeled test, increasing the interval from 10 to 100 seconds reduced computation time to one tenth at a 0.24% increase in total cost.
 
 ### Research Questions
 
@@ -28,7 +26,15 @@ How much solution quality is lost when decisions are spaced farther apart? Which
 
 ### Keywords
 
-Search terms include marine propulsion, fuel cells, power scheduling and multiple time scales.
+The study compares how often to schedule fuel cell stacks and how the battery can cover changes in ship demand between decisions.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Mathematical Optimization and Scheduling](../../research/optimization.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Multi-time-scale scheduling](../by-method.md#multi-time-scale-scheduling) · [Power allocation](../by-method.md#power-allocation) |
+| Research problems | Scheduling frequency · Fuel cell dispatch · Fuel and degradation costs |
+| Applications | [Fuel cell systems](../by-application.md#fuel-cell-systems) · [Marine propulsion](../by-application.md#marine-propulsion) · [Energy management](../by-application.md#energy-management) |
+| Related terms | fuel cells · power scheduling · multiple time scales |
 
 ## Historical Context
 
@@ -50,9 +56,9 @@ The schedule’s time resolution becomes a design choice that can be assessed ag
 
 ## Scientific Contributions
 
-![Recorded ship power demand. Choose decision intervals by task. Schedule stacks and battery power.](figures/decision.svg)
+![The schedule uses recorded ship demand to compare how often the controller needs to adjust fuel cell power while the battery covers faster changes.](figures/decision.svg)
 
-*A ship can plan when to run each fuel cell stack and choose its power level at different time intervals.* The green markers show the starting point, decision and outcome from top to bottom.
+*The battery covers short changes in ship demand between fuel cell decisions.* The green markers show the starting point, decision and outcome from top to bottom.
 
 ### Core Ideas
 
@@ -60,18 +66,25 @@ Choose the time scale of each decision with its effect on fuel and component wea
 
 ### Methodology
 
-The authors examine two months of measured container ship demand and compare schedules at different time scales. The objective accounts for fuel use and degradation of the battery and fuel cells.
+The controller plans the next hour from predicted ship demand and the battery and fuel cell states. It can turn each fuel cell stack on or off and choose its power. The battery fills the gap between demand and the scheduled fuel cell output at shorter intervals. Each time the stacks can change power, the controller updates the plan.
 
 ### Key Findings
 
-The study reports a trade between the computation needed to produce a schedule and its closeness to the optimum. The measured record supplies the demand imposed on the modeled hybrid system.
+With individual stack control, extending the fuel cell decision interval from 10 to 100 seconds raised modeled total cost by 0.24% and cut computation time to one tenth of its previous value. Figure 11 varies the interval within the same scheduling method.
+
+Table III compares control systems over the hour of demand in Figure 8. The benchmark uses dynamic programming to select a common command for all stacks. The proposed optimizer schedules each stack separately. Its cost includes switching stacks on and off, and it saves the cost of keeping extra stacks at idle.
+
+| Control system | Idling cost (US dollars) | Switching cost (US dollars) | Total cost (US dollars) | Computation time (seconds) |
+| --- | --- | --- | --- | --- |
+| Common command | 242.9 | 0 | 2,029.3 | 9,492.7 |
+| Individual commands every 100 seconds | 0 | 112.9 | 1,771.1 | 69.7 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the March 2024 conference manuscript. The links lead to the [publication record](https://doi.org/10.23919/ecc64448.2024.10591110).
 
-- [E1](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1) · Abstract, ship demand and stack decisions
-- [E2](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1) · Abstract, time scales and computation trade-off
+- [E1](https://doi.org/10.23919/ecc64448.2024.10591110) · File pages 5 to 6, Figure 7 and the rolling schedule
+- [E2](https://doi.org/10.23919/ecc64448.2024.10591110) · File page 7, Figures 9 to 11 and Table III
 
 ## Understanding the Results
 
@@ -81,7 +94,7 @@ A captain can plan around a long steady passage while leaving a faster device to
 
 ### Examples and Counterexamples
 
-A ship demand trace enters the scheduler and produces a schedule of stack and battery power. A long interval that suits steady sailing may smooth over a short peak near a port.
+The low demand period in Figures 9 and 10 explains the change in idling cost. Figure 9 gives total fuel cell power over time. In Figure 10 each row represents a stack, the horizontal axis shows time in seconds and the color gives power in kilowatts. A dark blue row at zero power marks a stack that is off while other rows continue to supply power.
 
 ### Assumptions
 
@@ -111,7 +124,7 @@ The 2025 paper [Health-aware energy management for multiple stack hydrogen fuel 
 
 ### Independent Validation
 
-Measurements from the ship establish when power demand changed and by how much. The scheduling model supplies the cost and computation time for each interval. A comparison of scheduling methods would use the same demand record for each method.
+The ship measurements show when power demand changed and by how much. The authors’ scheduling model estimates cost and records computation time at each decision interval. A second team could compare scheduling methods on the same demand record and check how much each one costs to operate within the time available for a decision.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4400934939)
 
@@ -153,7 +166,7 @@ A schedule that is almost optimal when calculated may have little value if the d
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Conference abstract, ship power demand](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.23919/ecc64448.2024.10591110)
 
 ### Original Motivation
 
@@ -161,11 +174,11 @@ Choosing when to run a fuel cell stack and choosing how much power the battery s
 
 ### Lessons Learned
 
-A short peak in demand can require a new fuel cell command when the battery reaches its power limit. Averaging that peak into a longer interval can hide the need to change a stack command. The value of a shorter interval therefore depends on the power available to absorb changes between decisions.
+The [battery in the ship’s power system](https://doi.org/10.23919/ecc64448.2024.10591110) can absorb changes in demand between decisions about which fuel cell stacks to run. I would choose that interval by looking at the largest change the battery must cover before the next decision and the charge it has available at that moment.
 
 ### What I Would Do Differently Today
 
-With a fixed amount of computing time, a planner could allocate shorter intervals to parts of the voyage where demand changes rapidly and longer intervals to steady cruising. Comparing that schedule with a fixed interval on the same recorded voyage would show where a more frequent decision changes fuel use or wear.
+I would shorten the interval when the forecast places the battery near its current or charge limits and lengthen it during steady sailing. I would compare that policy with a fixed interval on the same voyages, including the cost of switching stacks.
 
 ## Future Directions
 
@@ -185,23 +198,21 @@ A scheduler could select its next decision time from the battery’s remaining a
 
 ### Code
 
-The [proceedings paper](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1) describes the scheduling model. Its decision intervals define when the controller can revise the allocation between energy sources.
+The [proceedings paper](https://doi.org/10.23919/ecc64448.2024.10591110) describes the scheduling model. Its decision intervals define when the controller can revise the allocation between energy sources.
 
 ### Data
 
-The input is two months of container ship demand. The proceedings paper describes the fuel, degradation and scheduling models used with that record.
+The demand analysis uses the Sealand Balboa record from March 11 to May 20, 2023. Figure 8 shows the hour of demand recorded on March 22 at one-second intervals for the controller comparison. The modeled power system combines ten fuel cell stacks rated at 2,000 kilowatts each with a battery that stores 2,500 kilowatt-hours.
 
 ### Reproduction Instructions
 
-Identify the recorded demand period, hold the stack configuration fixed and compare solution time with the stated objective for each time scale.
-
-Use the measured demand as the input. Read the calculated schedule and its computation time as outputs of the scheduling model. The decision interval determines how often the allocation may change.
+Use Figure 6 to see how averaging changes the measured demand profile. Match the test profile in Figure 8 to the interval of low demand in Figures 9 and 10. Read Table III for the controller comparison, then follow the two vertical scales of Figure 11 for cost and computation time as the interval changes.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [conference paper](https://doi.org/10.23919/ecc64448.2024.10591110) for the timing of energy management decisions under recorded marine demand. The conference abstract describes the trade between solution time and schedule quality. The measured ship record supplies the load for a modeled power system. The [version used in this guide](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1) gives the relevant details.
+Cite the [conference paper](https://doi.org/10.23919/ecc64448.2024.10591110) and Figure 11 for the effect of spacing out fuel cell decisions. Use Table III for the comparison that also changes the optimizer and the way stacks share power.
 
 ### BibTeX
 
@@ -217,6 +228,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 
 ## Revision History
 
-This guide was revised on December 14, 2026, using [European Control Conference, 2024](https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1). The [research timeline](history.yml) records the dates of the underlying work.
+On December 15, 2026, the guide added the separate effects of dispatch timing and stack control on cost and computation. It also explains which quantities come from ship measurements and which come from the scheduling model.
+
+This guide was revised on December 14, 2026, using [European Control Conference, 2024](https://doi.org/10.23919/ecc64448.2024.10591110). The [research timeline](history.yml) records the dates of the underlying work.
 
 [Browse by topic](../README.md) · [Browse by year](../by-year.md) · [Research home](../../README.md)

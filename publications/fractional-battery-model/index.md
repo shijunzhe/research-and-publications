@@ -10,7 +10,7 @@ Conference paper · 2024 American Control Conference (ACC) · 2024
 
 [Publication record](https://doi.org/10.23919/acc60939.2024.10644590) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:MXK_kJrjxJIC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ What part of the voltage response follows from diffusion? What can a network lea
 
 ### Keywords
 
-Search terms include fractional dynamics, battery modeling, terminal voltage and physics-informed learning.
+The neural network uses the internal states of a physical model to predict how battery voltage changes under load.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Physics-informed neural networks](../by-method.md#physics-informed-neural-networks) · [Fractional-order modeling](../by-method.md#fractional-order-modeling) |
+| Research problems | Terminal voltage prediction · Nonlinear system modeling |
+| Applications | [Battery systems](../by-application.md#battery-systems) · [Electric vehicles](../by-application.md#electric-vehicles) |
+| Related terms | fractional dynamics · battery modeling · physics-informed learning |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The model exposes physically meaningful internal states to a network learning th
 
 ## Scientific Contributions
 
-![Current history and charge level. Combine physical memory with learning. Predict terminal voltage.](figures/decision.svg)
+![The physical model summarizes how past loads affect the battery. A learned model uses that history to predict terminal voltage.](figures/decision.svg)
 
 *A model that keeps a record of past current can use that history to predict the voltage at the battery terminals.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -107,7 +115,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The paper compares predicted terminal voltage with an experimental record. An independent evaluation would give each model the same load history and measure both voltage error and computation time on the same equipment.
+The authors compared the predicted terminal voltage with a measured voltage record. Another team could give each model the same load history and compare the voltage errors immediately after a change in current and later in the cycle. Measuring computation time on the same equipment would show the cost of tracking the earlier loads.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4402264153)
 
@@ -149,7 +157,7 @@ The residual after a load transition can reveal missing physical memory even whe
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Conference abstract, voltage prediction](https://doi.org/10.23919/acc60939.2024.10644590)
+[Reading notes, 15 December 2026](retrospective.md) · [Conference abstract, voltage prediction](https://doi.org/10.23919/acc60939.2024.10644590)
 
 ### Original Motivation
 
@@ -157,11 +165,11 @@ A lithium iron phosphate cell can show little change in voltage across a wide ra
 
 ### Lessons Learned
 
-The voltage after a change in current is especially informative about what a model remembers. Two cells carrying the same current can be recovering from different earlier loads. Giving the network the physical model’s description of those histories lets it distinguish conditions that look alike in the latest reading.
+I would examine the voltage just after a change in current to see how much of the load history the model retains. Two cells carrying the same current can be recovering from different earlier loads. The [combined model](https://doi.org/10.23919/acc60939.2024.10644590) gives a neural network the physical model’s description of those histories. This lets the network distinguish conditions that look alike in the latest reading.
 
 ### What I Would Do Differently Today
 
-To examine the contribution of that history, a comparison could start with different load sequences that end at the same current and charge level. Following the measured and predicted voltages as they settle would show how long the earlier loads remain useful for prediction.
+To see how long an earlier load affects voltage, I would compare load sequences that end at the same current and charge level. Following the measured and predicted voltages as they settle would show how long the earlier loads remain useful for prediction.
 
 ## Future Directions
 
@@ -213,6 +221,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter Estimation and Deep Neural Networks](https://doi.org/10.1016/j.ifacol.2023.12.012) (2023).
 
 ## Revision History
+
+On December 15, 2026, the guide clarified how a separate test could measure voltage error after the load changes.
 
 This guide was revised on December 14, 2026, using [2024 American Control Conference (ACC), 2024](https://doi.org/10.23919/acc60939.2024.10644590). The [research timeline](history.yml) records the dates of the underlying work.
 

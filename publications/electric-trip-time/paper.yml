@@ -26,10 +26,30 @@ topics:
 - route optimization
 note:
   path: publications/electric-trip-time/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Why might a longer route get an electric vehicle to its destination sooner?
-  summary: A longer drive can lead to an earlier arrival if it takes an electric vehicle to a faster
-    charger. The planner chooses a route and charging stops together, using the energy each road segment
-    requires and the time needed to recharge. In the cross-country case study, the simulated itinerary
-    took less time than the real trip used for comparison.
+  summary: A shorter charging stop can justify another stop later in the trip. This route planner weighs
+    driving time, detours and the rate at which the battery accepts energy. In the simulated cross-country
+    trip, accounting for the slowdown near full charge produced a faster itinerary with more stops. The
+    study also reports a separate schedule that follows posted speed limits.
+  citation_focus: The study compares charging curves and constant charging power when planning driving speeds
+    and charging stops together.
+search_aliases:
+- MILP
+- EV routing
+- charging station selection
+- mixed integer optimization
+primary_research_area: optimization
+research_areas:
+- optimization
+methods:
+- Mixed-integer linear programming
+- Route planning
+- Charging time prediction
+research_problems:
+- Travel time minimization
+- Charging stop selection
+application_domains:
+- Electric vehicles
+- Intelligent transportation systems

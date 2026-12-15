@@ -2,7 +2,7 @@
 
 ## Overview
 
-**Can a short test at retirement tell us how a battery will age in its next job?**
+**Can a short test predict how a retired battery will age in its next job?**
 
 Xinghao Huang, Shengyu Tao, Chen Liang, Yining Tang, Jiawei Chen, Junzhe Shi, Yuqi Li, Bizhong Xia, Guangmin Zhou, Xuan Zhang
 
@@ -10,7 +10,7 @@ Journal article · Nature Communications · 2026
 
 [Publication record](https://doi.org/10.1038/s41467-026-69369-1) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:4DMP91E08xMC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Article PDF](../../fulltext/imoe/article.pdf) · [Page text](../../fulltext/imoe/article.jsonl)
 
 ### Original Abstract
 
@@ -28,7 +28,15 @@ How much can a partial cycle reveal about later degradation? How does forecast e
 
 ### Keywords
 
-Search terms include second-life batteries, degradation forecasting, mixture of experts, partial charging and capacity trajectories.
+The study forecasts capacity after battery reuse and compares fixed and variable operating schedules under uncertain future conditions.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) · [Artificial Intelligence (AI) Reliability and Model Evaluation](../../research/model-evaluation.md) |
+| Methods | [Mixture of experts](../by-method.md#mixture-of-experts) · [Deep learning](../by-method.md#deep-learning) · [Recurrent neural networks](../by-method.md#recurrent-neural-networks) · [Time series forecasting](../by-method.md#time-series-forecasting) |
+| Research problems | Battery degradation forecasting · Interpretable prediction |
+| Applications | [Battery systems](../by-application.md#battery-systems) · [Battery reuse](../by-application.md#battery-reuse) |
+| Related terms | second-life batteries · partial charging · capacity trajectories |
 
 ## Historical Context
 
@@ -52,7 +60,7 @@ The predictor accepts a partial observation at intake and a description of futur
 
 ## Scientific Contributions
 
-![Partial charge and rest voltage. Weight specialists and supply future use. Forecast capacity cycle by cycle.](figures/decision.svg)
+![The model uses the charging and rest voltages to weight the learned aging patterns, then forecasts capacity under the proposed operating schedule.](figures/decision.svg)
 
 *The model combines what it learns during charging and rest with the planned use of the battery to forecast its capacity over time.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -66,11 +74,24 @@ The network reads a partial charging curve and a voltage relaxation curve record
 
 A learned expert is a part of the network trained to represent a pattern of degradation. Figure 4 shows how its weight changes across examples. The prediction also depends on the requested horizon. Figure 5d lets a reader vary that horizon while keeping the definition of the error fixed.
 
+The repurposing experiment changes what the cells do after their first 20 cycles. Some cells then follow a fixed schedule and others encounter varying loads. Supplementary Table 3 describes these assignments. This design lets a reader distinguish what the model measures now from what an operator knows about the future job.
+
 ### Key Findings
 
 The study covers 295 cells and 93 second-use operating conditions. The authors report a mean absolute percentage error of 0.95% for a 50-cycle forecast. With starting charge regions sampled at random and a 150-cycle horizon, the average reached 1.50% and the maximum reached 6.26%. This metric averages the size of each error relative to the measured value.
 
 A buyer who needs a cell to remain above a capacity threshold for 150 cycles can use [Figure 5d](https://www.nature.com/articles/s41467-026-69369-1#Fig5) to locate the relevant forecast horizon. The average error describes performance across the evaluated cases. The maximum identifies how large the error became in the most difficult case.
+
+When future operating conditions were uncertain, the model’s mean absolute percentage error over the next 50 cycles depended on the operating group. The error was lowest for cells kept under constant conditions throughout their life.
+
+A fixed second job still involves a change of use. Supplementary Table 5 reports the following mean absolute percentage errors over 50 cycles, averaged across ten randomized trials. Each row uses measurements from part of the current cycle to forecast future capacity.
+
+| Operating history in Supplementary Table 5 | Mean absolute percentage error over 50 cycles |
+| --- | --- |
+| Constant conditions over the full life of the cell | 0.520852% |
+| Fixed schedule after a change of use | 2.806381% |
+| Variable schedule after a change of use | 2.957535% |
+| Cells tested through extensive capacity loss | 1.809982% |
 
 ### Supporting Evidence
 
@@ -79,6 +100,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 - [E1](https://www.nature.com/articles/s41467-026-69369-1) · Methods, Model architecture and Future-operation recurrent neural network
 - [E2](https://www.nature.com/articles/s41467-026-69369-1) · Discussion, 50-cycle result, and Figure 5d with the 150-cycle analysis
 - [E3](https://www.nature.com/articles/s41467-026-69369-1) · Figure 4 and Methods
+
+Page numbers below refer to the [source file](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf) (Supplementary information).
+
+- [E4](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf#page=45) · File page 45, Supplementary Table 3, schedules for repurposed cells
+- [E5](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf#page=47) · File page 47, Supplementary Table 5, forecasts over 50 cycles
 
 ## Understanding the Results
 
@@ -89,6 +115,8 @@ A single reading tells a buyer how much energy a battery can store now. A trajec
 ### Examples and Counterexamples
 
 Consider a partial charge followed by a 30-minute rest. Feeding the curves and a future duty schedule to the predictor produces a capacity path. Two cells with the same initial capacity can lose capacity at different rates under different loads.
+
+A delivery vehicle may run a different route each day. The group with variable second use gives a closer comparison for that job. For a stationary backup supply that follows a fixed routine after installation, use the group with a fixed second schedule.
 
 ### Assumptions
 
@@ -119,7 +147,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The journal archive pairs each forecast horizon with the capacity measurements used to evaluate it. An independent test on another batch of retired cells would match the intake window, the forecast horizon and the job each cell performs in its second life.
+An independent study could test the forecasts on another batch of retired cells by matching the length of the intake measurement, the future operating schedule and the forecast horizon. The authors’ archive pairs the predictions at each horizon with measured capacities. Using the same checkpoints would let a buyer compare errors at the date a cell needs to meet a capacity requirement.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W7128521373)
 
@@ -161,7 +189,7 @@ A reuse contract can specify a workload and a required duration. The predicted c
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Figure 5, forecast horizon](https://www.nature.com/articles/s41467-026-69369-1#Fig5)
+[Reading notes, 15 December 2026](retrospective.md) · [Supplementary information](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf)
 
 ### Original Motivation
 
@@ -169,11 +197,11 @@ Two cells with similar capacity at retirement can face very different demands in
 
 ### Lessons Learned
 
-The error that matters to a buyer depends on how long the cell must stay in service. In the [150-cycle comparison](https://www.nature.com/articles/s41467-026-69369-1#Fig5) with the starting charge region selected at random, the mean absolute percentage error was 1.50% and the maximum reached 6.26%. For a job with little spare capacity, the larger errors can change whether a cell appears suitable.
+I would choose the forecast horizon by asking how long the cell must supply the required capacity. In the [150-cycle comparison](https://www.nature.com/articles/s41467-026-69369-1#Fig5) with the starting charge region selected at random, the mean absolute percentage error was 1.50% and the maximum reached 6.26%. For a job with little spare capacity, the larger errors can change whether a cell appears suitable.
 
 ### What I Would Do Differently Today
 
-For a buyer choosing between jobs, it would help to compare forecasts for the same cell under each proposed schedule. Each curve could show the first cycle at which capacity falls below the job’s minimum, or show that the cell stays above it throughout the forecast. This would let the buyer judge how much service each assignment could provide.
+For a buyer choosing between jobs for a retired cell, I would plot the capacity forecast for that cell under each proposed schedule. On each curve, I would mark the first cycle below the capacity the job requires. If the cell stays above that threshold throughout the forecast, the buyer can see how long the forecast supports that assignment.
 
 ## Future Directions
 
@@ -203,11 +231,15 @@ The article links its source data, underlying datasets and supplementary materia
 
 Use Figure 2 to identify the charge and relaxation windows. Follow the corresponding operating group into Figure 3. In Figure 5d select the horizon before reading the percentage error, and use the accompanying source data to distinguish a group average from a maximum. The Methods section describes training, data preparation and evaluation. Use the version of the code cited in the article when tracing the preprocessing.
 
+Use [Supplementary Table 3](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf#page=45) to identify the change of use. In [Supplementary Table 5](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf#page=47) read the first error column for that group. The first column averages the size of each error relative to the measured capacity.
+
 ## Citation
 
 ### When to Cite
 
 Cite the [journal article](https://doi.org/10.1038/s41467-026-69369-1) for capacity trajectories conditional on future use. The Discussion reports the 50-cycle forecast. [Figure 5d](https://www.nature.com/articles/s41467-026-69369-1#Fig5) and the accompanying text address the horizon and the random starting-charge setting. [Figure 4](https://www.nature.com/articles/s41467-026-69369-1#Fig4) explains how the network weights its specialists.
+
+Cite [Supplementary Table 5](https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41467-026-69369-1/MediaObjects/41467_2026_69369_MOESM1_ESM.pdf#page=47) for forecasts with uncertain future use. Identify the operating group and the 50-cycle horizon alongside the error.
 
 ### BibTeX
 
@@ -224,6 +256,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via deep generative transfer learning](https://doi.org/10.1039/d5ee02217g) (2025).
 
 ## Revision History
+
+On December 15, 2026, the guide added the operating histories behind the forecasts with uncertain future use. It also explains how to match future use and forecast horizons across batches.
 
 This guide was revised on December 14, 2026, using [Nature Communications, 2026](https://www.nature.com/articles/s41467-026-69369-1). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,23 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: Q-learning assigns a value to an action in a given state and updates it using the observed reward and
-    subsequent state. The hierarchical controller keeps separate tables for the engagement and power decisions.
-  scope: The controller needs measurable states and a reward that represents both energy use and degradation. The
-    upper decision determines which cases the lower level sees.
-  source: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
-  version: University of Birmingham research record, journal abstract
-  locator: Abstract, two levels of action selection
+  statement: The controller observes the power the vehicle needs and the charge available in the ultracapacitor,
+    a device that can supply short bursts of power. Q-learning stores an estimate of the future reward of each
+    action in each state. One table decides whether to engage the device. A second chooses its share of the
+    power demand. The simulator returns the new state and the reward for updating those estimates.
+  scope: Validation on the Worldwide Harmonized Light Vehicles Test Procedure after training on the Urban Dynamometer
+    Driving Schedule. Capacity loss is a modeled percentage of capacity after the stated number of cycles.
+  source: https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf#page=5
+  version: Journal article with repository cover
+  locator: File pages 5 to 6, Definition of the two decisions and Figure 5
 - id: E2
   kind: reported result
-  statement: Across the simulated operating cycles, the authors report 8% less battery capacity loss with the
-    hierarchical controller than with the comparison methods.
-  scope: The tables store estimates of the reward each action will earn over time. The capacity loss comparison
-    measures how the chosen actions affect the modeled battery over the driving cycles.
-  source: https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/
-  version: University of Birmingham research record, journal abstract
-  locator: Abstract, comparison with the two baseline methods
-
+  statement: On the validation cycle, the hierarchical controller produced the lowest modeled capacity loss
+    at both reported horizons. Both controllers used the same storage hardware. Their results isolate the effect
+    of separating the decisions in this simulation.
+  scope: Validation on the Worldwide Harmonized Light Vehicles Test Procedure after training on the Urban Dynamometer
+    Driving Schedule. Capacity loss is a modeled percentage of capacity after the stated number of cycles.
+  source: https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf#page=12
+  version: Journal article with repository cover
+  locator: File page 12, Table 4 and Figure 17, with the measurement noise comparison in Table 5
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

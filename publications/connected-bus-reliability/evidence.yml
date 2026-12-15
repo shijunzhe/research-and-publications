@@ -1,23 +1,24 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The study models communication between vehicles and a cloud service under disruption. It evaluates
-    its proposed protection architecture through service availability and downstream energy management metrics.
-  scope: The result depends on the studied service configuration, disruption conditions and definition of a surviving
-    device.
+  statement: The study evaluates availability at the service level and energy use at the vehicle level. For
+    a bus that retains service, the controller divides power demand between a battery and supercapacitors,
+    which can supply brief bursts of power. The comparison assigns a monetary cost to energy losses and battery
+    wear. A dynamic program uses the complete drive to choose a reference allocation over time.
+  scope: A simulated bus that retains service on the China Bus Driving Cycle. Costs combine electrical energy
+    losses and battery wear over about 900 seconds.
   source: https://doi.org/10.1109/tiv.2023.3281032
-  version: IEEE Transactions on Intelligent Vehicles, 2024
-  locator: Abstract, service continuity model
+  version: June 2023 author manuscript
+  locator: File page 10, Energy management objective and Figure 6, with the driving cycle on page 11
 - id: E2
   kind: reported result
-  statement: For a surviving field device in the reported stress case, the authors give a 0.2288% degradation in
-    the assessed energy efficiency and battery life performance relative to the benchmark.
-  scope: The reported percentage compares operating performance for a device that retained service with the benchmark.
-    Service availability measures the probability that a device retains access.
+  statement: For the bus that retained service, the authors report a 0.2288% difference in cumulative cost
+    over the simulated drive.
+  scope: A simulated bus that retains service on the China Bus Driving Cycle. Costs combine electrical energy
+    losses and battery wear over about 900 seconds.
   source: https://doi.org/10.1109/tiv.2023.3281032
-  version: IEEE Transactions on Intelligent Vehicles, 2024
-  locator: Abstract, surviving field device result
-
+  version: June 2023 author manuscript
+  locator: File page 13, Figures 12 to 14 and the cumulative cost comparison
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

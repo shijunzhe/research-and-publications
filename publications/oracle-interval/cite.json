@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shi2026oracleinterval",
+    "citation-key": "shi2026oracleinterval",
+    "type": "software",
+    "title": "oracle-interval: a sequential-decision model of waiting, verdicts and hand-off from an AI agent",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.22967587",
+    "URL": "https://doi.org/10.5281/zenodo.22967587",
+    "keyword": "human oversight, sequential decisions, evidence collection, handoff, irreversible choices, sequential decision modeling, simulation, stopping decisions, human oversight of automated decisions",
+    "publisher": "Zenodo",
+    "version": "V1.0.1"
+  }
+]

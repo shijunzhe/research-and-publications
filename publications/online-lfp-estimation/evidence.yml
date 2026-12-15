@@ -1,24 +1,26 @@
 claims:
 - id: E1
   kind: documented method
-  statement: An adaptive Kalman filter updates model parameters from measurements. A neural network uses the resulting
-    information and a final Kalman filter combines estimates over time according to their uncertainty.
-  scope: The online parameter update needs informative operating variation, and the learned mapping must cover the
-    relevant cell behavior.
+  statement: An adaptive filter estimates how the cell responds to changing current. It sends the neural network
+    an estimate of the voltage at rest and a factor describing how much of a temporary voltage change remains
+    after a sampling interval. The second input helps distinguish charge levels where the resting voltage changes
+    very little. A Kalman filter combines the network estimate with the charge obtained by accumulating current
+    over time. It gives more weight to the estimate with lower uncertainty.
+  scope: The simulated lithium iron phosphate cell follows the Orange County Transit Bus Cycle. Random current
+    and voltage noise have standard deviations of 5 milliamperes and 5 millivolts.
   source: https://doi.org/10.1016/j.ifacol.2023.12.012
-  version: IFAC-PapersOnLine, 2023
-  locator: Abstract, three estimation layers
+  version: Conference manuscript
+  locator: File pages 3 to 4, Figure 2, neural network inputs and test data
 - id: E2
   kind: reported result
-  statement: The paper reports a root mean square charge error of 2.248% with a current bias of 0.2 amperes and
-    random noise of 5 milliamperes and 5 millivolts. The error measure squares deviations before averaging, so larger
-    deviations have greater influence.
-  scope: The 0.2 ampere value describes the imposed current measurement bias. The percentage describes the resulting
-    charge estimation error.
+  statement: On a simulated bus drive with a positive current bias of 0.2 amperes, the combined estimator had
+    a root mean square state of charge error of 2.248%. Table 1 gives 10.535% for the network alone and 12.598%
+    for the extended Kalman filter, which directly updates a nonlinear cell model from measurements.
+  scope: The simulated lithium iron phosphate cell follows the Orange County Transit Bus Cycle. Random current
+    and voltage noise have standard deviations of 5 milliamperes and 5 millivolts.
   source: https://doi.org/10.1016/j.ifacol.2023.12.012
-  version: IFAC-PapersOnLine, 2023
-  locator: Abstract, current bias and random noise case
-
+  version: Conference manuscript
+  locator: File pages 5 to 6, Figures 5 and 6 and Table 1
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

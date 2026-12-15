@@ -1,5 +1,6 @@
 id: bus-driving-patterns
-title: Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving pattern recognition
+title: Energy management strategy for battery/supercapacitor hybrid electric city bus based on driving
+  pattern recognition
 authors:
 - given: Junzhe
   family: Shi
@@ -28,12 +29,34 @@ topics:
 - supercapacitors
 note:
   path: publications/bus-driving-patterns/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
-  question: How can a bus use a different power rule for stop-and-go traffic without solving a full trip plan on
-    board?
-  summary: A bus can adapt to changing traffic without planning the entire trip on board. The method
-    groups similar driving patterns in advance and prepares a rule for sharing power between a battery
-    and a supercapacitor, which handles short bursts of power. The bus selects a rule from its recent
-    speed and acceleration. In simulation, the combined cost of electricity and battery aging fell by
-    13.89% relative to the conventional rule used for comparison.
+  question: How can a bus use a different power rule for stop-and-go traffic without solving a full trip
+    plan on board?
+  summary: An electric bus can prepare for a burst of acceleration by choosing how to draw power from its
+    battery and supercapacitor. This study uses a traffic forecast to select a rule prepared for a similar
+    driving pattern. On the simulated bus cycle, the combined cost of electricity and battery wear fell
+    by 13.89% against a fixed rule and by 6.81% against a controller using recent driving history.
+  citation_focus: The study compares power allocation based on a traffic forecast, recent driving history
+    and a fixed rule on the same simulated bus cycle.
+search_aliases:
+- electric bus
+- unsupervised learning
+- driving cycle recognition
+- ML
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- optimization
+- control
+methods:
+- Clustering
+- Dynamic programming
+- Rule extraction
+research_problems:
+- Driving pattern recognition
+- Power allocation
+application_domains:
+- Intelligent transportation systems
+- Electric vehicles
+- Energy management

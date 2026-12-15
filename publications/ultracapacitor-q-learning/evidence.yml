@@ -1,23 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: Q-learning updates the expected long-term value of a power choice after observing its immediate consequence
-    and the next storage state. The study compares the learned policy with two heuristic strategies and a vehicle
-    without an ultracapacitor.
-  scope: A policy comparison needs matched starting and ending energy, driving demand and an explicit model of degradation.
-  source: https://arxiv.org/abs/2010.14115v1
-  version: arXiv 2010.14115v1
-  locator: Abstract, learned policy and comparison strategies
+  statement: The learning algorithm reads vehicle power demand and the charge left in the ultracapacitor. It
+    learns two thresholds, one for supplying power during acceleration and another for accepting power during
+    braking. It updates the estimated value of these choices using the resulting energy use and battery wear.
+    The study compares this policy with two prepared rules on the same hardware and with a battery-only vehicle.
+  scope: Simulated range and modeled capacity loss on the urban training cycle and the separate worldwide validation
+    cycle. The charge throughput values in Table 5 are reported in ampere-hours.
+  source: https://arxiv.org/pdf/2010.14115v1#page=10
+  version: arXiv manuscript v1
+  locator: File page 10, Definition of the actions and Table 4 on page 13
 - id: E2
   kind: reported result
-  statement: Across the learning and validation cycles, the vehicle with the learned strategy showed 13% to 20%
-    slower battery degradation and 1.5% to 2% greater range relative to the baseline vehicle without an ultracapacitor.
-  scope: The headline comparison changes the hardware as well as the control strategy. Comparing the policies on
-    the equipped vehicle addresses the controller’s contribution.
-  source: https://arxiv.org/abs/2010.14115v1
-  version: arXiv 2010.14115v1
-  locator: Abstract, comparison with the vehicle without an ultracapacitor
-
+  statement: On the validation cycle, the learned policy and the first prepared rule both gave a modeled capacity
+    loss of 0.54% after 500 cycles. The reported range was 216.8 miles for the learned policy and 206.8 miles
+    for that rule.
+  scope: Simulated range and modeled capacity loss on the urban training cycle and the separate worldwide validation
+    cycle. The charge throughput values in Table 5 are reported in ampere-hours.
+  source: https://arxiv.org/pdf/2010.14115v1#page=19
+  version: arXiv manuscript v1
+  locator: File page 19, Table 5 and the interpretation of Figure 7
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

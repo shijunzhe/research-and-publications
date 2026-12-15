@@ -10,15 +10,15 @@ Journal article · Energy · 2022
 
 [Publication record](https://doi.org/10.1016/j.energy.2021.122752) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:YsMSGLbcyi4C)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1016/j.energy.2021.122752) appears in *Energy*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1016/j.energy.2021.122752) appears in *Energy*.
 
 ### Author Summary
 
-A bus can adapt to changing traffic without planning the entire trip on board. The method groups similar driving patterns in advance and prepares a rule for sharing power between a battery and a supercapacitor, which handles short bursts of power. The bus selects a rule from its recent speed and acceleration. In simulation, the combined cost of electricity and battery aging fell by 13.89% relative to the conventional rule used for comparison.
+An electric bus can prepare for a burst of acceleration by choosing how to draw power from its battery and supercapacitor. This study uses a traffic forecast to select a rule prepared for a similar driving pattern. On the simulated bus cycle, the combined cost of electricity and battery wear fell by 13.89% against a fixed rule and by 6.81% against a controller using recent driving history.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Can recurring patterns of movement select useful power rules? What happens to en
 
 ### Keywords
 
-Search terms include electric city buses, driving patterns, clustering, battery wear and supercapacitors.
+The study compares power allocation based on a traffic forecast, recent driving history and a fixed rule on the same simulated bus cycle.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) · [Mathematical Optimization and Scheduling](../../research/optimization.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Clustering](../by-method.md#clustering) · [Dynamic programming](../by-method.md#dynamic-programming) · [Rule extraction](../by-method.md#rule-extraction) |
+| Research problems | Driving pattern recognition · Power allocation |
+| Applications | [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) · [Electric vehicles](../by-application.md#electric-vehicles) · [Energy management](../by-application.md#energy-management) |
+| Related terms | electric city buses · driving patterns · battery wear · supercapacitors |
 
 ## Historical Context
 
@@ -48,38 +56,44 @@ A recurring pattern selects a prepared decision rule, keeping the immediate calc
 
 ## Scientific Contributions
 
-![Recent speed and acceleration. Identify a familiar driving pattern. Select a power-sharing rule.](figures/decision.svg)
+![The controller matches the next 300 seconds of predicted traffic to a driving pattern and applies the corresponding power rule.](figures/decision.svg)
 
-*A bus uses its recent speed and acceleration to recognize the driving pattern and choose how to share power.* The green markers show the starting point, decision and outcome from top to bottom.
+*The bus uses a traffic forecast to choose how the battery and supercapacitor will share power.* The green markers show the starting point, decision and outcome from top to bottom.
 
 ### Core Ideas
 
-Move the work of finding good decisions into preparation. At run time the vehicle can match recent motion to a known pattern and use the associated rule.
+The bus can use a small library of power rules during a trip because the expensive search for a good power split takes place in advance. The forecast identifies which rule to use next.
 
 ### Methodology
 
-The study represents driving segments with ten features and groups them into sixteen patterns using a clustering method that assigns similar observations to a common center. Dynamic programming supplies power decisions from which the authors extract rules for the battery and supercapacitor.
+The authors group driving segments into sixteen patterns using ten features of vehicle motion. For each representative segment, the authors use dynamic programming to compare how each power choice affects the cost of the rest of the drive. Each pattern receives a rule the bus can apply during operation. The controller with cloud assistance selects a pattern using the forecast for the next 300 seconds. The controller using local history looks back 100 seconds.
 
 ### Key Findings
 
-The simulation reports a 13.89% reduction in combined electricity and battery aging cost relative to the conventional rule-based method. The comparison includes both the recognition step and the rules used after recognition.
+The controller with a traffic forecast reduced the combined cost of electricity and battery wear by 13.89% relative to a fixed rule and by 6.81% relative to recognition using past motion.
+
+| Rule selection on the simulated bus cycle | Information available to the controller | Total electricity and wear cost (US dollars) |
+| --- | --- | --- |
+| Fixed rule | Same rule throughout the cycle | 2.6117 |
+| Recognition using history | Previous 100 seconds | 2.4132 |
+| Recognition using a forecast | Next 300 seconds from the cloud | 2.2489 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the journal proof. The links lead to the [publication record](https://doi.org/10.1016/j.energy.2021.122752).
 
-- [E1](https://doi.org/10.1016/j.energy.2021.122752) · Abstract and Figure 1, pattern recognition and rule extraction
-- [E2](https://doi.org/10.1016/j.energy.2021.122752) · Highlights and abstract, conventional rule comparison
+- [E1](https://doi.org/10.1016/j.energy.2021.122752) · File page 6, Pattern selection and the prediction window, with the comparison controllers on pages 7 and 8
+- [E2](https://doi.org/10.1016/j.energy.2021.122752) · File page 8, Costs of the three strategies and Figure 12 on page 10
 
 ## Understanding the Results
 
 ### Intuitive Explanation
 
-A delivery driver might plan differently for a sequence of short stops than for a long uninterrupted segment. Grouping recent motion gives the controller a way to make a similar distinction.
+A bus approaching a series of stops may still be cruising at a steady speed. A forecast can select a rule for repeated changes in power demand while the recent speed history still describes steady travel.
 
 ### Examples and Counterexamples
 
-Recent vehicle movement enters the recognizer. Its output selects a power-sharing rule. If two patterns select the same power split, the bus draws the same power from each device at that instant.
+Figure 12 traces cumulative cost through the drive. The green line uses the forecast, the blue line uses past motion and the red line follows the fixed rule. Figure 14 identifies the patterns selected by each recognizer. A change of pattern matters when it changes how much power the battery supplies on the next acceleration.
 
 ### Assumptions
 
@@ -87,7 +101,7 @@ The group centers must cover the operating patterns encountered on the route. Th
 
 ### Limitations
 
-An abrupt change in traffic may occur before a window of recent movement reflects it.
+An outdated forecast can keep the bus on a rule for steady travel after traffic has changed. Figure 16 examines how delayed and interrupted updates affect cost.
 
 ### Common Misinterpretations
 
@@ -108,7 +122,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The simulation compares the combined cost of electricity and battery aging with the cost under a conventional rule. A second evaluation would need both the driving labels and the power rules they select. The power commands determine how much energy the bus uses and how hard it works the battery.
+The authors’ simulation compared the combined cost of electricity and battery aging with the cost under a fixed rule. A separate evaluation could record each driving pattern, the power rule selected for it and the resulting commands. A change in the label matters to the cost when it changes how the bus draws power from storage.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W3215576994)
 
@@ -128,7 +142,7 @@ A transit operator with repeated routes can compare an existing fixed rule with 
 
 ### When to Use This Method
 
-Use the pattern library when recent movement identifies the operating regime before a power decision is due.
+Use a library of power rules when driving patterns recur and the bus receives a forecast early enough to prepare for a change in demand.
 
 ### When Not to Use This Method
 
@@ -150,7 +164,7 @@ A learned category can be judged by how consistently it calls for a particular p
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, cost of power sharing](https://doi.org/10.1016/j.energy.2021.122752)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1016/j.energy.2021.122752)
 
 ### Original Motivation
 
@@ -158,11 +172,11 @@ Detailed trip planning can use future demand to choose how to share power. A bus
 
 ### Lessons Learned
 
-The value of recognizing a driving pattern lies in the power decision it changes. If two patterns call for the same split between the battery and the supercapacitor, confusing them may have little effect on cost. The comparison with a fixed rule captures what recognition and rule selection achieve together.
+For a bus that already recognizes driving patterns from recent motion, I want to know how much a forecast adds. In the [simulation on page 8](https://doi.org/10.1016/j.energy.2021.122752), adding a forecast reduced the cost of electricity and battery wear by 6.81% relative to local recognition. The 13.89% reduction compares the forecast controller with a fixed rule. An operator can choose the comparison that matches the equipment on the bus.
 
 ### What I Would Do Differently Today
 
-To decide whether to improve the recognizer or the rules, a comparison could select from the same rules twice. One selection would use recent driving history and the other would use the pattern identified from the recorded trip. The cost difference would show how much is at stake in choosing the right rule on time.
+I would keep the available control rules fixed and vary how far ahead a forecast looks and how long ago it arrived. When the bus moves from steady travel to frequent stops, I would compare the costs of the rules selected with fresh and older forecasts.
 
 ## Future Directions
 
@@ -190,15 +204,13 @@ The evaluation combines driving segments, group assignments and a simulated batt
 
 ### Reproduction Instructions
 
-Trace the movement features through grouping and rule extraction. Keep the same route, storage hardware and battery aging price when reading the comparison with the conventional rule.
+Use Figure 8 to identify the representative power profiles and Table 2 to see how a rule is assigned. Compare the three strategies on the speed trace in Figure 11. Read cumulative costs at the end of Figure 12 and use Figure 14 to locate intervals where the recognizers assigned different patterns.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.energy.2021.122752) for pattern-dependent power sharing in a simulated electric bus. Use the abstract and highlights for the combined electricity and aging cost of the full strategy against a conventional rule in simulation.
-
-For recognition accuracy as a separate outcome, see the [driving condition study](../driving-conditions/README.md#key-findings). A cost comparison requires both a predicted label and the rule applied after that prediction.
+Cite the [journal article](https://doi.org/10.1016/j.energy.2021.122752) for the cost of matching a prepared power rule to traffic conditions. Use the fixed rule as the reference for 13.89% and the controller using recent history as the reference for 6.81%.
 
 ### BibTeX
 
@@ -214,6 +226,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods](https://doi.org/10.1109/tte.2021.3127194) (2022).
 
 ## Revision History
+
+On December 15, 2026, the guide added the two information windows and the cost of each control strategy. It also explains how an independent study could follow a driving label into a control decision.
 
 This guide was revised on December 14, 2026, using [Energy, 2022](https://doi.org/10.1016/j.energy.2021.122752). The [research timeline](history.yml) records the dates of the underlying work.
 

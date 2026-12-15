@@ -1,25 +1,44 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The study represents human and connected automated followers with different models. It compares arrangements
-    under three driving modes using five representative vehicles and examines how the preferred formation changes
-    with group size and the share of automation.
-  scope: A comparison requires the same group size, vehicle mix and driving mode. The following laws determine how
-    disturbances travel.
+  statement: The study represents human and connected automated followers with different models. It compares
+    arrangements under three driving modes using five representative vehicles and examines how the preferred
+    formation changes with group size and the share of automation.
+  scope: A comparison requires the same group size, vehicle mix and driving mode. The following laws determine
+    how disturbances travel.
   source: https://doi.org/10.1016/j.apenergy.2024.124448
   version: Applied Energy, 2025
   locator: Abstract, formation model and driving modes
 - id: E2
   kind: reported result
-  statement: The authors report that the effect of formation on energy efficiency ranged from 1.24% to 26.27% and
-    the effect on traffic efficiency from 0.49% to 29.47% across the cases. The preferred ordering varied with the
-    scenario.
+  statement: The journal article reports that the effect of formation on energy efficiency ranged from 1.24%
+    to 26.27% and the effect on traffic efficiency from 0.49% to 29.47% across the cases. The preferred ordering
+    varied with the scenario.
   scope: The reported ranges describe how much the ordering of vehicles affects energy efficiency and traffic
     flow across scenarios. Within each comparison, the group size, mix of vehicles and driving mode stay fixed.
   source: https://doi.org/10.1016/j.apenergy.2024.124448
   version: Applied Energy, 2025
   locator: Abstract and Highlights, efficiency ranges
-
+- id: E3
+  kind: documented method
+  statement: The simulation keeps the group size and automated vehicle count fixed while changing the order.
+    Each follower responds to the vehicle immediately ahead. In Case A either type of leader accelerates freely.
+    In Case B an automated leader follows a planned speed curve while a human leader drives freely. In Case
+    C both types of leader follow the same recorded trajectory.
+  scope: July 2023 author draft. Each simulated vehicle travels six kilometers on a level, single lane road.
+    Percentages compare the best and worst orders for the same composition within each case.
+  source: https://doi.org/10.1016/j.apenergy.2024.124448
+  version: July 2023 author draft
+  locator: File page 9, Section 5, leader behavior in Cases A, B and C
+- id: E4
+  kind: reported result
+  statement: In the July 2023 draft, changing the order had the largest effect on travel time in Case B, where
+    changing the leader could also change the speed profile.
+  scope: July 2023 author draft. Each simulated vehicle travels six kilometers on a level, single lane road.
+    Percentages compare the best and worst orders for the same composition within each case.
+  source: https://doi.org/10.1016/j.apenergy.2024.124448
+  version: July 2023 author draft
+  locator: File pages 15 to 16, Equations 15 and 16 and Figures 23 to 25
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">Comparing the current a battery requests with the current it receives tells the predictor which charging stage to use.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Requested and delivered current. Identify the active charging stage. Predict the remaining time.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The estimator compares requested and delivered current, identifies the charging stage and predicts how many minutes remain.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

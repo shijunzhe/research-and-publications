@@ -10,17 +10,15 @@ Conference paper · IFAC-PapersOnLine · 2023
 
 [Publication record](https://doi.org/10.1016/j.ifacol.2023.12.012) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:Se3iqnhoufwC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1016/j.ifacol.2023.12.012) appears in *IFAC-PapersOnLine*. The linked abstract is the source for the reported comparison.
-
-The [conference proceedings](https://ifac-control.org/publications/what-is-ifac-papersonline/) identify the publication series. The [Berkeley laboratory entry](https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html) gives the author order and pages 127 to 132.
+The [conference abstract](https://doi.org/10.1016/j.ifacol.2023.12.012) appears in *IFAC-PapersOnLine*. The [Berkeley laboratory entry](https://ecal-ucb.github.io/ecal_website/papers/shi2023robust.html) identifies the meeting, the authors and pages 127 to 132.
 
 ### Author Summary
 
-A small, persistent error in a current sensor can grow into a large error in the charge remaining in a lithium iron phosphate cell. The method updates the cell model as measurements arrive. A neural network uses the updated information to estimate charge, and a filter combines estimates over time according to their uncertainty. This gives the estimator a way to follow changes in the cell even when the voltage varies little.
+A small offset in a current sensor can make the estimated charge drift throughout a bus trip. This study uses the cell’s voltage response to correct errors that accumulate as a controller adds up current. On a simulated bus drive with a positive bias of 0.2 amperes, the combined estimator reduced the root mean square error in remaining charge from 10.535% for the neural network alone to 2.248% of capacity.
 
 ### Research Questions
 
@@ -28,7 +26,15 @@ How does a layered estimator behave with a steady current offset and random meas
 
 ### Keywords
 
-Search terms include lithium iron phosphate, current sensor bias, online parameter estimation and neural networks.
+The estimator combines an updated battery model with neural network predictions to track charge when the current sensor has a bias.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [State Estimation and Uncertainty Quantification](../../research/estimation.md) · [Machine Learning and Deep Learning](../../research/machine-learning.md) |
+| Methods | [Online parameter estimation](../by-method.md#online-parameter-estimation) · [Adaptive Kalman filtering](../by-method.md#adaptive-kalman-filtering) · [Deep neural networks](../by-method.md#deep-neural-networks) |
+| Research problems | State of charge estimation · Current sensor bias |
+| Applications | [Battery systems](../by-application.md#battery-systems) |
+| Related terms | lithium iron phosphate |
 
 ## Historical Context
 
@@ -50,7 +56,7 @@ The estimator combines adaptation, learning and filtering in a test that include
 
 ## Scientific Contributions
 
-![Biased current and noisy voltage. Adapt parameters and filter estimates. Track remaining charge.](figures/decision.svg)
+![The estimator updates the battery model from sensor records and corrects the charge estimate as a steady current bias accumulates.](figures/decision.svg)
 
 *The estimator uses voltage readings to track the remaining charge when the current sensor has a persistent bias.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -60,18 +66,25 @@ Separate the task of adapting model parameters from learning a relationship to c
 
 ### Methodology
 
-An adaptive Kalman filter updates model parameters from measurements. A neural network uses the resulting information and a final Kalman filter combines estimates over time according to their uncertainty.
+An adaptive filter estimates how the cell responds to changing current. It sends the neural network an estimate of the voltage at rest and a factor describing how much of a temporary voltage change remains after a sampling interval. The second input helps distinguish charge levels where the resting voltage changes very little. A Kalman filter combines the network estimate with the charge obtained by accumulating current over time. It gives more weight to the estimate with lower uncertainty.
 
 ### Key Findings
 
-The paper reports a root mean square charge error of 2.248% with a current bias of 0.2 amperes and random noise of 5 milliamperes and 5 millivolts. The error measure squares deviations before averaging, so larger deviations have greater influence.
+On a simulated bus drive with a positive current bias of 0.2 amperes, the combined estimator had a root mean square state of charge error of 2.248%. Table 1 gives 10.535% for the network alone and 12.598% for the extended Kalman filter, which directly updates a nonlinear cell model from measurements.
+
+Table 1 shows how the direction of a persistent sensor error changes the comparison. Each entry is the square root of the mean squared difference between estimated and reference charge, expressed as a percentage of full capacity. Random noise has a standard deviation of 5 milliamperes in current and 5 millivolts in voltage.
+
+| Bias in measured current | Combined estimator | Network alone | Extended Kalman filter |
+| --- | --- | --- | --- |
+| 0.2 amperes too low | 3.826% | 7.177% | 19.381% |
+| 0.2 amperes too high | 2.248% | 10.535% | 12.598% |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the conference manuscript. The links lead to the [publication record](https://doi.org/10.1016/j.ifacol.2023.12.012).
 
-- [E1](https://doi.org/10.1016/j.ifacol.2023.12.012) · Abstract, three estimation layers
-- [E2](https://doi.org/10.1016/j.ifacol.2023.12.012) · Abstract, current bias and random noise case
+- [E1](https://doi.org/10.1016/j.ifacol.2023.12.012) · File pages 3 to 4, Figure 2, neural network inputs and test data
+- [E2](https://doi.org/10.1016/j.ifacol.2023.12.012) · File pages 5 to 6, Figures 5 and 6 and Table 1
 
 ## Understanding the Results
 
@@ -81,7 +94,7 @@ A clock running a little fast gains time every day. Random variation around the 
 
 ### Examples and Counterexamples
 
-A current trace with a sustained offset and noisy voltage readings enter the estimator. The output is an updated charge estimate. A steady offset accumulates as the estimator adds up current over time. Random errors centered on zero can partly cancel.
+Figure 5 illustrates the correction with a positive bias of 0.1 amperes. Time runs horizontally and remaining charge appears vertically. The dashed blue network output fluctuates around the yellow reference. The red combined estimate moves toward the reference from an initial guess of 50% charge and then follows a smoother path.
 
 ### Assumptions
 
@@ -109,7 +122,7 @@ The 2026 paper [An adaptive estimation approach based on fisher information to o
 
 ### Independent Validation
 
-The original test fixes the current bias and the noise levels in both sensors. The later estimator changes the weight given to voltage. Applying both estimators to the same biased and noisy signals would isolate how that weighting affects charge error.
+The authors tested their estimator with a specified current bias and fixed levels of sensor noise. The later estimator changes how much weight it gives to voltage. A separate comparison could apply both methods to the same sensor records and track charge error as the cell moves into and out of the flat region of its voltage curve.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4390017971)
 
@@ -151,19 +164,19 @@ A useful sensor specification describes bias over time as well as short-term pre
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Conference abstract, current bias and noise](https://doi.org/10.1016/j.ifacol.2023.12.012)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1016/j.ifacol.2023.12.012)
 
 ### Original Motivation
 
-Current measurements tell us how much charge has entered or left a cell. A bias in the same direction at every reading accumulates throughout a trip. The study asks how to track charge when the voltage curve is too flat over much of the operating range to reveal that drift easily.
+Adding up the current over time shows how much charge has entered or left a cell. A bias in the same direction at every reading accumulates throughout a trip. The study asks how to track charge when the voltage curve is too flat over much of the operating range to reveal that drift easily.
 
 ### Lessons Learned
 
-A steady bias and a random fluctuation have different consequences for tracking. In the reported test, the current bias was 0.2 amperes. The random noise levels were 5 milliamperes in current and 5 millivolts in voltage. Under those conditions, the root mean square error in charge was 2.248%. This measure gives larger misses more weight by squaring the errors before averaging and taking the square root.
+The pattern of error over time tells me how to combine charge estimates. A persistent bias in the current reading accumulates each time the estimator adds up the flow of charge. A neural network whose charge estimates fluctuate around the true value can provide a reference for correcting that drift. The [charge estimates in Figures 5 and 6](https://doi.org/10.1016/j.ifacol.2023.12.012) help distinguish those patterns.
 
 ### What I Would Do Differently Today
 
-To see when the estimator recovers from drift, the same trip could be divided into periods when voltage changes little with charge and periods when it changes sharply. The charge error at each transition would show how much drift accumulated and how quickly the next informative readings reduced it.
+I would compare long intervals of steady current with intervals that contain braking and acceleration. At the same sensor bias, I would measure how quickly each interval gives the estimator enough information to recover from an incorrect initial charge.
 
 ## Future Directions
 
@@ -187,17 +200,17 @@ The [conference paper](https://doi.org/10.1016/j.ifacol.2023.12.012) describes h
 
 ### Data
 
-The primary comparison specifies a current bias as well as separate random perturbations in measured current and voltage.
+The authors generated charge and voltage records with a cell model. They divided the development data between training and validation and used a separate drive profile, the Orange County Transit Bus Cycle, for testing.
 
 ### Reproduction Instructions
 
-Find the case combining a 0.2 ampere bias with both random noise terms. Compare the layered and conventional estimators on that case using the same definition of root mean square error.
+Follow the estimated voltage and response factor through Figure 2. Use the positive 0.1 ampere case in Figure 5 to see the initial correction. Then follow each bias through the three panels in Figure 6 and compare methods within the matching column of Table 1.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [conference paper](https://doi.org/10.1016/j.ifacol.2023.12.012) for layered charge estimation under a specified current sensor bias. The abstract gives the charge error for a current bias of 0.2 amperes with random noise of 5 milliamperes and 5 millivolts. Keep those settings together.
+Cite the [conference paper](https://doi.org/10.1016/j.ifacol.2023.12.012) for learning charge from estimated circuit parameters. Include the sign and size of the current bias with errors from Table 1 and identify the simulated test cycle.
 
 ### BibTeX
 
@@ -212,6 +225,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [An adaptive estimation approach based on fisher information to overcome the flat voltage plateau challenges of SOC estimation in LFP batteries](https://doi.org/10.1016/j.egyai.2026.100693) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the network inputs, the correction over time and a comparison of signed sensor errors. It also explains how to compare voltage weighting on the same sensor records.
 
 This guide was revised on December 14, 2026, using [IFAC-PapersOnLine, 2023](https://doi.org/10.1016/j.ifacol.2023.12.012). The [research timeline](history.yml) records the dates of the underlying work.
 

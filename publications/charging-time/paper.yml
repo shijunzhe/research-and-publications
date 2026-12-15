@@ -1,6 +1,6 @@
 id: charging-time
-title: Electric vehicle battery remaining charging time estimation considering charging accuracy and charging profile
-  prediction
+title: Electric vehicle battery remaining charging time estimation considering charging accuracy and charging
+  profile prediction
 authors:
 - given: Junzhe
   family: Shi
@@ -36,11 +36,34 @@ topics:
 - voltage control
 note:
   path: publications/charging-time/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Why does the charging countdown become unreliable near the end of a session?
-  summary: A charger can deliver less current than a battery requests, and the battery can also draw less
-    current by design as it fills. The method uses the charging stage to interpret the drop in current.
-    It tracks the shortfall while the requested current is steady and learns how current tapers once the
-    voltage is held constant. Compared with the traditional method in the study, the error rate for time
-    remaining fell by 73.6% during constant-current charging and 84.4% during constant-voltage charging.
+  summary: A driver needs to know when a charging session will finish. Early in the session, the estimator
+    learns how closely the charger follows the current request. Later, it anticipates the drop in current
+    as the battery fills. In the constant-voltage test, the reported timing error fell from 17.534 minutes
+    to 2.735 minutes.
+  citation_focus: Charging time estimates improve when the model tracks the delivered current early in a
+    session and predicts the current taper near the end.
+search_aliases:
+- RBF
+- time to full charge
+- EV charging
+- ML
+primary_research_area: estimation
+research_areas:
+- estimation
+- machine-learning
+methods:
+- Radial basis function networks
+- Charging profile prediction
+research_problems:
+- Remaining charging time estimation
+- Charging current prediction
+application_domains:
+- Electric vehicles
+- Battery systems
+full_text:
+  version: arXiv manuscript v1
+  source: https://arxiv.org/pdf/2012.05352v1
+  pages: 15

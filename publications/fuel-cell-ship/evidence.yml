@@ -1,23 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The authors examine two months of measured container ship demand and compare schedules at different
-    time scales. The objective accounts for fuel use and degradation of the battery and fuel cells.
-  scope: A comparison needs the same demand trace, power limits and component cost assumptions across the candidate
-    intervals.
-  source: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
-  version: European Control Conference, 2024
-  locator: Abstract, ship demand and stack decisions
+  statement: The controller plans the next hour from predicted ship demand and the battery and fuel cell states.
+    It can turn each fuel cell stack on or off and choose its power. The battery fills the gap between demand
+    and the scheduled fuel cell output at shorter intervals. Each time the stacks can change power, the controller
+    updates the plan.
+  scope: The ship demand record informs the choice of time scale. The cost and computation comparisons use
+    the modeled hybrid power system and the test profile in Figure 8.
+  source: https://doi.org/10.23919/ecc64448.2024.10591110
+  version: March 2024 conference manuscript
+  locator: File pages 5 to 6, Figure 7 and the rolling schedule
 - id: E2
   kind: reported result
-  statement: The study reports a trade between the computation needed to produce a schedule and its closeness to
-    the optimum. The measured record supplies the demand imposed on the modeled hybrid system.
-  scope: The two months describe the origin of the load data. The evaluation of the proposed hybrid controller uses
-    that recorded demand.
-  source: https://www.paperhost.org/proceedings/controls/ECC24/files/0313.pdf#page=1
-  version: European Control Conference, 2024
-  locator: Abstract, time scales and computation trade-off
-
+  statement: With individual stack control, extending the fuel cell decision interval from 10 to 100 seconds
+    raised modeled total cost by 0.24% and cut computation time to one tenth of its previous value. Figure
+    11 varies the interval within the same scheduling method.
+  scope: The ship demand record informs the choice of time scale. The cost and computation comparisons use
+    the modeled hybrid power system and the test profile in Figure 8.
+  source: https://doi.org/10.23919/ecc64448.2024.10591110
+  version: March 2024 conference manuscript
+  locator: File page 7, Figures 9 to 11 and Table III
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

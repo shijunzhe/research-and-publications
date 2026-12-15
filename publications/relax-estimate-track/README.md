@@ -10,7 +10,7 @@ Preprint · arXiv · 2024
 
 [Publication record](https://arxiv.org/abs/2408.01127) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:5nxA0vEk-isC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://arxiv.org/pdf/2408.01127v3)
 
 ### Original Abstract
 
@@ -28,7 +28,15 @@ What can the relaxation curve reveal about health and charge? How can charge be 
 
 ### Keywords
 
-Search terms include voltage relaxation, state of health, state of charge and battery tracking.
+The method uses the change in voltage during a charging pause to estimate both charge and health before tracking resumes.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [State Estimation and Uncertainty Quantification](../../research/estimation.md) |
+| Methods | [Voltage relaxation analysis](../by-method.md#voltage-relaxation-analysis) · [Joint state estimation](../by-method.md#joint-state-estimation) · [Current integration](../by-method.md#current-integration) |
+| Research problems | State of charge estimation · State of health estimation |
+| Applications | [Battery systems](../by-application.md#battery-systems) |
+| Related terms | battery tracking |
 
 ## Historical Context
 
@@ -50,7 +58,7 @@ The pause creates an observation window that can anchor both charge and health b
 
 ## Scientific Contributions
 
-![A brief zero-current interval. Estimate charge and health at rest. Track charge after current resumes.](figures/decision.svg)
+![The estimator uses a pause in charging to estimate charge and health, then tracks charge as current resumes.](figures/decision.svg)
 
 *A pause in current gives the estimator a reference for tracking charge when current starts flowing again.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -62,9 +70,21 @@ Use a deliberately informative observation window to anchor the estimates. Betwe
 
 The method uses voltage relaxation during a few minutes at zero current to estimate open-circuit voltage and its rate of change. Two relationships constrain charge and health. An iterative solution supplies an anchor for subsequent charge tracking.
 
+The experimental comparison uses a reference curve relating resting voltage to charge. For each test cell, the default curve comes from the other cells. A separate row in Table 1 shows what changes when that curve comes from the test cell itself.
+
 ### Key Findings
 
 Across six batteries tested at different charging rates and temperatures, the preprint reports root mean square errors of about 3% for health and 1.5% for charge. The metric gives larger deviations more weight by squaring them before averaging.
+
+At 25 degrees Celsius the default estimate of battery health had its smallest error at the slowest of the reported rates. Charge error peaked at the middle rate. A charger designer can read the two results separately when choosing a rate.
+
+Table 1 gives root mean square errors for the default experimental setting. The charge estimate describes the fraction of usable charge remaining. The health estimate describes the capacity the cell retains relative to its original capacity. A rate of 1C means a current that would transfer the nominal capacity in an hour.
+
+| Charging rate at 25 degrees Celsius | Charge error | Health error |
+| --- | --- | --- |
+| 0.2C | 1.24% | 1.83% |
+| 0.5C | 1.65% | 2.50% |
+| 1C | 1.46% | 4.24% |
 
 ### Supporting Evidence
 
@@ -72,6 +92,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 
 - [E1](https://arxiv.org/html/2408.01127v3) · Sections 2 to 4 and Appendix A
 - [E2](https://arxiv.org/html/2408.01127v3) · Section 5 and abstract, experimental results
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2408.01127v3) (arXiv preprint v3).
+
+- [E3](https://arxiv.org/pdf/2408.01127v3#page=26) · File pages 26 to 27, Experimental inputs for the error analysis
+- [E4](https://arxiv.org/pdf/2408.01127v3#page=27) · File page 27, Table 1, experimental data, default row
 
 ## Understanding the Results
 
@@ -81,7 +106,7 @@ A resting measurement is like checking a scale after the load has stopped moving
 
 ### Examples and Counterexamples
 
-A charging record with a zero-current segment supplies a relaxation curve. The method returns estimates of charge and health and then updates charge as current flows. During continuous discharge, the estimator must track charge from its previous reference point.
+At a charging rate of 1C, the voltage during a pause helps estimate both the fraction of charge remaining and the capacity that fraction represents. The default experimental row gives a 1.46% charge error alongside a 4.24% health error. A range display and a decision to replace a cell place different demands on those estimates.
 
 ### Assumptions
 
@@ -113,7 +138,7 @@ The third preprint version dates to June 2025. The [subsequent information-based
 
 ### Independent Validation
 
-The preprint traces charge estimates on six batteries at different charging rates and temperatures. To compare tracking accuracy across studies, match the temperature, the length of the pause and the time elapsed since current resumed.
+The authors followed charge estimates for six batteries at different charging rates and temperatures. Another laboratory could match the temperature, charging rate and length of the pause, then compare errors at the same times after current resumes. This would distinguish the quality of the initial estimate from the accuracy of subsequent tracking.
 
 [Sources reviewed on 13 December 2026](evidence.yml)
 
@@ -155,7 +180,7 @@ A vehicle and a charger could coordinate a measurement pause with an existing br
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Section 5, measured battery errors](https://arxiv.org/html/2408.01127v3#S5)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv preprint v3](https://arxiv.org/pdf/2408.01127v3)
 
 ### Original Motivation
 
@@ -163,11 +188,11 @@ Tracking current over time requires a starting estimate of charge. A charger tha
 
 ### Lessons Learned
 
-The value of a charging pause depends on what happens after current resumes. The pause supplies a new estimate, and the subsequent current measurements determine how the system carries it forward. A charger designer needs to know how long the estimate remains useful to decide when another pause is worthwhile.
+The value of a charging pause depends on what happens after current resumes. The [voltage measured during a pause](https://arxiv.org/html/2408.01127v3) supplies a new estimate. Subsequent current measurements let the charger track how much charge the cell has gained since that estimate. I would use the time it takes the tracking error to reach a chosen tolerance to decide when another pause is worth the interruption.
 
 ### What I Would Do Differently Today
 
-For a charger with a fixed allowance for interruptions, a comparison could divide the same total rest time across different schedules. Recording the charge error just after each pause and just before the next would show the trade between obtaining a precise starting value and refreshing it more often.
+For a charger with a fixed allowance for interruptions, I would compare schedules that divide the same total rest time into pauses of different lengths. Measuring charge error just after each pause and just before the next would show how the benefit of a more precise starting value compares with the benefit of refreshing it more often.
 
 ## Future Directions
 
@@ -197,11 +222,15 @@ The [shared folder](https://berkeley.box.com/s/jz1w6po2iqzzfy7irxd9ok47ku3tr86j)
 
 Read Sections 3.1 and 3.2 for the voltage estimates and Section 4 for sensitivity and convergence. Match the charging rate and temperature in Section 5 to the reported errors. Appendix A gives an example of subsequent tracking.
 
+In [Table 1](https://arxiv.org/pdf/2408.01127v3#page=27), start in the experimental block and read across the default row. Each rate has a charge column and a health column. The following rows change the information supplied to the estimator.
+
 ## Citation
 
 ### When to Cite
 
 Cite the [preprint](https://arxiv.org/abs/2408.01127) for relaxation-based estimation and subsequent charge tracking. Sections 3 to 5 of version 3 connect the relaxation window to the estimates and the test conditions. State the charging rate and temperature when using a particular result. The [version used in this guide](https://arxiv.org/html/2408.01127v3) gives the relevant details.
+
+Use the [experimental block of Table 1](https://arxiv.org/pdf/2408.01127v3#page=27) for results by charging rate at 25 degrees Celsius.
 
 ### BibTeX
 
@@ -216,6 +245,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [An adaptive estimation approach based on fisher information to overcome the flat voltage plateau challenges of SOC estimation in LFP batteries](https://doi.org/10.1016/j.egyai.2026.100693) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the rate-specific experimental errors for charge and health. It also explains how to compare tracking errors after charging resumes.
 
 This guide was revised on December 14, 2026, using [arXiv 2408.01127v3](https://arxiv.org/html/2408.01127v3). The [research timeline](history.yml) records the dates of the underlying work.
 

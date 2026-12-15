@@ -10,7 +10,7 @@ Supplementary record · Companion software · Zenodo · 2026
 
 [Source record](https://doi.org/10.5281/zenodo.22967587) · [Related article on Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:L8Ckcad2t8MC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ Can waiting improve a decision when it is costly? What changes when the person c
 
 ### Keywords
 
-Search terms include human oversight, sequential decisions, evidence collection, handoff and irreversible choices.
+The software models how a person uses additional evidence after an automated agent hands over a decision.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Reinforcement Learning and Sequential Decision Making](../../research/reinforcement-learning.md) |
+| Methods | Sequential decision modeling · Simulation |
+| Research problems | Human oversight · Stopping decisions · Evidence collection |
+| Applications | Human oversight of automated decisions |
+| Related terms | sequential decisions · handoff · irreversible choices |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The model varies the timing of handoff and the reviewer’s remaining choices se
 
 ## Scientific Contributions
 
-![Agent stops gathering evidence. Reviewer chooses whether to check. Compare avoidable actions and payoff.](figures/decision.svg)
+![After the agent stops, the simulation compares optional and required checks by the actions reviewers take and the payoff they receive.](figures/decision.svg)
 
 *After an agent stops gathering evidence, the reviewer can still check the proposed action before it takes effect.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -109,7 +117,7 @@ The archive records software releases separately from the article. The [project 
 
 ### Independent Validation
 
-Table 4 records how the simulated reviewers act under optional and required checks. A study with human reviewers could use the same evidence, waiting costs and choices to compare how often people act in the unfavorable state.
+The archived simulation in Table 4 shows how the modeled reviewers act under optional and required checks. A study with human reviewers could offer the same evidence, waiting costs and choices. Comparing how often participants act in the unfavorable state would test whether the simulated pattern also appears in human decisions.
 
 [Sources reviewed on 13 December 2026](evidence.yml)
 
@@ -151,7 +159,7 @@ A review process can distinguish the right to refuse, the right to wait and the 
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 4, saved decisions and payoffs](https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/results/table4_agent_gamma.csv)
+[Reading notes, 15 December 2026](retrospective.md) · [Table 4, saved decisions and payoffs](https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/results/table4_agent_gamma.csv)
 
 ### Original Motivation
 
@@ -159,11 +167,11 @@ An agent’s stopping rule determines the evidence available when responsibility
 
 ### Lessons Learned
 
-The option to gather evidence is a substantive part of human review. In the saved comparison, a reviewer who wants to act under the mandatory rule must first obtain two more observations. Each observation has a cost in the model. A policy that prevents some actions in unfavorable conditions can therefore reduce the overall payoff as well.
+When a person takes over a decision, I would first ask whether there is still time to collect evidence. In the [saved comparison](https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/results/table4_agent_gamma.csv), a reviewer who wants to act under the mandatory rule must first obtain two more observations. Each observation has a cost in the model. A policy that prevents some actions in unfavorable conditions can therefore reduce the overall payoff as well.
 
 ### What I Would Do Differently Today
 
-For a proposed review policy, it would help to separate cases in which the person changes the decision from cases in which the extra observations leave it unchanged. Reporting the time spent and opportunities missed in both groups would help a designer decide when to require more evidence.
+I would separate cases in which the extra observations change the reviewer’s decision from cases in which the decision stays the same. Reporting the time spent and opportunities missed in both groups would help a designer decide when to require more evidence.
 
 ## Future Directions
 
@@ -212,6 +220,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models](https://arxiv.org/abs/2610.25503) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide clarified how the archived simulation could inform a study with human reviewers.
 
 This guide was revised on December 14, 2026, using [Project description and saved records for V1.0.1](https://github.com/shijunzhe/oracle-interval/blob/V1.0.1/README.md). The [research timeline](history.yml) records the dates of the underlying work.
 

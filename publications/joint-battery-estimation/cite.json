@@ -1,0 +1,38 @@
+[
+  {
+    "id": "jiang2024jointbatteryestimation",
+    "citation-key": "jiang2024jointbatteryestimation",
+    "type": "paper-conference",
+    "title": "Weaknesses and Improvements of the Extended Kalman Filter for Battery State-of-Charge and State-of-Health Estimation",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/acc60939.2024.10644628",
+    "URL": "https://doi.org/10.23919/acc60939.2024.10644628",
+    "keyword": "joint state estimation, battery health, extended kalman filter, open-circuit voltage, extended kalman filtering, state of charge estimation, state of health estimation, covariance estimation, battery systems",
+    "container-title": "2024 American Control Conference (ACC)",
+    "page": "1441-1448"
+  }
+]

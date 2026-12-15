@@ -1,0 +1,53 @@
+[
+  {
+    "id": "lyu2027materialpriceforecasting",
+    "citation-key": "lyu2027materialpriceforecasting",
+    "type": "article-journal",
+    "title": "Granular Framework for Construction Material Price Forecasting: Econometric and Machine-Learning Approaches",
+    "author": [
+      {
+        "given": "Boge",
+        "family": "Lyu"
+      },
+      {
+        "given": "Qianye",
+        "family": "Yin"
+      },
+      {
+        "given": "Iris Denise",
+        "family": "Tommelein"
+      },
+      {
+        "given": "Hanyang",
+        "family": "Liu"
+      },
+      {
+        "given": "Karnamohit",
+        "family": "Ranka"
+      },
+      {
+        "given": "Karthik",
+        "family": "Yeluripati"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2027
+        ]
+      ]
+    },
+    "DOI": "10.1061/jcemd4.coeng-18794",
+    "URL": "https://doi.org/10.1061/jcemd4.coeng-18794",
+    "keyword": "construction cost estimation, material price forecasting, masterformat, time series, time series forecasting, long short-term memory networks, econometric modeling, forecast comparison, construction and cost estimation",
+    "container-title": "Journal of Construction Engineering and Management",
+    "volume": "153",
+    "issue": "1",
+    "page": "04026242",
+    "note": "Published online 2 November 2026, assigned to the January 2027 issue"
+  }
+]

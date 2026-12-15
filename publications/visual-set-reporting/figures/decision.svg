@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">Counting the locations in a saved answer by class reveals whether the written totals agree with the list.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. One reply with locations and counts. Read the locations by class. Compare the list with the stated totals.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The program groups the reported locations by class and compares each group’s size with the number written in the same reply.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">
 <circle cx="32" cy="55" r="11" fill="#19665d"/>
 <text x="61" y="33" fill="#1b645c" font-size="20" font-weight="bold">STARTING POINT</text>
-<text x="61" y="65" font-size="25" fill="#162e38">One reply with locations and counts</text>
+<text x="61" y="65" font-size="25" fill="#162e38">A reply with locations and counts</text>
 <circle cx="32" cy="170" r="11" fill="#19665d"/>
 <text x="61" y="148" fill="#1b645c" font-size="20" font-weight="bold">DECISION</text>
 <text x="61" y="180" font-size="25" fill="#162e38">Read the locations by class</text>

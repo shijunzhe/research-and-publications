@@ -1,0 +1,43 @@
+[
+  {
+    "id": "shi2022chargingtime",
+    "citation-key": "shi2022chargingtime",
+    "type": "article-journal",
+    "title": "Electric vehicle battery remaining charging time estimation considering charging accuracy and charging profile prediction",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Min",
+        "family": "Tian"
+      },
+      {
+        "given": "Sangwoo",
+        "family": "Han"
+      },
+      {
+        "given": "Tung-Yan",
+        "family": "Wu"
+      },
+      {
+        "given": "Yifan",
+        "family": "Tang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.est.2022.104132",
+    "URL": "https://doi.org/10.1016/j.est.2022.104132",
+    "keyword": "electric vehicles, remaining charging time, charging current, voltage control, radial basis function networks, charging profile prediction, remaining charging time estimation, charging current prediction, battery systems",
+    "container-title": "Journal of Energy Storage",
+    "volume": "49",
+    "page": "104132"
+  }
+]

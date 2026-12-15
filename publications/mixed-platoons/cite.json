@@ -1,0 +1,43 @@
+[
+  {
+    "id": "dong2025mixedplatoons",
+    "citation-key": "dong2025mixedplatoons",
+    "type": "article-journal",
+    "title": "Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies",
+    "author": [
+      {
+        "given": "Haoxuan",
+        "family": "Dong"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Weichao",
+        "family": "Zhuang"
+      },
+      {
+        "given": "Zhaojian",
+        "family": "Li"
+      },
+      {
+        "given": "Ziyou",
+        "family": "Song"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.apenergy.2024.124448",
+    "URL": "https://doi.org/10.1016/j.apenergy.2024.124448",
+    "keyword": "mixed traffic, vehicle platoons, energy efficiency, traffic efficiency, car-following models, dynamic system modeling, formation analysis, vehicle platoon formation, intelligent transportation systems, vehicle dynamics",
+    "container-title": "Applied Energy",
+    "volume": "377",
+    "page": "124448"
+  }
+]

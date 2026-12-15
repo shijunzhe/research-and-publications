@@ -10,15 +10,15 @@ Journal article · Journal of Energy Storage · 2022
 
 [Publication record](https://doi.org/10.1016/j.est.2021.103925) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:WF5omc3nYNoC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf)
 
 ### Original Abstract
 
-The [original abstract](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/) is available through the [University of Birmingham research record, journal abstract](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/). The summary below focuses on the design decision.
+The [journal record](https://doi.org/10.1016/j.est.2021.103925) gives the original abstract. The [manuscript at the University of Birmingham](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf) includes the control diagrams and the capacity comparisons.
 
 ### Author Summary
 
-A vehicle controller can learn when to use an ultracapacitor separately from how much power to assign it. An ultracapacitor stores and releases energy in short bursts. The controller keeps separate estimates of the value of activating the device and the value of each power setting while it is active. In the modeled driving cycles, the authors report 8% less battery capacity loss than with the comparison methods.
+A vehicle can use an ultracapacitor to handle short bursts of power. This study teaches a controller to decide when to use the device and how much power to assign it. After 1,200 simulated validation cycles, the battery lost 1.14% of its capacity under hierarchical control and 1.21% under a single-layer controller using the same hardware.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Which state should activate the buffer? What power level should the controller s
 
 ### Keywords
 
-Search terms include hierarchical reinforcement learning, Q-learning, battery aging and power allocation.
+The controller learns when to use an ultracapacitor and how much power it should supply.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Reinforcement Learning and Sequential Decision Making](../../research/reinforcement-learning.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Hierarchical reinforcement learning](../by-method.md#hierarchical-reinforcement-learning) · [Q-learning](../by-method.md#q-learning) · [Supervisory control](../by-method.md#supervisory-control) |
+| Research problems | Power allocation · Battery lifetime management |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Energy management](../by-application.md#energy-management) · [Battery systems](../by-application.md#battery-systems) |
+| Related terms | battery aging |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The architecture separates whether the storage device participates from how much
 
 ## Scientific Contributions
 
-![Demand and storage state. Decide whether to engage the buffer. Choose its power when active.](figures/decision.svg)
+![The controller decides whether to use the ultracapacitor and then selects its power level when it is active.](figures/decision.svg)
 
 *The controller first decides whether to use the energy buffer and then chooses how much power it should supply or absorb.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +66,26 @@ Let an upper decision choose whether to engage the device. Use a lower decision 
 
 ### Methodology
 
-Q-learning assigns a value to an action in a given state and updates it using the observed reward and subsequent state. The hierarchical controller keeps separate tables for the engagement and power decisions.
+The controller observes the power the vehicle needs and the charge available in the ultracapacitor, a device that can supply short bursts of power. Q-learning stores an estimate of the future reward of each action in each state. One table decides whether to engage the device. A second chooses its share of the power demand. The simulator returns the new state and the reward for updating those estimates.
 
 ### Key Findings
 
-Across the simulated operating cycles, the authors report 8% less battery capacity loss with the hierarchical controller than with the comparison methods.
+On the validation cycle, the hierarchical controller produced the lowest modeled capacity loss at both reported horizons. Both controllers used the same storage hardware. Their results isolate the effect of separating the decisions in this simulation.
+
+Table 4 reports these simulations on the Worldwide Harmonized Light Vehicles Test Procedure, a standardized mix of driving conditions.
+
+| Vehicle or control strategy | Estimated range (miles) | Capacity lost after 500 cycles | Capacity lost after 1,200 cycles |
+| --- | --- | --- | --- |
+| Battery alone | 216.53 | 0.61% | 1.32% |
+| Single-layer Q-learning | 216.92 | 0.56% | 1.21% |
+| Hierarchical Q-learning | 218.51 | 0.53% | 1.14% |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. Page numbers below refer to the [source file](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf) (Journal article with repository cover).
 
-- [E1](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/) · Abstract, two levels of action selection
-- [E2](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/) · Abstract, comparison with the two baseline methods
+- [E1](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf#page=5) · File pages 5 to 6, Definition of the two decisions and Figure 5
+- [E2](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf#page=12) · File page 12, Table 4 and Figure 17, with the measurement noise comparison in Table 5
 
 ## Understanding the Results
 
@@ -79,7 +95,7 @@ A switch determines whether a pump runs. A second setting determines its flow. A
 
 ### Examples and Counterexamples
 
-Consider a short peak in demand when the ultracapacitor holds charge. The upper decision can engage the device. The lower decision then assigns its share of the requested power. An empty ultracapacitor leaves the battery to meet the request up to its power limit.
+Figure 17 follows one urban drive across three aligned panels. The speed trace identifies acceleration and braking. The battery and ultracapacitor traces show when the device contributes and how much of the demand it takes. A zero contribution and a small positive contribution correspond to different decisions in the hierarchy.
 
 ### Assumptions
 
@@ -108,7 +124,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original study compares battery capacity loss against two control methods. Tang and colleagues describe how other controllers organize their decisions. To compare the effect of that design choice, use the same storage devices, operating cycles and measure of capacity loss.
+The authors compared battery capacity loss under different control rules. Tang and colleagues reviewed how controllers organize their decisions. Another team could test the benefit of separating the decision to use the ultracapacitor from the choice of power level by giving each controller the same storage devices and operating cycles, then measuring capacity loss.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4205554167)
 
@@ -150,7 +166,7 @@ A decision log shows which power settings the controller could explore after eac
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Institutional abstract, battery capacity loss](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/)
+[Reading notes, 15 December 2026](retrospective.md) · [Journal article with repository cover](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf)
 
 ### Original Motivation
 
@@ -158,11 +174,11 @@ A controller that learns from driving experience must choose both whether the en
 
 ### Lessons Learned
 
-The first decision shapes what the controller can learn about the second. If the controller rarely activates the buffer during a power peak, it gets few opportunities to learn which setting would help in that situation. Counting the power settings tried during those peaks gives a direct measure of the experience available to the second decision.
+In [Table 4](https://pure-oai.bham.ac.uk/ws/files/163648518/1_s2.0_S2352152X21015899_main.pdf#page=12), the controllers share the same battery and ultracapacitor. I can then ask how often the battery supplies a burst of power when the controller makes a separate decision about engaging the ultracapacitor. The change in cumulative wear shows why that decision matters.
 
 ### What I Would Do Differently Today
 
-For a fixed amount of driving, a useful comparison would record how often the controller encountered a peak, how often it engaged the buffer and which settings it tried. That record would help distinguish limited experience with a decision from a poor choice among settings the controller already knows.
+I would record the decision to engage alongside the commanded power share. At the same demand and stored charge, I would compare when each controller brings the device into use and follow the battery current through the next braking event.
 
 ## Future Directions
 
@@ -190,13 +206,13 @@ The study evaluates an electric vehicle with a battery and an ultracapacitor aga
 
 ### Reproduction Instructions
 
-Identify the engagement state, active power choices and reward for each table. In the reported comparison, preserve the cycle, hardware and capacity-loss definition before comparing controllers.
+Use Figure 5 to identify the actions available to each controller. Locate a single acceleration in Figure 17 and read both power traces over that interval. Use Table 4 for the separate validation cycle. Table 5 holds the hierarchy fixed and varies the noise in the speed measurement.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.est.2021.103925) for the separation of engagement and power decisions in Q-learning. The abstract compares modeled capacity loss with the baseline strategies. Specify that the upper level selects engagement and the lower level selects power when the buffer is active. The [version used in this guide](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/) gives the relevant details.
+Cite the [journal article](https://doi.org/10.1016/j.est.2021.103925) for separate engagement and power allocation decisions. To compare learning architectures, use the two equipped vehicles in Table 4 and specify the driving cycle and the number of repetitions.
 
 ### BibTeX
 
@@ -211,6 +227,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Reinforcement Learning-Based Energy Management for Hybrid Power Systems: State-of-the-Art Survey, Review, and Perspectives](https://doi.org/10.1186/s10033-024-01026-4) (2024).
 
 ## Revision History
+
+On December 15, 2026, the guide added a comparison at fixed hardware and two battery aging horizons. It also explains how to isolate the effect of separating the control decisions.
 
 This guide was revised on December 14, 2026, using [University of Birmingham research record, journal abstract](https://research.birmingham.ac.uk/en/publications/hierarchical-q-learning-network-for-online-simultaneous-optimizat/). The [research timeline](history.yml) records the dates of the underlying work.
 

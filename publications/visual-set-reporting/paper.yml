@@ -35,14 +35,66 @@ topics:
 - visual reasoning
 - AI reliability
 - model evaluation
+- visual set generation
+- screen grounding
 note:
   path: publications/visual-set-reporting/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: v1
   question: How can a model list every shape correctly and still give the wrong count?
   summary: A vision-language model can locate every object in an image and still give the wrong count. In
     a saved reply, GPT-6.1 listed all 173 shapes correctly, but its counts for the different shapes added
     up to 188. Counting the entries in that same reply recovered the correct answer without another model
     call.
+  citation_focus: The study traces a counting error from object locations to the reported total. It compares
+    written counts with lists on DocLayNet pages and follows screen locations through the choice of a final
+    click.
 search_aliases:
+- visual counting error
+- counting after localization
+- written counts and object lists
 - FSR
+- VLM
+- VLMs
+- object counting
+- GUI grounding
+- ScreenSpot-Pro
+- multimodal models
+- count aggregation
+- artificial intelligence
+- vision language model evaluation
+- multimodal large language models
+- MLLM
+primary_research_area: vision-and-language
+research_areas:
+- vision-and-language
+- vision-language-models
+- visual-reasoning
+- model-evaluation
+methods:
+- List-first prompting
+- One-to-one matching
+- Set prediction
+- Candidate selection
+research_problems:
+- Visual counting
+- Object localization
+- Visual set generation
+- Screen grounding
+application_domains:
+- Computer vision
+- Graphical user interfaces
+full_text:
+  version: arXiv preprint v1
+  source: https://arxiv.org/pdf/2610.25503v1
+  pages: 56
+  license: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://arxiv.org/abs/2610.25503v1
+  pdf: fulltext/visual-set-reporting/article.pdf
+  text: fulltext/visual-set-reporting/article.jsonl
+  sha256: 6a3ab912bc899827463d4c9b16fd09ae5277e24056c6c05c2245031fb53f79dd
+  text_sha256: 5617bc6924fbf5d4e204e24021577b8d3702c5d05fe21ddd8766ffac4f88ce45
+example_archive:
+  kind: image
+  id: "028"
+  file: example/reported.json

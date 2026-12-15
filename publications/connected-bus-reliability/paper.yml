@@ -26,13 +26,38 @@ topics:
 - service availability
 - energy management
 - vehicle-to-cloud communication
+- cybersecurity
+- distributed denial of service
 note:
   path: publications/connected-bus-reliability/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: How much of a city bus’s energy management performance depends on cloud availability?
-  summary: A bus can use route updates from a remote service to plan how it draws power. The study
-    follows a disruption from the availability of those updates to their effect on energy use and battery
-    life. The reported performance comparison concerns a device that retained service. A fleet operator
-    can pair that result with the share of buses still receiving updates to assess both service quality
-    and coverage.
+  summary: A bus can receive enough remote guidance to manage energy efficiently while other buses on its
+    route lose access. The study examines service availability and follows a bus that retains service through
+    a simulated drive. Its combined cost of electrical losses and battery wear differed by 0.2288% from
+    the reference controller that knew the complete drive.
+  citation_focus: The study relates remote service availability to the combined cost of electrical losses
+    and battery wear for a bus that retains service.
+search_aliases:
+- DDoS
+- V2C
+- vehicular cybersecurity
+- cyber physical systems security
+- denial of service
+- electric bus
+primary_research_area: cybersecurity
+research_areas:
+- cybersecurity
+methods:
+- Service availability modeling
+- Network protection
+- Network simulation
+research_problems:
+- Distributed denial of service
+- Service continuity
+- Vehicle-to-cloud security
+application_domains:
+- Intelligent transportation systems
+- Connected vehicles
+- Energy management

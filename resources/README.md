@@ -20,28 +20,31 @@ The [drawing comparison](../publications/vlm-small-objects/example/legendspot.cs
 
 ## Choose a citation
 
+The [literature review guide](literature-review.md) shows how to find a paper by method, verify a source location and export a selection. Download the papers and preprints in [BibTeX](../publications/papers.bib) or [Citation Style Language JSON](../publications/papers.csl.json). The [literature index](../publications/literature.json) includes the evidence and version for each citation.
+
 Use a paper’s **When to Cite** section to identify the claim, the version and the corresponding location in the source. The [year index](../publications/by-year.md) uses the citation year. Each guide preserves the dates of earlier versions separately.
 
 The [bibliography](../publications.bib) provides BibTeX entries for reference managers. The [structured catalog](../publications.yml) records titles, ordered author lists, status, keywords and source links. Select entries marked `journal`, `conference` or `preprint` for the research papers.
 
 ## Using the materials
 
-The drawing and counting examples have different reuse terms. Follow the source linked with each file when preparing a slide, a dataset or a demonstration.
+The drawing and counting examples have different reuse terms. Follow the source linked with each file when preparing a slide, a dataset or a demonstration. The [full text collection](../fulltext/README.md) gives the license for each hosted paper, credits the authors and describes how the page text was extracted.
 
 | Material | Source and terms | What to keep with the example |
 | --- | --- | --- |
 | Engineering drawing d029, its crops and saved model answers | [LegendSpot data notice](../publications/vlm-small-objects/example/LICENSE-DATA) and [Creative Commons Attribution NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Credit Junzhe Shi, Yuan Gan and Shida Jiang. Identify reconstructed crops and added marks. The noncommercial condition applies to reuse of the covered material. |
 | Synthetic image 028 and the archived messages | [Image and response sources](../publications/visual-set-reporting/example/README.md#source-and-permissions) and [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) | Credit Junzhe Shi, Yuan Gan and Shida Jiang, retain the license link and describe changes. |
+| Original diagrams in the guides | Each caption identifies the comparison and the guide links to the underlying evidence. | Credit Junzhe Shi for the guide, cite the study for the result and [ask about reuse](#questions-and-corrections). |
 | Software, third-party benchmarks and published figures | Each guide identifies the source project, article or data provider. | Follow the terms supplied with that release. Check the original provider’s terms before redistributing a benchmark. |
 
 For a research finding, cite the paper and the relevant figure, table or theorem. For a comparison developed in a guide, link to the dated guide and identify the underlying source. Contact the author about reusing original commentary or illustrations beyond the terms shown with the material.
 
 ## Questions and corrections
 
-Use the contact link for Junzhe Shi in the submission history of the [small-object preprint](https://arxiv.org/abs/2610.09313v3) for a question about this collection. For a citation update, include the guide, the relevant passage and the public source. For a [research collaboration](../open-questions/README.md#research-collaboration), describe the decision a better result would change. Public examples or de-identified descriptions are sufficient.
+[Email Junzhe Shi](mailto:junzhe@berkeley.edu?subject=Research%20materials) about a citation, a correction or permission to reuse an illustration. For a correction, please include the guide, the passage and the public source. For [research collaboration](../open-questions/README.md#research-collaboration), describe the decision and what a more accurate result would change.
 
-## Supplementary records
+## Research software
 
-The [software archive on human oversight](../publications/oracle-interval/README.md) documents simulated outcomes and the conditions for each comparison. The [early cell-level inverter working paper](../publications/inverter-working-paper/README.md) documents the original research question. Use the [journal study](../publications/cell-throughput-control/README.md#when-to-cite) for the controller’s reported lifetime gains.
+The [software archive on human oversight](../publications/oracle-interval/README.md) documents simulated outcomes and the conditions for each comparison.
 
 [Browse by topic](../publications/README.md) · [Research home](../README.md)

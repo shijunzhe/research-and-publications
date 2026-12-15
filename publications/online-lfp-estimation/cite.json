@@ -1,0 +1,44 @@
+[
+  {
+    "id": "shi2023onlinelfpestimation",
+    "citation-key": "shi2023onlinelfpestimation",
+    "type": "paper-conference",
+    "title": "Robust Estimation of State of Charge in Lithium Iron Phosphate Cells Enabled by Online Parameter Estimation and Deep Neural Networks",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Dylan",
+        "family": "Kato"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Chitra",
+        "family": "Dangwal"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.ifacol.2023.12.012",
+    "URL": "https://doi.org/10.1016/j.ifacol.2023.12.012",
+    "keyword": "lithium iron phosphate, current sensor bias, online parameter estimation, neural networks, adaptive kalman filtering, deep neural networks, state of charge estimation, battery systems",
+    "container-title": "IFAC-PapersOnLine",
+    "volume": "56",
+    "issue": "3",
+    "page": "127-132"
+  }
+]

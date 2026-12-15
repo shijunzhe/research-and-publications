@@ -10,7 +10,7 @@ Conference paper · 2024 American Control Conference (ACC) · 2024
 
 [Publication record](https://doi.org/10.23919/acc60939.2024.10644628) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:8k81kl-MbHgC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ How should a joint filter account for aging of the voltage curve? How should it 
 
 ### Keywords
 
-Search terms include joint state estimation, battery health, extended Kalman filter and open-circuit voltage.
+The study examines how aging and uncertainty in sensor measurements affect joint estimates of battery charge and health.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [State Estimation and Uncertainty Quantification](../../research/estimation.md) |
+| Methods | [Extended Kalman filtering](../by-method.md#extended-kalman-filtering) · [Joint state estimation](../by-method.md#joint-state-estimation) |
+| Research problems | State of charge estimation · State of health estimation · Covariance estimation |
+| Applications | [Battery systems](../by-application.md#battery-systems) |
+| Related terms | battery health · open-circuit voltage |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The study addresses both the aging of the measurement relationship and the filte
 
 ## Scientific Contributions
 
-![Current, voltage and an aging model. Update state and uncertainty together. Estimate charge and available capacity.](figures/decision.svg)
+![The filter compares measured and predicted voltage to update its estimates of charge, available capacity and their uncertainty.](figures/decision.svg)
 
 *A filter that accounts for aging and uncertainty can track both the charge left now and the capacity of a full charge.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -107,7 +115,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The accompanying implementation documents the filters used in the simulation. An independent evaluation would compare the estimates with separate reference values for charge and capacity throughout the same sequence of measurements.
+The authors compared estimates of charge and health in simulation. The accompanying implementation documents how each filter updates its estimates. An independent study could give the filters the same measurement sequence and compare each estimate with separate reference measurements of stored charge and total capacity.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4402264918)
 
@@ -149,19 +157,19 @@ A battery diagnostic can preserve the voltage residual alongside both estimates 
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Conference abstract, joint estimation](https://doi.org/10.23919/acc60939.2024.10644628)
+[Reading notes, 15 December 2026](retrospective.md) · [Conference abstract, joint estimation](https://doi.org/10.23919/acc60939.2024.10644628)
 
 ### Original Motivation
 
-A voltage reading that differs from a prediction can reflect an error in the estimate of remaining charge or a change in the cell’s capacity. The study asks how a filter can use that reading to update both estimates when the relationship between them is itself changing.
+A voltage reading that differs from a prediction can reflect an error in the estimate of remaining charge or a change in the cell’s capacity. The [study of joint estimation](https://doi.org/10.23919/acc60939.2024.10644628) asks how a filter can use that reading to update both estimates as the cell ages.
 
 ### Lessons Learned
 
-The filter uses its uncertainty about charge and capacity to decide how to correct a voltage discrepancy. A filter that treats its capacity estimate as highly reliable can assign most of the correction to charge. The uncertainty attached to each quantity helps explain why two filters can react differently to the same reading.
+When the measured voltage differs from the prediction, I would look at how much confidence the filter places in its charge and capacity estimates. A filter that treats its capacity estimate as highly reliable can assign most of the correction to charge. The uncertainty attached to each quantity helps explain why two filters can react differently to the same reading.
 
 ### What I Would Do Differently Today
 
-A large difference between measured and predicted voltage would be a good time to examine how the filter updates its estimates. Showing the predicted voltage, the measured voltage and the separate changes in charge and capacity would reveal which estimate absorbed the discrepancy. Repeating the comparison with an independently measured capacity would help assess that choice.
+I would plot the measured and predicted voltages alongside the corrections to charge and capacity. Each time the gap between the voltages widens, the plot would show which estimate the filter changes most. An independent capacity measurement would help assess that choice.
 
 ## Future Directions
 
@@ -213,6 +221,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration](https://doi.org/10.1016/j.automatica.2026.113295) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide clarified how to compare estimates against separate charge and capacity measurements.
 
 This guide was revised on December 14, 2026, using [2024 American Control Conference (ACC), 2024](https://doi.org/10.23919/acc60939.2024.10644628). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">The controller compares the vehicle’s motion with the desired path as the permitted tracking error narrows.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Desired path and measured motion. Apply a shrinking error allowance. Track deviation during the turn.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The driver assistance system compares the car’s motion with the intended path and narrows the allowed tracking error as the turn progresses.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

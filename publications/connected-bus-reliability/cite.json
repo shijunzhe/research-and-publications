@@ -1,0 +1,40 @@
+[
+  {
+    "id": "shi2024connectedbusreliability",
+    "citation-key": "shi2024connectedbusreliability",
+    "type": "article-journal",
+    "title": "Cybersecurity of Hybrid Electric City Bus With V2C Connectivity",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Jingbo",
+        "family": "Wu"
+      },
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Ziyou",
+        "family": "Song"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/tiv.2023.3281032",
+    "URL": "https://doi.org/10.1109/tiv.2023.3281032",
+    "keyword": "connected buses, service availability, energy management, vehicle-to-cloud communication, cybersecurity, distributed denial of service, service availability modeling, network protection, network simulation, service continuity, vehicle-to-cloud security, intelligent transportation systems, connected vehicles",
+    "container-title": "IEEE Transactions on Intelligent Vehicles",
+    "volume": "9",
+    "issue": "2",
+    "page": "4070-4084"
+  }
+]

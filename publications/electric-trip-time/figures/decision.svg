@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">The quickest feasible trip depends on time spent charging as well as time spent driving.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Road options and available chargers. Combine driving and charging time. Choose a feasible itinerary.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The planner compares driving and charging time along feasible routes before selecting an itinerary.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

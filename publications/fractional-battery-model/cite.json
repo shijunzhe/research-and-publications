@@ -1,0 +1,38 @@
+[
+  {
+    "id": "borah2024fractionalbatterymodel",
+    "citation-key": "borah2024fractionalbatterymodel",
+    "type": "paper-conference",
+    "title": "Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries in Electric Vehicles",
+    "author": [
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.23919/acc60939.2024.10644590",
+    "URL": "https://doi.org/10.23919/acc60939.2024.10644590",
+    "keyword": "fractional dynamics, battery modeling, terminal voltage, physics-informed learning, physics-informed neural networks, fractional-order modeling, terminal voltage prediction, nonlinear system modeling, battery systems, electric vehicles",
+    "container-title": "2024 American Control Conference (ACC)",
+    "page": "1429-1434"
+  }
+]

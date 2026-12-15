@@ -1,8 +1,8 @@
 # Revisiting Electric vehicle battery remaining charging time estimation considering charging accuracy and charging profile prediction
 
-## 2026-12-14
+## 2026-12-15
 
-[Original record](https://doi.org/10.1016/j.est.2022.104132) · [Preprint abstract, charging stages](https://arxiv.org/abs/2012.05352v1) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1016/j.est.2022.104132) · [Source, page 10](https://arxiv.org/pdf/2012.05352v1#page=10) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,10 @@ A driver deciding when to return to a vehicle needs a finish time that stays use
 
 ### Lessons Learned
 
-The same fall in current calls for different predictions at different stages. Early in a session, comparing the requested and delivered current reveals how quickly the charger is meeting the request. Near the end, the finish time depends on how the current will continue to fall. The change in charging mode determines which evidence to use.
+An unexpectedly low current can mean that a charger is delivering less than requested or that the battery is approaching its voltage limit. I would first compare the current request with the current delivered. The [comparison of charging stages](https://arxiv.org/pdf/2012.05352v1#page=10) shows why the forecast needs to anticipate the drop in current as the battery approaches its voltage limit.
 
 ### What I Would Do Differently Today
 
-A driver might set a return time on arrival and revise it when charging begins to slow. Comparing the predicted finish at those moments with the actual finish would show when a driver could rely on the estimate and how much a later update would help.
+I would evaluate the forecast at the moment a driver has to decide whether to leave the car or wait. Alongside the error in minutes, I would record how often a predicted finish before a planned departure became a late finish.
 
 [Return to the guide](README.md#authors-retrospective)

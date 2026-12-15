@@ -1,8 +1,8 @@
 # Revisiting Mitigating overconfidence in nonlinear Kalman filters via covariance recalibration
 
-## 2026-12-14
+## 2026-12-15
 
-[Original record](https://doi.org/10.1016/j.automatica.2026.113295) · [Theorems 1 and 2, uncertainty after correction](https://arxiv.org/html/2407.05717v13) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1016/j.automatica.2026.113295) · [Source, page 12](https://arxiv.org/pdf/2407.05717v13#page=12) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,12 @@ A filter uses the uncertainty left after one correction to decide how much to tr
 
 ### Lessons Learned
 
-The accuracy of a correction and the accuracy of the confidence attached to it are separate questions. An estimate can move closer to the true value while the filter understates the error that remains. The next reading may then receive too little weight. The recalculation gives an unbiased result when the prior uncertainty estimate is unbiased, the two pairs of approximations are independent and the measurement statistics satisfy equations (15) and (24).
+An estimate can move closer to the true value while the filter understates the error that remains. The next sensor reading can then receive too little weight. I judge a correction by both the error it leaves and how accurately the filter describes that error.
+
+[Theorem 2](https://arxiv.org/html/2407.05717v13#Thmthm2) gives the conditions for an unbiased estimate of the remaining uncertainty. Covariance describes the size of the estimation errors and how they vary together. The covariance estimate entering the correction must be unbiased. The pair of approximations made before the correction must be independent of the pair made after it. The measurement statistics must satisfy [equation (15)](https://arxiv.org/pdf/2407.05717v13#page=5) and [equation (24)](https://arxiv.org/pdf/2407.05717v13#page=6).
 
 ### What I Would Do Differently Today
 
-For a system that must respond before the next sensor reading, the choice of filter should account for the time available for each update. A comparison at the same noise level could show the error in the estimate, how closely the reported uncertainty tracks the observed errors and the time each correction takes. An engineer could then choose a method that meets the deadline and gives later measurements appropriate weight.
+For a system that must respond before the next sensor reading, I would compare filters under the same noise conditions. Recording the time of each update alongside the actual errors and the uncertainty estimates would show which filters meet the deadline and how much confidence to place in each correction.
 
 [Return to the guide](README.md#authors-retrospective)

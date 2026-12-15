@@ -44,12 +44,41 @@ topics:
 - time series
 note:
   path: publications/material-price-forecasting/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Which price should an estimator forecast when a bid specifies a particular construction material?
-  summary: A broad construction price index can hide a price increase in the wood product a contractor
-    needs. The study compares forecasts for individual material categories identified by six-digit codes
-    in construction estimates. A neural network adapted to the price series gave the lowest errors. For
-    each category, the authors averaged the absolute percentage errors over time. The median of those
-    averages was 1.60% across categories in Wood, Plastics and Composites.
+  summary: A broad construction price index can hide a price increase in the wood product a contractor needs.
+    The study compares forecasts for individual material categories identified by six-digit codes in construction
+    estimates. A neural network adapted to the price series gave the lowest errors. For each category, the
+    authors averaged the absolute percentage errors over time. The median of those averages was 1.60% across
+    categories in Wood, Plastics and Composites.
+  citation_focus: The study compares quarterly forecasts of construction material prices by specification
+    and traces each prediction through the next data update.
 online_date: '2026-11-02'
+search_aliases:
+- LSTM
+- construction costs
+- cost forecasting
+- ML
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+methods:
+- Time series forecasting
+- Long short-term memory networks
+- Econometric modeling
+research_problems:
+- Material price forecasting
+- Forecast comparison
+application_domains:
+- Construction and cost estimation
+full_text:
+  version: Journal article on arXiv v2
+  source: https://arxiv.org/pdf/2512.09360v2
+  pages: 22
+  license: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://arxiv.org/pdf/2512.09360v2#page=1
+  pdf: fulltext/material-price-forecasting/article.pdf
+  text: fulltext/material-price-forecasting/article.jsonl
+  sha256: 17ab0e0dfb035c8cbff169816fc6251d4407dd87bf1acd61c14b23aebcd5f4e5
+  text_sha256: 0fb543d614da517e226c7a2648a71b7854260ae9f0d328bb920f22b397af4a4b

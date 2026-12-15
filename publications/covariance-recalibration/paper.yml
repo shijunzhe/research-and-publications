@@ -45,11 +45,39 @@ topics:
 - uncertainty calibration
 note:
   path: publications/covariance-recalibration/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Why can a filter get closer to the right answer yet become too confident?
   summary: A filter can use a new sensor reading to improve a prediction and still become too confident
-    in the result. When the relationship between the quantity and a sensor reading is curved, the same
-    measurement can carry different information before and after the correction. The paper shows how to
-    update the uncertainty at the corrected estimate while keeping the original rule for applying the
-    measurement. The paper establishes when the recalibrated estimate of uncertainty is unbiased.
+    in the result. When the relationship between the quantity and a sensor reading is curved, the same measurement
+    can carry different information before and after the correction. The paper shows how to update the uncertainty
+    at the corrected estimate while keeping the original rule for applying the measurement. The paper establishes
+    when the recalibrated estimate of uncertainty is unbiased.
+  citation_focus: The study derives a correction for covariance in nonlinear filters and uses tracking simulations
+    to compare reported uncertainty with observed errors.
+search_aliases:
+- nonlinear state estimation
+- Kalman filter consistency
+- UQ
+- uncertainty estimation
+- uncertainty calibration
+- Kalman filter overconfidence
+primary_research_area: estimation
+research_areas:
+- estimation
+- model-evaluation
+methods:
+- Nonlinear Kalman filtering
+- Covariance recalibration
+- Uncertainty quantification
+research_problems:
+- Filter overconfidence
+- Uncertainty calibration
+- State estimation
+application_domains:
+- Dynamical systems
+- Battery systems
+full_text:
+  version: arXiv manuscript v13
+  source: https://arxiv.org/pdf/2407.05717v13
+  pages: 17

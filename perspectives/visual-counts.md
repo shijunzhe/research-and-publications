@@ -1,6 +1,10 @@
 # When a visual count goes wrong, where should you look first?
 
-A reviewer can often choose the next step by asking for the locations behind a count. A vision-language model answers questions about images in text. Its answer can include a location for each object, a total for each class and a final count. Keeping those parts together lets a reader check whether the error appeared during search or in the report.
+[Junzhe Shi](../README.md) · 15 December 2026
+
+I start with the decision the count will support. For a purchase order, I need the right quantity of each item. For an inspection route, I need the right locations. A drawing can give me the correct total and still send an inspector to the wrong places.
+
+A vision-language model answers questions about images in text. It can list objects and their locations, then give a count for each class. I keep the complete reply so I can compare the written counts with the objects the model listed.
 
 ## A closer look can bring back the wrong objects too
 
@@ -10,32 +14,40 @@ On [drawing d029](../publications/vlm-small-objects/example/README.md), the whol
 
 *The extra locations came from a different region than the recovered symbols.* The panels show the same drawing before and after the split. Green circles mark matches, blue diamonds mark misses and orange crosses mark returned positions without a matching target. Locations are plotted in source pixels using the archived Gemini 3.8 Flash responses.
 
-The [coverage result](../publications/vlm-small-objects/README.md#methodology) explains why a closer look can be valuable. A view must preserve target size and leave enough room around the complete target for the allowed position error. If finer detail and less surrounding content each preserve expected hits under the paper’s conditions, the planned views yield at least as many hits on eligible targets, in expectation, as the whole image does. The cost of checking extra marks enters a different decision. A reviewer on d029 would learn more by inspecting the similar circles in the upper left than by counting the same list again.
+The [coverage theorem](https://arxiv.org/html/2610.09313v3#S5) explains what the closer views can preserve. Each eligible target must fit inside a view with room for the allowed position error. If increasing detail and reducing the surrounding content each preserve the expected number of detections under the paper’s assumptions, the planned views find at least as many eligible targets in expectation as the full sheet does.
+
+On d029, I would check the similar circles in the upper left view before sending the order. Both recovered symbols were beside a curved counter in a different part of the drawing.
 
 ## A correct total can hide mistakes
 
-The full-sheet answer on [drawing d020](../publications/vlm-small-objects/example/legendspot.csv) returned 29 positions for 29 targets. The saved comparison records three missed positions and three false reports. A quantity check would accept that answer. A person using the locations to plan an inspection would miss three stops.
+On [drawing d020](../publications/vlm-small-objects/example/legendspot.csv), the model reported 29 locations for 29 symbols on the full sheet. Three extra marks canceled three misses in the total. An inspector following those points would skip three stops.
 
-This example puts the choice of measurement before the choice of algorithm. A reviewer who needs positions can pair each reported point with at most one labeled target and examine the remaining points on both sides. A reviewer who needs quantities can also compare the counts within each class, where a substitution can disappear in the overall total.
+The pairing rule determines which locations count as correct. On a labeled drawing, I require a point to fall within the allowed distance of a symbol of the right type. Each point and each symbol can belong to at most one pair. An unpaired symbol identifies a stop to add. An unpaired report identifies a place to inspect before assigning a visit.
 
 ## A correct list can survive a wrong report
 
-The [reply for image 028](../publications/visual-set-reporting/example/README.md) gives the opposite diagnosis. Each of its 173 records matched a labeled shape. The written class counts in the same reply added up to 188. In this case, software could recover the correct counts from the records already present.
+On [image 028](../publications/visual-set-reporting/example/README.md), the correct quantities were already in the model’s reply. Each of its 173 entries matched a different labeled shape of the right class. The written counts added up to 188. [Figure 3](https://arxiv.org/html/2610.25503v1#S7.F3) shows that the model listed 30 circles and wrote 34 in its summary. Counting the entries recovered the right quantity for every class.
 
 ![The input for image 028 shows outlines of five shape classes.](../publications/visual-set-reporting/figures/shapes-028.png)
 
 *The archived reply located every shape in this input.* The outlines identify circles, triangles, squares, stars and pentagons. The image shows the input as the model received it. The [saved evaluation](../publications/visual-set-reporting/example/reported.json) supplies the match count. The image is by Junzhe Shi, Yuan Gan and Shida Jiang under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Holding a reply fixed isolates what a change in reporting can accomplish. In [Table 8 of the preprint](https://arxiv.org/html/2610.25503v1), counting the raw records reduced per-class error by 71% to 84% in the fixed-reply comparison. The complete protocol also changes how the model is asked to respond. On 50 synthetic images, the reported reductions against asking for counts first were 85.2% for GPT-6.1 and 98.8% for Claude Sonnet 5.5. A team deciding whether to modify an existing archive needs the fixed-reply result.
+For an archive of completed requests, I want to know how much I can recover from the replies I already have. The authors measured the absolute difference between the reported and correct counts for each class, then added those differences for each image. This measure counts a shortage of circles and a surplus of squares as separate errors.
+
+For GPT-6.1 and Claude Sonnet 5.5 on 50 dense synthetic images, counting the listed objects reduced the sum of absolute count errors across classes by 71% to 84% compared with reading the written counts in the same replies. [Table 8](https://arxiv.org/html/2610.25503v1#S7.T8) reports the results separately for replies that gave the counts first and replies that gave the list first.
+
+For a new request, I can also change the instructions. The complete procedure asks for the list first, checks the entries and counts them by class. On the same images, it reduced the error by 85.2% for GPT-6.1 and 98.8% for Claude Sonnet 5.5 relative to the written counts from a request that asked for counts first.
 
 ## A practical sequence for reviewing a count
 
-Start by keeping the image, complete instructions, raw reply and the list actually used. Compare the written counts with the class totals implied by that list. If they disagree, inspect how the software reads and aggregates records. If they agree, place the points back on the image and look for missing targets, repeated reports and similar objects. The first check can run on a saved reply. The second needs image evidence or checked labels.
+For an order, I first compare the written quantities with the number of listed objects in each class. If they differ, I trace the discrepancy to the individual entries. A shortage of one item and an excess of another can cancel in the total.
 
-The location of the error determines which result to cite. The [small-object paper](../publications/vlm-small-objects/README.md#when-to-cite) covers the search conditions and cost of the views. The [reporting paper](../publications/visual-set-reporting/README.md#when-to-cite) covers how a set of records becomes a count or a selected point. The drawing examples above come from the archived replies accompanying the guide.
+For an inspection, I start by placing the points back on the original image. When the job requires both quantities and locations, I use the checked locations to prepare the order. Keeping the image, instructions, raw reply and final list together lets another person follow each quantity back to the drawing.
+
+Each check tells me what to change. On d029 I would check which marks belong in the order. On d020 I would replace the three misplaced stops. On image 028, counting the existing entries resolves the discrepancy.
 
 ## Which paper supports the claim?
 
 Cite the [small-object paper](../publications/vlm-small-objects/README.md#when-to-cite) when the question is how a change of view affects the probability of finding a target. Cite the [visual reporting preprint](../publications/visual-set-reporting/README.md#when-to-cite) when the question is how a list of detections becomes a count or a click. A comparison of input choice and reporting rules uses both papers. The examples on d020 and d029 come from the [saved drawing records](../publications/vlm-small-objects/example/legendspot.csv).
 
-[Open research questions](../open-questions/README.md) · [Research perspectives](README.md) · [Research home](../README.md)
+[Discuss a counting or selection error](../open-questions/README.md#research-collaboration) · [Which prediction errors change a decision?](prediction-and-decisions.md) · [Open research questions](../open-questions/README.md) · [Research perspectives](README.md) · [Research home](../README.md)

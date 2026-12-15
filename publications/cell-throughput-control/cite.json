@@ -1,0 +1,42 @@
+[
+  {
+    "id": "jiang2026cellthroughputcontrol",
+    "citation-key": "jiang2026cellthroughputcontrol",
+    "type": "article-journal",
+    "title": "Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime Extension via Cell-Level Inverters",
+    "author": [
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Vincent",
+        "family": "Molina"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2026.3725087",
+    "URL": "https://doi.org/10.1109/tte.2026.3725087",
+    "keyword": "cell-level inverters, battery lifetime, energy throughput, usable capacity, cell-level control, energy allocation, battery lifetime management, range preservation, battery systems, electric vehicles, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "note": "Early Access"
+  }
+]

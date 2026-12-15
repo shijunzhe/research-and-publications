@@ -1,0 +1,44 @@
+[
+  {
+    "id": "xu2018electrodedisintegration",
+    "citation-key": "xu2018electrodedisintegration",
+    "type": "article-journal",
+    "title": "Disintegration of Meatball Electrodes for LiNi x Mn y Co z O2 Cathode Materials",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Xu"
+      },
+      {
+        "given": "L. S.",
+        "family": "de Vasconcelos"
+      },
+      {
+        "given": "J.",
+        "family": "Shi"
+      },
+      {
+        "given": "J.",
+        "family": "Li"
+      },
+      {
+        "given": "K.",
+        "family": "Zhao"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "DOI": "10.1007/s11340-017-0292-0",
+    "URL": "https://doi.org/10.1007/s11340-017-0292-0",
+    "keyword": "cathode mechanics, particle fracture, lithium-ion batteries, electrode connectivity, microscopy, finite element modeling, fracture modeling, loss of electrical contact, materials science, battery systems",
+    "container-title": "Experimental Mechanics",
+    "volume": "58",
+    "issue": "4",
+    "page": "549-559"
+  }
+]

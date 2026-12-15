@@ -10,15 +10,15 @@ Journal article · Experimental Mechanics · 2018
 
 [Publication record](https://doi.org/10.1007/s11340-017-0292-0) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:u5HHmVD_uO8C)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://www.osti.gov/servlets/purl/1424455)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1007/s11340-017-0292-0) appears in *Experimental Mechanics*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1007/s11340-017-0292-0) appears in *Experimental Mechanics*.
 
 ### Author Summary
 
-A particle in a battery’s positive electrode can lose electrical contact within its own structure. By following the same regions under a microscope during repeated charging and discharging, the study identified gaps opening between the smaller grains that make up the particle. Losing those contacts can interrupt the paths that carry current and raise the cell’s impedance, a measure of how much it opposes a varying current.
+An electrode particle can lose contact between its grains as a battery charges and discharges. The researchers returned to marked regions under a microscope and compared the images with the cells’ electrical response. Over 100 cycles in the same voltage window, the slower of the tested rates produced more grain separation and higher resistance. The result connects a visible change inside a particle to a change measurable at the cell terminals.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Where do contacts separate during cycling? How do charging rate and the voltage 
 
 ### Keywords
 
-Search terms include cathode mechanics, particle fracture, lithium-ion batteries and electrode connectivity.
+The study relates grain separation in microscope images to measured impedance and modeled stress in a battery electrode.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Materials and Computational Mechanics](../../research/mechanics.md) |
+| Methods | [Microscopy](../by-method.md#microscopy) · [Finite element modeling](../by-method.md#finite-element-modeling) · [Fracture modeling](../by-method.md#fracture-modeling) |
+| Research problems | Particle fracture · Loss of electrical contact |
+| Applications | [Materials science](../by-application.md#materials-science) · [Battery systems](../by-application.md#battery-systems) |
+| Related terms | cathode mechanics · lithium-ion batteries · electrode connectivity |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ Tracking marked regions ties an evolving crack pattern to the particle interface
 
 ## Scientific Contributions
 
-![Marked cathode regions. Follow contacts during cycling. Identify separation between grains.](figures/decision.svg)
+![The investigators return to a marked part of the electrode during cycling and inspect whether the same grains still touch.](figures/decision.svg)
 
 *Following the same cathode regions through repeated charging and discharging reveals where neighboring grains lose contact.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +66,20 @@ Return to marked regions of the nickel, manganese and cobalt oxide cathode and t
 
 ### Methodology
 
-The microscopy follows regions over time. A finite element model divides a larger particle into small regions to estimate lithium concentration and stress. A fracture model lets interfaces progressively lose their ability to carry load.
+The researchers made a small crack as a landmark and used a scanning electron microscope to return to the same clusters of grains after cycling. Matching locations makes a gap that opened during cycling easier to distinguish from a gap already present when the electrode was made.
 
 ### Key Findings
 
-The authors identify separation of primary particles as a major source of damage and connect lost conducting paths to increased impedance, the opposition to varying current. Under the tested conditions, slower charging produced more structural damage, with comparatively weak sensitivity to the cycling voltage window.
+After 100 cycles between 3 and 4.3 volts, the marked regions showed more separation between grains at 0.5C than at 2C. These rates correspond to currents that would transfer the nominal capacity in two hours and half an hour, respectively. The half cells cycled at 0.5C also had higher fitted resistance to transport through the surface layer and to charge transfer at the interface.
+
+The paper offers a mechanical explanation for the rate comparison. At the slower rate, more lithium can move through the particle during the available voltage window. Grains expand by different amounts as lithium moves through them. The resulting stress can pull their contacts apart. The stress analysis on pages 14 and 15 predicts a peak at an intermediate rate as the amount of lithium and its distribution change together.
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The [archived manuscript](https://www.osti.gov/servlets/purl/1424455) describes the marked regions on page 10 and interprets the resistance measurements on page 13.
 
-- [E1](https://doi.org/10.1007/s11340-017-0292-0) · Abstract, marked regions and particle modeling
-- [E2](https://doi.org/10.1007/s11340-017-0292-0) · Abstract, interface separation, charging rate and voltage window
+- [E1](https://www.osti.gov/servlets/purl/1424455#page=9) · File pages 9 to 10, Description of Figures 3 to 5
+- [E2](https://www.osti.gov/servlets/purl/1424455#page=13) · File page 13, Table 3 discussion and interpretation of the microscopy
 
 ## Understanding the Results
 
@@ -79,7 +89,7 @@ A cluster of grains can retain its outer shape while the contacts inside it grad
 
 ### Examples and Counterexamples
 
-As a schematic example, a marked region imaged before cycling and again afterward reveals which contacts have opened. Images of two unrelated particles could show different crack densities even before cycling begins. The [publisher’s article](https://doi.org/10.1007/s11340-017-0292-0) is the source for the microscopy. The diagram here explains the sequence of observations.
+The description of Figure 4 on page 10 explains how the researchers matched locations. A blue circle marks a group of grains before cycling. Its red counterpart marks the same location after cycling. The comparison follows the boundaries between those grains. Figure 5 describes the corresponding observation at the faster rate.
 
 ### Assumptions
 
@@ -110,7 +120,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original images follow particle contacts during cycling. To compare that sequence with images from another electrode, match the chemistry and cycling window and follow the same region of each sample over time.
+The authors followed contacts between grains in the same regions of the electrode as the battery cycled. A second microscopy study could mark regions on another electrode with the same chemistry and repeat the observations over the same voltage window. Comparing contact loss with the change in electrical resistance would connect the images to a measurement at the cell terminals.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W2612289457)
 
@@ -152,7 +162,7 @@ A bulk electrical measurement and an image of a crack answer different parts of 
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, changes in particle contact](https://doi.org/10.1007/s11340-017-0292-0)
+[Reading notes, 15 December 2026](retrospective.md) · [Manuscript at OSTI](https://www.osti.gov/servlets/purl/1424455)
 
 ### Original Motivation
 
@@ -160,11 +170,11 @@ Neighboring grains change size as lithium moves through the electrode. The study
 
 ### Lessons Learned
 
-Following the same contact over time makes a newly opened gap distinguishable from one that was already there. The images establish where the grains separated. The model of stress inside the particle helps explain why that contact was vulnerable.
+I would use the mark on the electrode to find the same pair of grains before and after cycling. The [images in Figures 3 to 5](https://www.osti.gov/servlets/purl/1424455#page=9) show whether those grains still touch. A [resistance measurement](https://www.osti.gov/servlets/purl/1424455#page=13) tells me how the electrical response of the whole cell changed over the same period.
 
 ### What I Would Do Differently Today
 
-Pairing images of the same region with electrical measurements at the same stages of cycling would connect the visible gaps to the cell’s behavior. The timing would show whether a change in the cell’s response coincides with the first visible separation or with more extensive loss of contact.
+I would photograph each marked region at intermediate cycle counts and measure impedance at those same checkpoints. The timing could tell us whether the earliest visible separations precede a rise in resistance.
 
 ## Future Directions
 
@@ -192,15 +202,13 @@ The primary evidence consists of repeated observations of marked electrode regio
 
 ### Reproduction Instructions
 
-Use the marked regions to distinguish direct observations from computed stress fields. Compare charging rates within the same material and keep the voltage-window comparison separate.
+Start with the account of the marked regions on page 10. Hold the voltage window and cycle count fixed for the rate comparison. Follow the discussion of Table 3 on page 13 for the electrical measurements. The separate voltage comparison on pages 9 and 12 holds the rate at 0.5C and changes the upper voltage limit.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1007/s11340-017-0292-0) for observed separation of primary cathode particles under cycling. The abstract describes separation between primary particles under the tested charging conditions. Cite the observations for the damage pattern and the model for its mechanical interpretation.
-
-For microscopy evidence, identify the marked region and the charging conditions in the [journal paper](https://doi.org/10.1007/s11340-017-0292-0). For an interpretation of stress, use the accompanying mechanical analysis.
+Cite the [journal article](https://doi.org/10.1007/s11340-017-0292-0) for the repeated observations of grain separation and the [discussion of Table 3](https://www.osti.gov/servlets/purl/1424455#page=13) for the fitted resistances. Specify both charging rates and the voltage window when citing the direction of the effect.
 
 ### BibTeX
 
@@ -216,6 +224,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts](https://doi.org/10.1038/s41467-026-69369-1) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the paired microscopy observations, the rate comparison and the physical explanation for the measured resistance. It also explains how to match observations across electrode samples.
 
 This guide was revised on December 14, 2026, using [Experimental Mechanics, 2018](https://doi.org/10.1007/s11340-017-0292-0). The [research timeline](history.yml) records the dates of the underlying work.
 

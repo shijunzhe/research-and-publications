@@ -10,11 +10,11 @@ Journal article · Energy & Environmental Science · 2025
 
 [Publication record](https://doi.org/10.1039/d5ee02217g) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:ULOm3_A8WrAC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf)
 
 ### Original Abstract
 
-Read the [original abstract](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g) in the authors’ own words. The summary below explains the decision addressed by the work.
+The [journal abstract](https://doi.org/10.1039/d5ee02217g) describes the capacity test. The [author manuscript](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf) shows the current pulse and reports the errors for each group of cells.
 
 ### Author Summary
 
@@ -28,7 +28,15 @@ Can a pulse response support a capacity estimate across starting charge levels? 
 
 ### Keywords
 
-Search terms include second-life batteries, capacity screening, pulse response and generative transfer learning.
+The study uses pulse measurements and transfer learning to estimate starting charge and remaining capacity in retired pouch cells.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) · [State Estimation and Uncertainty Quantification](../../research/estimation.md) |
+| Methods | [Transfer learning](../by-method.md#transfer-learning) · [Deep generative modeling](../by-method.md#deep-generative-modeling) · [Data augmentation](../by-method.md#data-augmentation) · [Deep learning](../by-method.md#deep-learning) |
+| Research problems | Battery capacity estimation · Learning with limited labels |
+| Applications | [Battery systems](../by-application.md#battery-systems) · [Battery reuse](../by-application.md#battery-reuse) |
+| Related terms | second-life batteries · capacity screening · pulse response · generative transfer learning |
 
 ## Historical Context
 
@@ -50,7 +58,7 @@ The study uses synthetic voltage responses to extend the coverage of sparse inta
 
 ## Scientific Contributions
 
-![Pulse voltage at intake. Adapt a model to the incoming group. Estimate relative remaining capacity.](figures/decision.svg)
+![The model uses the voltage measured during a current pulse and examples from the incoming group of cells to estimate remaining capacity.](figures/decision.svg)
 
 *A voltage trace from a short current pulse helps estimate how much capacity a used cell retains.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -62,9 +70,15 @@ Learn how voltage responses vary with charge and health in a well-characterized 
 
 A current pulse produces a short voltage trace. A generative network learns a compact description of those traces and creates additional voltage and health pairs across charge levels. Transfer learning adjusts the estimator to cells with different degradation behavior.
 
+The researchers applied five-second pulses separated by 25 seconds of rest. They tested starting charge levels from 5% to 50% of capacity in steps of five percentage points. The variation in starting charge lets the model learn which changes in the voltage response come from charge and which carry information about remaining capacity.
+
 ### Key Findings
 
 With measured data from 2% of the target sample, the model achieved a mean absolute percentage error of 7.2% for Pouch52 and 3.6% for Pouch31. These are the two groups of pouch cells to which the model transferred what it learned from cylindrical cells. The model used its estimate of the starting charge to predict remaining capacity. The error measures the size of the prediction error relative to the measured capacity in each group.
+
+Table 2 shows why it helps to follow both estimates for the same cells. For the group labeled Pouch52, the model estimated starting charge with a mean absolute percentage error of 9.1% and remaining capacity with an error of 7.2%. For Pouch31 the corresponding errors were 6.4% and 3.6%.
+
+The plus signs in Table 2 identify performance on incoming pouch cells. The rows marked with a minus sign measure performance back on the cylindrical cells that supplied the original training data. A buyer evaluating a new shipment needs the rows for the incoming cells.
 
 ### Supporting Evidence
 
@@ -72,6 +86,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 
 - [E1](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g) · Methods and Supplementary Figure S2
 - [E2](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g) · Table 2, forward transfer from Cylind21 to Pouch52 and Pouch31 using predicted charge, and Figure 6 on field data availability
+
+Page numbers below refer to the [source file](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf) (Institutional manuscript).
+
+- [E3](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=7) · File page 7, Pulse protocol and initial charge levels
+- [E4](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=14) · File pages 14 to 15, Figure 5 and Table 2, forward transfer rows
 
 ## Understanding the Results
 
@@ -81,7 +100,7 @@ A test taken at half charge and one taken near full charge can look different ev
 
 ### Examples and Counterexamples
 
-A pulse trace from an incoming cell goes into the estimator and a relative remaining capacity comes out. A cell at low charge may still have high capacity after recharging.
+A pulse applied to a lightly charged cell produces a voltage trace. The first estimate places the cell on its charge curve. The second uses that estimate to interpret the trace and predict the capacity available after recharging. Two cells at the same low charge level can therefore receive different capacity estimates.
 
 ### Assumptions
 
@@ -93,7 +112,7 @@ Generated pairs inherit the patterns learned from the source cells. A new degrad
 
 ### Common Misinterpretations
 
-The 2% describes the share of cells in each target group with measured capacities available to adapt the model. The initial state of charge describes how full an individual cell was when the pulse began.
+The 2% refers to the share of target data used to adapt the model. The errors in Table 2 describe predictions for charge and capacity, each measured against its own reference.
 
 ## Research Evolution
 
@@ -111,7 +130,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-Table 2 reports errors separately for Pouch52 and Pouch31. To compare the results with a new batch, match the share of cells with measured capacities in each group. Those measurements determine how much information the model has about the new cell type.
+The authors reported capacity errors separately for the Pouch52 and Pouch31 groups in Table 2. An independent evaluation could match the share of cells with measured capacities in each new group. That share determines how much information the model has about the new cell type when it estimates the capacity of the remaining cells.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4411489042)
 
@@ -153,7 +172,7 @@ A new supplier can be treated as a separate intake group. The question is how mu
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 2, transfer between cell types](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g)
+[Reading notes, 15 December 2026](retrospective.md) · [Institutional manuscript](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf)
 
 ### Original Motivation
 
@@ -161,11 +180,11 @@ A used cell may deliver little energy because it arrived nearly empty or because
 
 ### Lessons Learned
 
-The same share of measured examples led to different errors in the two pouch groups. For a purchase decision, the location of an error matters too. A modest error near the minimum acceptable capacity can change which cells a buyer accepts, while a larger error far above the cutoff may leave the decision unchanged.
+In the [comparison of capacity estimates for incoming cells](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=14), I would look first at cells closest to the buyer’s acceptance threshold. A small error in estimated capacity can move one of those cells across the threshold. A larger error on a cell well above the threshold can leave the decision unchanged.
 
 ### What I Would Do Differently Today
 
-If the buyer could measure a limited number of cells in full, a useful comparison would reserve some measurements for cells near the acceptance cutoff. Recording which purchase decisions changed after the full test would show what the extra measurements contributed.
+If a buyer could test a limited number of cells in full, I would reserve some of those tests for cells near the acceptance cutoff. Recording which purchase decisions changed after the full test would show what the extra measurements contributed.
 
 ## Future Directions
 
@@ -193,13 +212,13 @@ The article describes pulse measurements, the source and target groups and the f
 
 ### Reproduction Instructions
 
-Use Supplementary Figure S2 to follow the pulse signal through feature extraction, generation and transfer. Locate the 2% field-data setting and read each degradation group against its own reference labels.
+Use the pulse timing on [page 7](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=7) and the transfer directions on page 14. Choose a pouch group in Table 2 and read the percentage errors for both steps along the row marked with a plus sign.
 
 ## Citation
 
 ### When to Cite
 
-Cite [Table 2 in the journal article](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g) for immediate capacity estimates with predicted starting charge. Keep Pouch52 with 7.2% and Pouch31 with 3.6%. Use Figure 6 for the effect of field data availability. For a forecast of capacity over the next service period, use the [trajectory study](../imoe/README.md#when-to-cite).
+Cite [Table 2 in the journal article](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g) for the capacity estimates at intake. The [corresponding table in the manuscript](https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=15) pairs each capacity error with the error in predicted starting charge. For capacity over a future service period, use the [trajectory study](../imoe/README.md#when-to-cite).
 
 ### BibTeX
 
@@ -215,6 +234,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [iMOE: prediction of second-life battery degradation trajectory using interpretable mixture of experts](https://doi.org/10.1038/s41467-026-69369-1) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the pulse timing and both stages of prediction for incoming pouch cells. It also explains why the share of measured cells matters in a new batch.
 
 This guide was revised on December 14, 2026, using [Energy & Environmental Science, 2025](https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g). The [research timeline](history.yml) records the dates of the underlying work.
 

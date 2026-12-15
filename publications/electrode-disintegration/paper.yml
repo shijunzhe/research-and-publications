@@ -7,6 +7,7 @@ authors:
   family: de Vasconcelos
 - given: J.
   family: Shi
+  orcid: 0000-0003-2337-231X
 - given: J.
   family: Li
 - given: K.
@@ -30,11 +31,36 @@ topics:
 - electrode connectivity
 note:
   path: publications/electrode-disintegration/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: What breaks inside a cathode particle as a battery cycles?
-  summary: A particle in a battery’s positive electrode can lose electrical contact within its own
-    structure. By following the same regions under a microscope during repeated charging and discharging,
-    the study identified gaps opening between the smaller grains that make up the particle. Losing those
-    contacts can interrupt the paths that carry current and raise the cell’s impedance, a measure of how
-    much it opposes a varying current.
+  summary: An electrode particle can lose contact between its grains as a battery charges and discharges.
+    The researchers returned to marked regions under a microscope and compared the images with the cells’
+    electrical response. Over 100 cycles in the same voltage window, the slower of the tested rates produced
+    more grain separation and higher resistance. The result connects a visible change inside a particle
+    to a change measurable at the cell terminals.
+  citation_focus: The study relates grain separation in microscope images to measured impedance and modeled
+    stress in a battery electrode.
+search_aliases:
+- Junzhe Shi
+- finite element analysis
+- cathode fracture
+- finite element method
+- FEM
+primary_research_area: mechanics
+research_areas:
+- mechanics
+methods:
+- Microscopy
+- Finite element modeling
+- Fracture modeling
+research_problems:
+- Particle fracture
+- Loss of electrical contact
+application_domains:
+- Materials science
+- Battery systems
+full_text:
+  version: Manuscript at OSTI
+  source: https://www.osti.gov/servlets/purl/1424455
+  pages: 20

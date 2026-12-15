@@ -1,24 +1,26 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The authors replace nonlinear relationships with linear approximations. A mixed-integer linear program
-    assigns work and charging modes while tracking energy and capacity constraints. Its objective balances operating
-    income with electricity and aging costs.
-  scope: The scheduler needs job windows, available connectors, starting charge, battery condition and estimates
-    of charging and aging costs.
+  statement: The scheduler assigns each robot an activity for each five-minute interval of a three-hour shift.
+    A robot can work, return, wait or charge at a normal or fast rate. The model limits how many robots can
+    charge together. It approximates the energy gained and the battery wear in each interval with straight
+    line segments, so a mixed-integer linear program can choose a feasible sequence that maximizes revenue
+    after electricity and wear costs.
+  scope: Three robots share one charger over 180 minutes. The job pays $100 per hour. Table II lists the battery
+    conditions.
   source: https://doi.org/10.1016/j.energy.2023.129094
-  version: Energy, 2023
-  locator: Abstract, linear approximations and scheduling objective
+  version: September 2023 author manuscript
+  locator: File page 5, Figure 3 and constraint 18, with the scheduling horizon on page 8
 - id: E2
   kind: reported result
-  statement: The numerical case study shows how battery health affects fleet operation and how the choice between
-    normal and fast charging enters the profit calculation.
-  scope: A higher charging rate improves the fleet objective only when the value of the released time justifies
-    the associated costs.
+  statement: In the simulation with one charger, the robot with the middle-aged battery earned the highest
+    profit. It worked for 100 minutes and used fast charging for 60 minutes.
+  scope: Three robots share one charger over 180 minutes. The job pays $100 per hour. Table II lists the battery
+    conditions.
   source: https://doi.org/10.1016/j.energy.2023.129094
-  version: Energy, 2023
-  locator: Abstract, numerical fleet case and managerial insights
-
+  version: September 2023 author manuscript
+  locator: File page 12, Table III and Figures 17 and 18, with the switch at minute 115 in Figures 13 to 16
+    on page 11
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

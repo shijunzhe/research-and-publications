@@ -1,0 +1,76 @@
+[
+  {
+    "id": "tao2025secondlifecapacity",
+    "citation-key": "tao2025secondlifecapacity",
+    "type": "article-journal",
+    "title": "Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via deep generative transfer learning",
+    "author": [
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Ruohan",
+        "family": "Guo"
+      },
+      {
+        "given": "Jaewoong",
+        "family": "Lee"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      },
+      {
+        "given": "Lluc Canals",
+        "family": "Casals"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Stephen",
+        "family": "Harris"
+      },
+      {
+        "given": "Tongda",
+        "family": "Zhang"
+      },
+      {
+        "given": "Chi Yung",
+        "family": "Chung"
+      },
+      {
+        "given": "Guangmin",
+        "family": "Zhou"
+      },
+      {
+        "given": "Jinpeng",
+        "family": "Tian"
+      },
+      {
+        "given": "Xuan",
+        "family": "Zhang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1039/d5ee02217g",
+    "URL": "https://doi.org/10.1039/d5ee02217g",
+    "keyword": "second-life batteries, capacity screening, pulse response, generative transfer learning, transfer learning, deep generative modeling, data augmentation, deep learning, battery capacity estimation, learning with limited labels, battery systems, battery reuse",
+    "container-title": "Energy & Environmental Science",
+    "volume": "18",
+    "issue": "15",
+    "page": "7413-7426"
+  }
+]

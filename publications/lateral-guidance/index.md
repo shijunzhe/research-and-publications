@@ -10,7 +10,7 @@ Journal article · Proceedings of the Institution of Mechanical Engineers, Part 
 
 [Publication record](https://doi.org/10.1177/09544070251387214) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:qxL8FJ1GzNcC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ Can the controller keep the path error inside a prescribed envelope during a man
 
 ### Keywords
 
-Search terms include vehicle lateral guidance, adaptive control, tracking error and disturbance rejection.
+The controller adapts to uncertain vehicle parameters to keep tracking errors within a prescribed range for the modeled disturbances.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Adaptive control](../by-method.md#adaptive-control) · [Nonlinear control](../by-method.md#nonlinear-control) · [Prescribed performance control](../by-method.md#prescribed-performance-control) |
+| Research problems | Trajectory tracking · Disturbance rejection · Tracking error bounds |
+| Applications | [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) · [Vehicle dynamics](../by-application.md#vehicle-dynamics) |
+| Related terms | vehicle lateral guidance |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The design makes the allowed transient error part of the controller specificatio
 
 ## Scientific Contributions
 
-![Desired path and measured motion. Apply a shrinking error allowance. Track deviation during the turn.](figures/decision.svg)
+![The driver assistance system compares the car’s motion with the intended path and narrows the allowed tracking error as the turn progresses.](figures/decision.svg)
 
 *The controller compares the vehicle’s motion with the desired path as the permitted tracking error narrows.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -108,7 +116,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The lane change simulation measures the largest sideways departure from the reference path. Li and colleagues study stability on surfaces with limited grip. To assess both outcomes in the same maneuver, record the path error alongside the vehicle’s position relative to the stability boundary.
+The authors evaluated the largest sideways departure from the reference path during a simulated lane change. Li and colleagues examined the boundary of stable motion on surfaces with limited grip. A test that records both quantities in the same turn could show how closely a vehicle follows the path as it approaches that boundary.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 4 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4415847385)
 
@@ -150,19 +158,19 @@ A requirement on the largest deviation can be audited at the instant it occurs, 
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, simulated lane changes](https://doi.org/10.1177/09544070251387214)
+[Reading notes, 15 December 2026](retrospective.md) · [Journal abstract, simulated lane changes](https://doi.org/10.1177/09544070251387214)
 
 ### Original Motivation
 
-A designer needs to specify how far the vehicle may depart from the path during a maneuver and how quickly it should settle afterward. The study brings those requirements together in a control rule that adapts to uncertainty in the vehicle’s motion.
+A designer planning a [lane change](https://doi.org/10.1177/09544070251387214) needs to specify how far the vehicle may depart from the path during the maneuver and how quickly it should settle afterward. The study brings those requirements together in a control rule that adapts to uncertainty in the vehicle’s motion.
 
 ### Lessons Learned
 
-Peak deviation and recovery time answer different questions about a turn. The peak tells a designer how far the vehicle strayed from its intended path. The time needed to settle describes how long the vehicle takes to regain steady tracking. Looking at both helps a designer judge whether the entire maneuver fits the intended path.
+Peak deviation and recovery time answer different questions about a turn. The peak tells a designer how far the vehicle strayed from its intended path. The time needed to settle describes how long the vehicle takes to regain steady tracking. I would check the peak against the room available in the lane and the recovery time against the time left before the next turn.
 
 ### What I Would Do Differently Today
 
-At the tightest point in a turn, a designer could compare the steering requested by the controller with the maximum the vehicle can deliver. The remaining margin would help a designer decide whether to change the control rule or revise the path.
+At the tightest point in a turn, I would compare the steering requested by the controller with the maximum the vehicle can deliver. The remaining margin would help a designer decide whether to change the control rule or revise the path.
 
 ## Future Directions
 
@@ -214,6 +222,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Analyzing the impact of mixed vehicle platoon formations on vehicle energy and traffic efficiencies](https://doi.org/10.1016/j.apenergy.2024.124448) (2025).
 
 ## Revision History
+
+On December 15, 2026, the guide clarified how to examine tracking error and stability during the same maneuver.
 
 This guide was revised on December 14, 2026, using [Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering, 2026](https://doi.org/10.1177/09544070251387214). The [research timeline](history.yml) records the dates of the underlying work.
 

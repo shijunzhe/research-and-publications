@@ -1,11 +1,11 @@
 claims:
 - id: E1
   kind: documented method
-  statement: The study compares a historical average, a decision tree, a sequence of trees that correct
-    earlier prediction errors and a neural network. The sequence of trees gave the preferred accuracy
-    and stability. Dynamic programming works backward through possible energy choices using the predicted
-    passenger load. The system extracts rules for sharing power between the battery and a supercapacitor,
-    a device that can supply short bursts of power.
+  statement: The study compares a historical average, a decision tree, a sequence of trees that correct earlier
+    prediction errors and a neural network. The sequence of trees gave the preferred accuracy and stability.
+    Dynamic programming works backward through possible energy choices using the predicted passenger load.
+    The system extracts rules for sharing power between the battery and a supercapacitor, a device that can
+    supply short bursts of power.
   scope: Stop patterns must be regular enough to support prediction. The planner also needs a route description,
     a power demand model and a cost assigned to battery aging.
   source: https://arxiv.org/pdf/2010.15239v2
@@ -14,13 +14,14 @@ claims:
 - id: E2
   kind: reported result
   statement: At both 8 a.m. and noon, a controller using the load forecast reduced operating cost relative
-    to a fixed rule. The difference between their costs was larger in the morning peak. The paper also
-    compares each controller with a planner given the actual passenger loads in advance.
-  scope: Table 7 uses the known-load optimum as the denominator for each percentage. The direct comparison
-    between controllers is most transparent in the reported dollar amounts.
-  source: https://arxiv.org/pdf/2010.15239v2
+    to a fixed rule. The difference between their costs was larger in the morning peak. The paper also compares
+    each controller with a planner given the actual passenger loads in advance.
+  scope: At noon the simulated trip cost 2.6869 US dollars with the forecast and 2.7973 US dollars under the fixed rule.
+    The minimum of 2.6861 US dollars came from optimal planning with the actual loads known in advance.
+    Table 7 uses that minimum as the denominator for the noon percentages.
+  source: https://arxiv.org/pdf/2010.15239v2#page=27
   version: arXiv 2010.15239v2
-  locator: Table 7 and Figure 25, peak and noon comparisons
+  locator: File page 27, Table 7 and the paragraph immediately below it. See also Figure 25.
 - id: E3
   kind: reported simulation
   statement: Cumulative cost can be lower for the fixed rule early in the trip.
@@ -28,7 +29,26 @@ claims:
   source: https://arxiv.org/pdf/2010.15239v2
   version: arXiv 2010.15239v2
   locator: Figure 25f and discussion following Table 7
-
+- id: E4
+  kind: documented method
+  statement: Time of day, holiday status and day of the week carried the most weight in the selected forecasting
+    model. Figure 21 ranks these inputs. The authors counted weekends as holidays, so a Saturday affects both
+    calendar inputs.
+  scope: The comparison uses the morning and noon trips on Guangdong bus line 11 on December 15, 2014. Table
+    6 reports occupancy and Table 7 reports modeled costs.
+  source: https://arxiv.org/pdf/2010.15239v2#page=23
+  version: arXiv manuscript v2
+  locator: File page 23, Figure 21 and the inputs to the passenger forecast
+- id: E5
+  kind: reported result
+  statement: The morning forecast put passenger load at 98% of bus capacity when the observed load was 90%.
+    At noon the forecast was 24% and the observed load was 30%. Table 6 gives the corresponding relative errors
+    as 8.9% in the morning and 20% at noon.
+  scope: The comparison uses the morning and noon trips on Guangdong bus line 11 on December 15, 2014. Table
+    6 reports occupancy and Table 7 reports modeled costs.
+  source: https://arxiv.org/pdf/2010.15239v2#page=24
+  version: arXiv manuscript v2
+  locator: File page 24, Figure 22 and Table 6
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

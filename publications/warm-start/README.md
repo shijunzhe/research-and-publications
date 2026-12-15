@@ -10,7 +10,7 @@ Journal article · IEEE Transactions on Transportation Electrification · 2021
 
 [Publication record](https://doi.org/10.1109/tte.2020.3019009) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:9yKSN-GCB0IC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://arxiv.org/pdf/2010.14575v1)
 
 ### Original Abstract
 
@@ -26,7 +26,15 @@ How many updates does an informed starting policy save? How does the final strat
 
 ### Keywords
 
-Search terms include reinforcement learning, warm start, supervisory control and hybrid vehicles.
+The study measures how starting from an existing control policy changes the number of learning iterations needed to reach a fuel economy target.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Reinforcement Learning and Sequential Decision Making](../../research/reinforcement-learning.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Q-learning](../by-method.md#q-learning) · [Policy initialization](../by-method.md#policy-initialization) · [Supervisory control](../by-method.md#supervisory-control) |
+| Research problems | Learning time reduction · Knowledge transfer |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Energy management](../by-application.md#energy-management) |
+| Related terms | warm start · hybrid vehicles |
 
 ## Historical Context
 
@@ -50,7 +58,7 @@ The initialization uses knowledge already present in a supervisory controller to
 
 ## Scientific Contributions
 
-![An existing supervisory policy. Initialize action values and learn. Track iterations to the target.](figures/decision.svg)
+![An existing control policy supplies starting estimates of action values. The training curve shows when the learner reaches a specified fuel economy.](figures/decision.svg)
 
 *An existing control rule gives the learner a starting estimate of the value of each action before training begins.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -60,18 +68,26 @@ Use existing supervisory decisions to supply initial estimates of the value of e
 
 ### Methodology
 
-Q-learning estimates the future reward of taking an action and then continuing under a learned policy. The study compares initializations derived from supervisory controllers with cold starts that use zero or random values.
+The learning table assigns a value to each choice of how the engine and electric motor share torque. A warm start fills that table with information from a controller that already drives the vehicle. One starting controller uses a rule of thumb. The other expresses electrical energy in equivalent fuel units so that it can compare engine and motor choices on the same scale.
 
 ### Key Findings
 
-In the reported driving cycle, the learner initialized from a controller that expresses electrical energy use as an equivalent fuel cost reached 59 miles per gallon after 250 iterations. The cold start took 800 iterations to reach the same target. The authors report a 68.8% reduction in iterations. Their separate comparison of fuel economy reports an improvement of 10% to 16% relative to the controller that supplied the initial values.
+The fuel-based initialization reached 59 miles per gallon after 250 iterations on the urban training cycle. The cold start took 800 iterations to reach that target. The authors report a 68.8% reduction in iterations.
+
+Figure 13 shows the mean fuel economy over five runs as training progresses. Table 3 reports the following fuel economy at the beginning and end of training.
+
+| Initialization on the urban training cycle | First iteration (miles per gallon) | Iteration 5,000 (miles per gallon) |
+| --- | --- | --- |
+| Cold start | 36.6 | 59.4 |
+| Rule of thumb | 42 | 59.6 |
+| Equivalent fuel cost | 51 | 59.5 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. Page numbers below refer to the [source file](https://arxiv.org/pdf/2010.14575v1) (arXiv manuscript v1).
 
-- [E1](https://doi.org/10.1109/tte.2020.3019009) · Abstract, initialization procedures
-- [E2](https://arxiv.org/pdf/2010.14575v1#page=17) · Page 17, paragraph introducing Table 3, 59 miles per gallon target, and abstract for the separate fuel economy comparison
+- [E1](https://arxiv.org/pdf/2010.14575v1#page=9) · File page 9, Table 2 and the initialization procedure on pages 12 to 16
+- [E2](https://arxiv.org/pdf/2010.14575v1#page=17) · File pages 17 to 18, Figure 13 and Table 3, with separate validation in Table 4 on page 22
 
 ## Understanding the Results
 
@@ -81,7 +97,7 @@ A driver familiar with a route can begin with a reasonable plan and revise it as
 
 ### Examples and Counterexamples
 
-An existing control rule suggests a power choice at a given speed and battery charge. The learner begins with informed values and revises them after observing the result. A prior rule from an incompatible vehicle can favor the wrong choices.
+The learner that starts at 51 miles per gallon has a shorter climb to 59 than the one that starts at 36.6. Table 4 asks a different question by transferring the trained policy to another drive. On the highway test the original fuel-based controller achieved 53.1 miles per gallon and the learned controller achieved 58.3.
 
 ### Assumptions
 
@@ -111,7 +127,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The paper measures how many iterations each learner takes to reach 59 miles per gallon. A comparison with another learning method needs the same stopping rule and a record of the action values each learner starts with.
+The authors measured how many training iterations each learner needed to reach 59 miles per gallon on the urban cycle. Another team could start each learner with the same estimates of the value of each action, record the starting fuel economy and apply the same stopping rule. This would separate the effect of the learning method from the advantage of a better starting policy.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W3081004348)
 
@@ -153,7 +169,7 @@ A training budget can include both the experience encoded by an older policy and
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 3, learning iterations](https://arxiv.org/pdf/2010.14575v1#page=17)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv manuscript v1](https://arxiv.org/pdf/2010.14575v1)
 
 ### Original Motivation
 
@@ -161,11 +177,11 @@ A working controller already indicates which power choices make sense in many dr
 
 ### Lessons Learned
 
-The common target makes the learning comparison meaningful. Measuring the iterations needed to reach 59 miles per gallon answers how quickly the learner becomes useful. Comparing its eventual fuel economy with that of the controller that supplied the starting values answers a different question about the quality of the learned strategy.
+I would compare the fuel economy a controller delivers on its first drive with the training it needs to reach the target. [Table 3](https://arxiv.org/pdf/2010.14575v1#page=18) gives the starting and final values. Figure 13 shows when each learner reaches 59 miles per gallon, which matters if training uses time on the road.
 
 ### What I Would Do Differently Today
 
-For a team transferring a controller to another vehicle, setup time would be part of the decision. A comparison could start the clock when preparation begins and record when each learner reaches the same target. A team could then see how much time the initial setup takes and how much it saves when the starting policy can be reused.
+I would change the training route after the first few drives and track how quickly the learner reaches a target on the new route. A comparison with a cold start under the same training budget would show which initial choices continue to help.
 
 ## Future Directions
 
@@ -193,13 +209,13 @@ The comparison covers supervisory initializations and cold starts in a hybrid ve
 
 ### Reproduction Instructions
 
-Identify the initial action values and stopping rule for each learning comparison. Read iteration counts against the cold start and miles per gallon against the equivalent-consumption controller.
+Read the fuel economy panel of Figure 13 at the 59 miles per gallon target. Use Table 3 to check the initial and final values under each initialization. For transfer to a new cycle, compare the controller columns within the same row of Table 4.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1109/tte.2020.3019009) for initialization from an existing controller. The [discussion of Table 3](https://arxiv.org/pdf/2010.14575v1#page=17) gives the 250 and 800 iterations for the same target. Cite the [abstract](https://arxiv.org/abs/2010.14575v1) for the fuel economy comparison with the source controller. Elapsed training time also depends on the cost of initialization and each interaction.
+Cite the [journal article](https://doi.org/10.1109/tte.2020.3019009) for the warm start method and the [training curves](https://arxiv.org/pdf/2010.14575v1#page=18) for iterations to a fixed target. Use [Table 4](https://arxiv.org/pdf/2010.14575v1#page=22) for the fuel economy comparison with the controller that provided the initial behavior.
 
 ### BibTeX
 
@@ -216,6 +232,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Energy consumption and battery aging minimization using a Q-learning strategy for a battery/ultracapacitor electric vehicle](https://doi.org/10.1016/j.energy.2021.120705) (2021).
 
 ## Revision History
+
+On December 15, 2026, the guide added the beginning and end of training and the separate highway comparison. It also explains how to match the starting policy and the training target.
 
 This guide was revised on December 14, 2026, using [Journal abstract, IEEE Transactions on Transportation Electrification (2021)](https://doi.org/10.1109/tte.2020.3019009). The [research timeline](history.yml) records the dates of the underlying work.
 

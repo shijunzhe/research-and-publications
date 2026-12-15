@@ -33,9 +33,11 @@ topics:
 - visual counting
 - visual reasoning
 - model evaluation
+- symbol spotting in engineering drawings
+- recall guarantees
 note:
   path: publications/vlm-small-objects/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: v3
   planner_commit: 342a187a8651db87e9a3b73b5f57aa35dbd9a0b6
   question: When does zooming in recover more symbols but give a worse count?
@@ -44,4 +46,53 @@ note:
     these effects and uses them to plan overlapping views before the first model call. On the LegendSpot
     drawings, the planned views improved mean matched recall for Gemini 3.8. The archived examples show
     why a more complete search can still give a worse count.
+  citation_focus: The study separates the effect of magnification from the amount of content a model searches
+    in each view. On LegendSpot drawings it also compares tiling with candidate verification.
 venue: arXiv
+search_aliases:
+- small object detection in large images
+- missed small objects
+- false positives in symbol detection
+- VLM
+- VLMs
+- symbol spotting
+- small object localization
+- zooming
+- LegendSpot
+- multimodal models
+- artificial intelligence
+- vision language model evaluation
+- multimodal large language models
+- MLLM
+primary_research_area: vision-and-language
+research_areas:
+- vision-and-language
+- vision-language-models
+- visual-reasoning
+- model-evaluation
+methods:
+- Image tiling
+- Scale-controlled comparisons
+- Geometric coverage analysis
+research_problems:
+- Small-object detection
+- Visual search
+- Recall guarantees
+- Visual counting
+application_domains:
+- Engineering drawings
+- Computer vision
+full_text:
+  version: arXiv preprint v3
+  source: https://arxiv.org/pdf/2610.09313v3
+  pages: 47
+  license: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://arxiv.org/abs/2610.09313v3
+  pdf: fulltext/vlm-small-objects/article.pdf
+  text: fulltext/vlm-small-objects/article.jsonl
+  sha256: 991e7f6c2864ea32005747105a1ff56d3e9b74af6a83ca4b234ce2efbf797353
+  text_sha256: 743fd79f1c47833471636f46d06c7610b979d7f07bfba8a2248b42ec1d399d9c
+example_archive:
+  kind: drawing
+  column: drawing
+  file: example/legendspot.csv

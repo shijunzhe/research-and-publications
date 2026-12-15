@@ -28,10 +28,30 @@ topics:
 - disturbance rejection
 note:
   path: publications/lateral-guidance/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: How quickly can a vehicle reduce a steering error while keeping it inside a chosen boundary?
   summary: A vehicle can finish a lane change in the right place and still stray too far along the way.
     The controller sets a limit on the allowed distance from the intended path and gradually tightens
-    that limit as the vehicle turns. In simulations of sharp lane changes, it reduced the largest
-    sideways deviation by up to 66% relative to the comparison controllers.
+    that limit as the vehicle turns. In simulations of sharp lane changes, it reduced the largest sideways
+    deviation by up to 66% relative to the comparison controllers.
+  citation_focus: The controller adapts to uncertain vehicle parameters to keep tracking errors within
+    a prescribed range for the modeled disturbances.
+search_aliases:
+- lateral control
+- path tracking
+- vehicle steering
+primary_research_area: control
+research_areas:
+- control
+methods:
+- Adaptive control
+- Nonlinear control
+- Prescribed performance control
+research_problems:
+- Trajectory tracking
+- Disturbance rejection
+- Tracking error bounds
+application_domains:
+- Intelligent transportation systems
+- Vehicle dynamics

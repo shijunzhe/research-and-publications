@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">A voltage trace from a short current pulse helps estimate how much capacity a used cell retains.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Pulse voltage at intake. Adapt a model to the incoming group. Estimate relative remaining capacity.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The model uses the voltage measured during a current pulse and examples from the incoming group of cells to estimate remaining capacity.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

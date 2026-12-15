@@ -4,25 +4,45 @@ claims:
   statement: A current pulse produces a short voltage trace. A generative network learns a compact description
     of those traces and creates additional voltage and health pairs across charge levels. Transfer learning
     adjusts the estimator to cells with different degradation behavior.
-  scope: The pulse conditions and capacity definitions must match those used to characterize the training
-    groups. Adaptation requires measured examples from the target group.
+  scope: The pulse conditions and capacity definitions must match those used to characterize the training groups.
+    Adaptation requires measured examples from the target group.
   source: https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g
   version: Energy & Environmental Science, 2025
   locator: Methods and Supplementary Figure S2
 - id: E2
   kind: reported result
   statement: With measured data from 2% of the target sample, the model achieved a mean absolute percentage
-    error of 7.2% for Pouch52 and 3.6% for Pouch31. These are the two groups of pouch cells to which the
-    model transferred what it learned from cylindrical cells. The model used its estimate of the starting
-    charge to predict remaining capacity. The error measures the size of the prediction error relative
-    to the measured capacity in each group.
-  scope: The target data fraction is the share of measured examples used to adapt to the incoming group.
-    Each percentage error refers to its own group and the setting with predicted starting charge.
+    error of 7.2% for Pouch52 and 3.6% for Pouch31. These are the two groups of pouch cells to which the model
+    transferred what it learned from cylindrical cells. The model used its estimate of the starting charge
+    to predict remaining capacity. The error measures the size of the prediction error relative to the measured
+    capacity in each group.
+  scope: The target data fraction is the share of measured examples used to adapt to the incoming group. Each
+    percentage error refers to its own group and the setting with predicted starting charge.
   source: https://pubs.rsc.org/en/content/articlehtml/2025/ee/d5ee02217g
   version: Energy & Environmental Science, 2025
-  locator: Table 2, forward transfer from Cylind21 to Pouch52 and Pouch31 using predicted charge, and
-    Figure 6 on field data availability
-
+  locator: Table 2, forward transfer from Cylind21 to Pouch52 and Pouch31 using predicted charge, and Figure
+    6 on field data availability
+- id: E3
+  kind: documented method
+  statement: The researchers applied five-second pulses separated by 25 seconds of rest. They tested starting
+    charge levels from 5% to 50% of capacity in steps of five percentage points. The variation in starting
+    charge lets the model learn which changes in the voltage response come from charge and which carry information
+    about remaining capacity.
+  scope: The pulse protocol uses a temperature of 25 degrees Celsius. Each forward transfer comparison uses
+    labeled samples from 2% of the target data.
+  source: https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=7
+  version: Institutional manuscript
+  locator: File page 7, Pulse protocol and initial charge levels
+- id: E4
+  kind: reported result
+  statement: Table 2 shows why it helps to follow both estimates for the same cells. For the group labeled
+    Pouch52, the model estimated starting charge with a mean absolute percentage error of 9.1% and remaining
+    capacity with an error of 7.2%. For Pouch31 the corresponding errors were 6.4% and 3.6%.
+  scope: The pulse protocol uses a temperature of 25 degrees Celsius. Each forward transfer comparison uses
+    labeled samples from 2% of the target data.
+  source: https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf#page=14
+  version: Institutional manuscript
+  locator: File pages 14 to 15, Figure 5 and Table 2, forward transfer rows
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and a sample of 5 citing records indexed by OpenAlex

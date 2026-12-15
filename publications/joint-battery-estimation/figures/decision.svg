@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">A filter that accounts for aging and uncertainty can track both the charge left now and the capacity of a full charge.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. Current, voltage and an aging model. Update state and uncertainty together. Estimate charge and available capacity.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. The filter compares measured and predicted voltage to update its estimates of charge, available capacity and their uncertainty.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

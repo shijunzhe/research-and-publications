@@ -10,7 +10,7 @@ Journal article · Energy · 2021
 
 [Publication record](https://doi.org/10.1016/j.energy.2021.120705) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:2osOgNQ5qMEC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Source PDF](https://arxiv.org/pdf/2010.14115v1)
 
 ### Original Abstract
 
@@ -18,7 +18,7 @@ The [preprint abstract](https://arxiv.org/abs/2010.14115v1) describes the study 
 
 ### Author Summary
 
-An ultracapacitor can handle brief demands for power that would otherwise fall on the battery. The controller learns how to share power by observing the effects of its choices on energy use and battery wear. The study compares that combination of hardware and software with a vehicle without an ultracapacitor. Across the learning and validation cycles, the equipped vehicle showed 13% to 20% slower battery degradation and 1.5% to 2% greater range.
+A vehicle can save battery wear by directing short power bursts to an ultracapacitor. The study learns separate rules for accelerating and braking. In the validation simulation, the learned controller and a prepared rule both produced a reported 0.54% battery capacity loss after 500 cycles. Their driving ranges differed, which matters when choosing a controller for a fixed route.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ How do energy consumption and wear change together? Which comparisons keep the s
 
 ### Keywords
 
-Search terms include ultracapacitors, electric vehicle range, Q-learning and battery degradation.
+The study learns separate power thresholds for charging and discharging an ultracapacitor and compares battery wear and range on the same vehicle.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Reinforcement Learning and Sequential Decision Making](../../research/reinforcement-learning.md) · [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Q-learning](../by-method.md#q-learning) · [Supervisory control](../by-method.md#supervisory-control) |
+| Research problems | Power allocation · Battery lifetime management · Energy consumption reduction |
+| Applications | [Electric vehicles](../by-application.md#electric-vehicles) · [Energy management](../by-application.md#energy-management) · [Battery systems](../by-application.md#battery-systems) |
+| Related terms | ultracapacitors · electric vehicle range · battery degradation |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The comparisons connect energy use and battery degradation to both the storage c
 
 ## Scientific Contributions
 
-![Driver demand and stored energy. Learn a battery and buffer power split. Evaluate range and degradation.](figures/decision.svg)
+![The controller learns how to divide power between the battery and the ultracapacitor. The study compares the resulting driving range and battery wear.](figures/decision.svg)
 
 *The learned rule divides the driver’s power request between the battery and the buffer, affecting both range and battery wear.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -58,18 +66,27 @@ Put the operating cost of energy and the cost of degradation into the decisions 
 
 ### Methodology
 
-Q-learning updates the expected long-term value of a power choice after observing its immediate consequence and the next storage state. The study compares the learned policy with two heuristic strategies and a vehicle without an ultracapacitor.
+The learning algorithm reads vehicle power demand and the charge left in the ultracapacitor. It learns two thresholds, one for supplying power during acceleration and another for accepting power during braking. It updates the estimated value of these choices using the resulting energy use and battery wear. The study compares this policy with two prepared rules on the same hardware and with a battery-only vehicle.
 
 ### Key Findings
 
-Across the learning and validation cycles, the vehicle with the learned strategy showed 13% to 20% slower battery degradation and 1.5% to 2% greater range relative to the baseline vehicle without an ultracapacitor.
+On the validation cycle, the learned policy and the first prepared rule both gave a modeled capacity loss of 0.54% after 500 cycles. The reported range was 216.8 miles for the learned policy and 206.8 miles for that rule.
+
+Table 5 reports the following results on the Worldwide Harmonized Light Vehicles Test Procedure. Charge throughput measures the amount of charge that passes through the battery.
+
+| Validation configuration | Range (miles) | Capacity lost after 500 cycles | Battery charge throughput (ampere-hours) |
+| --- | --- | --- | --- |
+| Battery alone | 213.5 | 0.61% | 168.9 |
+| Ultracapacitor with rule 1 | 206.8 | 0.54% | 138.1 |
+| Ultracapacitor with rule 2 | 209.8 | 0.58% | 156.2 |
+| Ultracapacitor with Q-learning | 216.8 | 0.54% | 137.2 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. Page numbers below refer to the [source file](https://arxiv.org/pdf/2010.14115v1) (arXiv manuscript v1).
 
-- [E1](https://arxiv.org/abs/2010.14115v1) · Abstract, learned policy and comparison strategies
-- [E2](https://arxiv.org/abs/2010.14115v1) · Abstract, comparison with the vehicle without an ultracapacitor
+- [E1](https://arxiv.org/pdf/2010.14115v1#page=10) · File page 10, Definition of the actions and Table 4 on page 13
+- [E2](https://arxiv.org/pdf/2010.14115v1#page=19) · File page 19, Table 5 and the interpretation of Figure 7
 
 ## Understanding the Results
 
@@ -79,7 +96,7 @@ A buffer can supply a short burst during acceleration and absorb energy during b
 
 ### Examples and Counterexamples
 
-During a burst of acceleration, a charged ultracapacitor can supply part of the requested power. With the ultracapacitor empty, the same request puts the load back on the battery.
+An operator choosing a strategy for an existing vehicle can start with the two rows that report 0.54% loss. Looking across to range changes the choice. A designer deciding whether to fit an ultracapacitor also needs the battery-only row, because fitting the device changes the storage system itself.
 
 ### Assumptions
 
@@ -109,7 +126,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original range and wear comparison uses a battery-only vehicle as its baseline. Li and colleagues study a fuel cell hybrid bus. On a vehicle equipped with an ultracapacitor, comparing controllers with the hardware held fixed would isolate the effect of the power allocation rule.
+The authors used a vehicle powered by the battery alone as the reference for range and wear. Li and colleagues considered component durability in a fuel cell hybrid bus. A separate test of the learned power rule could keep the battery and ultracapacitor fixed and compare driving range and capacity loss under each rule.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W3153223281)
 
@@ -151,7 +168,7 @@ The cost of a battery replacement can change the preferred policy even when the 
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Preprint abstract, reference vehicle](https://arxiv.org/abs/2010.14115v1)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv manuscript v1](https://arxiv.org/pdf/2010.14115v1)
 
 ### Original Motivation
 
@@ -159,11 +176,11 @@ The way a vehicle draws power affects both the distance it can travel today and 
 
 ### Lessons Learned
 
-The right comparison depends on the purchase being considered. A manufacturer deciding whether to add an ultracapacitor needs the comparison with the battery-only vehicle. An engineer choosing software for a vehicle that already has the device needs the comparison between control strategies on the same hardware.
+The [range estimates in Table 5](https://arxiv.org/pdf/2010.14115v1#page=19) matter to a driver who also wants to slow battery wear. I would begin with the range the vehicle has to cover and then compare battery use among the strategies that can cover it.
 
 ### What I Would Do Differently Today
 
-For a vehicle that already has an ultracapacitor, it would be useful to compare strategies that leave the same energy in storage at the end of each trip. Varying the cost assigned to battery wear could then show when the choice of strategy changes for an owner who expects to keep the vehicle longer.
+I would compare strategies on a route with a fixed distance between chargers. I would record how the thresholds change after a long descent, when the ultracapacitor may have little room left to accept energy.
 
 ## Future Directions
 
@@ -191,15 +208,13 @@ The paper identifies learning and validation cycles, two heuristic strategies an
 
 ### Reproduction Instructions
 
-Start with the vehicle configurations. Identify the battery-only baseline and the equipped vehicles. Read range and degradation for the same cycle and retain the original comparison when quoting the reported ranges.
+Use the action definitions on page 10 and the threshold ranges in Table 4. In Figure 7, align power demand with the battery and ultracapacitor signals. In Table 5, read one driving cycle at a time, holding the device fixed when comparing controllers.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.energy.2021.120705) for range and aging outcomes for a vehicle equipped with an ultracapacitor. Use the preprint abstract for the range and degradation comparisons across driving cycles. Name the vehicle without an ultracapacitor as the baseline. The [version used in this guide](https://arxiv.org/abs/2010.14115v1) gives the relevant details.
-
-For a comparison of policies on the same hardware, use the results for the heuristic controllers fitted to the same storage system.
+Cite the [journal article](https://doi.org/10.1016/j.energy.2021.120705) for learning separate charging and discharging thresholds. Use [Table 5](https://arxiv.org/pdf/2010.14115v1#page=19) to distinguish a controller comparison on the same vehicle from a comparison with the battery-only design.
 
 ### BibTeX
 
@@ -215,6 +230,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Hierarchical Q-learning network for online simultaneous optimization of energy efficiency and battery life of the battery/ultracapacitor electric vehicle](https://doi.org/10.1016/j.est.2021.103925) (2022).
 
 ## Revision History
+
+On December 15, 2026, the guide added the comparison between learned and prepared rules on the validation drive. It also explains how to compare power rules on the same hardware.
 
 This guide was revised on December 14, 2026, using [arXiv 2010.14115v1](https://arxiv.org/abs/2010.14115v1). The [research timeline](history.yml) records the dates of the underlying work.
 

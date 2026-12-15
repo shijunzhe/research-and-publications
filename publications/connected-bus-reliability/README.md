@@ -10,15 +10,15 @@ Journal article · IEEE Transactions on Intelligent Vehicles · 2024
 
 [Publication record](https://doi.org/10.1109/tiv.2023.3281032) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:_FxGoFyzp5QC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1109/tiv.2023.3281032) appears in *IEEE Transactions on Intelligent Vehicles*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1109/tiv.2023.3281032) appears in *IEEE Transactions on Intelligent Vehicles*.
 
 ### Author Summary
 
-A bus can use route updates from a remote service to plan how it draws power. The study follows a disruption from the availability of those updates to their effect on energy use and battery life. The reported performance comparison concerns a device that retained service. A fleet operator can pair that result with the share of buses still receiving updates to assess both service quality and coverage.
+A bus can receive enough remote guidance to manage energy efficiently while other buses on its route lose access. The study examines service availability and follows a bus that retains service through a simulated drive. Its combined cost of electrical losses and battery wear differed by 0.2288% from the reference controller that knew the complete drive.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Which vehicles retain service under the modeled interruption? What happens to en
 
 ### Keywords
 
-Search terms include connected buses, service availability, energy management and vehicle-to-cloud communication.
+The study relates remote service availability to the combined cost of electrical losses and battery wear for a bus that retains service.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Cybersecurity and System Resilience](../../research/cybersecurity.md) |
+| Methods | [Service availability modeling](../by-method.md#service-availability-modeling) · [Network protection](../by-method.md#network-protection) · [Network simulation](../by-method.md#network-simulation) |
+| Research problems | Distributed denial of service · Service continuity · Vehicle-to-cloud security |
+| Applications | [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) · [Connected vehicles](../by-application.md#connected-vehicles) · [Energy management](../by-application.md#energy-management) |
+| Related terms | connected buses · vehicle-to-cloud communication |
 
 ## Historical Context
 
@@ -48,9 +56,9 @@ The study carries a service interruption through to the consequences for bus ene
 
 ## Scientific Contributions
 
-![Planning service availability. Identify which vehicles receive updates. Interpret their operating outcomes.](figures/decision.svg)
+![The comparison identifies the buses that received planning updates and examines their operating costs.](figures/decision.svg)
 
-*During a disruption, the energy cost of losing service depends on which buses still receive updates.* The green markers show the starting point, decision and outcome from top to bottom.
+*The vehicle comparison measures electrical losses and battery wear for a bus that continues to receive updates.* The green markers show the starting point, decision and outcome from top to bottom.
 
 ### Core Ideas
 
@@ -58,18 +66,23 @@ Evaluate continuity of service and vehicle performance together. Identify which 
 
 ### Methodology
 
-The study models communication between vehicles and a cloud service under disruption. It evaluates its proposed protection architecture through service availability and downstream energy management metrics.
+The study evaluates availability at the service level and energy use at the vehicle level. For a bus that retains service, the controller divides power demand between a battery and supercapacitors, which can supply brief bursts of power. The comparison assigns a monetary cost to energy losses and battery wear. A dynamic program uses the complete drive to choose a reference allocation over time.
 
 ### Key Findings
 
-For a surviving field device in the reported stress case, the authors give a 0.2288% degradation in the assessed energy efficiency and battery life performance relative to the benchmark.
+For the bus that retained service, the authors report a 0.2288% difference in cumulative cost over the simulated drive.
+
+| Power allocation on the same bus driving cycle | Final cost of energy losses and battery wear (US dollars) |
+| --- | --- |
+| Reference using the complete driving cycle | 2.9282 |
+| Proposed system with remote updates | 2.9349 |
 
 ### Supporting Evidence
 
-The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
+The [evidence record](evidence.yml) identifies the comparison and its conditions. The page numbers refer to the June 2023 author manuscript. The links lead to the [publication record](https://doi.org/10.1109/tiv.2023.3281032).
 
-- [E1](https://doi.org/10.1109/tiv.2023.3281032) · Abstract, service continuity model
-- [E2](https://doi.org/10.1109/tiv.2023.3281032) · Abstract, surviving field device result
+- [E1](https://doi.org/10.1109/tiv.2023.3281032) · File page 10, Energy management objective and Figure 6, with the driving cycle on page 11
+- [E2](https://doi.org/10.1109/tiv.2023.3281032) · File page 13, Figures 12 to 14 and the cumulative cost comparison
 
 ## Understanding the Results
 
@@ -79,7 +92,7 @@ A dispatch office can send a useful plan to every bus it reaches during a disrup
 
 ### Examples and Counterexamples
 
-Suppose a bus receives a new plan and the next bus continues with its previous plan. Record the energy use of each bus and whether it received the update. The first bus belongs to the group that retained service, and both buses contribute to the fleet total.
+Figure 12 shows how the two power sources share a burst of demand. Figure 13 tracks the charge left in each source. Figure 14 accumulates the cost through the drive, so a temporary separation between the curves and the difference at the finish answer different questions.
 
 ### Assumptions
 
@@ -108,7 +121,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-The original study measures operating performance for devices that retain service. A continuity study tracks which devices keep receiving updates. Recording both outcomes during the same disruption would show how service coverage affects the fleet as a whole.
+The bus study measured operating performance for vehicles that retained service. Sepehrzad and colleagues examined service continuity in electric vehicle charging. A fleet operator could track which buses receive updates during a disruption and record each bus’s operating cost over the same period. Together those records would show how the cost varies with service availability.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4378647915)
 
@@ -150,7 +163,7 @@ Measuring availability by completed service hours can give a different operating
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, service availability](https://doi.org/10.1109/tiv.2023.3281032)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1109/tiv.2023.3281032)
 
 ### Original Motivation
 
@@ -158,11 +171,11 @@ Moving part of a bus’s energy planning to a remote computer makes timely updat
 
 ### Lessons Learned
 
-Service quality and service coverage can move in different directions. In the reported stress case, the energy and battery performance measure for a device that remained in service deteriorated by 0.2288% relative to the benchmark. A fleet operator also needs to know how many vehicles stopped receiving updates and how those vehicles performed.
+I read a cost comparison alongside the share of buses that received timely guidance. The [costs on page 13](https://doi.org/10.1109/tiv.2023.3281032) describe a bus that retained service. The share of the fleet receiving guidance tells an operator how many buses could use the proposed plan.
 
 ### What I Would Do Differently Today
 
-For a fleet decision, a report could follow the same vehicles throughout a disruption. Recording when each bus lost or regained access and how it used energy in each period would show which part of the fleet experienced a change and how long it lasted.
+I would compare routes with similar passenger loads and driving cycles. For each route, I would report the share of service hours with timely updates alongside the cost of operating the buses during those hours.
 
 ## Future Directions
 
@@ -190,15 +203,13 @@ The source reports a modeled connectivity scenario and conditional performance f
 
 ### Reproduction Instructions
 
-Read the benchmark definition and identify the surviving-device population. Keep service blocking and the energy outcome in separate columns when using the published comparison.
+Read the service measure in Figure 6 separately from the vehicle comparison. For the latter, follow the demand trace in Figure 9, the charge histories in Figure 13 and the final costs in Figure 14. Use the same driving cycle and the same definition of cost for both controllers.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1109/tiv.2023.3281032) for the dependence of cloud-assisted bus performance on service availability. The abstract reports the stress case for a surviving field device. State that population when quoting the degradation in energy and battery performance.
-
-Report the population used in the comparison alongside the percentage. A fleet-level assessment would also need the share of vehicles still receiving service.
+Cite the [journal article](https://doi.org/10.1109/tiv.2023.3281032) for the link between service availability and energy management. For the 0.2288% figure, identify the bus that retained service, the reference controller and the combined operating cost.
 
 ### BibTeX
 
@@ -213,6 +224,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Enhancing Cyber-Resilience in Electric Vehicle Charging Stations: A Multi-Agent Deep Reinforcement Learning Approach](https://doi.org/10.1109/tits.2024.3408238) (2024).
 
 ## Revision History
+
+On December 15, 2026, the guide added the cumulative costs and the population used in the vehicle comparison. It also explains how to pair service availability with fleet costs.
 
 This guide was revised on December 14, 2026, using [IEEE Transactions on Intelligent Vehicles, 2024](https://doi.org/10.1109/tiv.2023.3281032). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "xu2022drivingconditions",
+    "citation-key": "xu2022drivingconditions",
+    "type": "article-journal",
+    "title": "A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Sixu",
+        "family": "Li"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2021.3127194",
+    "URL": "https://doi.org/10.1109/tte.2021.3127194",
+    "keyword": "driving condition recognition, supervised learning, ensemble voting, fuel economy, classifier comparison, classification accuracy, fuel economy evaluation, intelligent transportation systems, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "volume": "8",
+    "issue": "2",
+    "page": "1665-1673"
+  }
+]

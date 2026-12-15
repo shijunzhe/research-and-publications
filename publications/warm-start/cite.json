@@ -1,0 +1,52 @@
+[
+  {
+    "id": "xu2021warmstart",
+    "citation-key": "xu2021warmstart",
+    "type": "article-journal",
+    "title": "Learning Time Reduction Using Warm-Start Methods for a Reinforcement Learning-Based Supervisory Control in Hybrid Electric Vehicle Applications",
+    "author": [
+      {
+        "given": "Bin",
+        "family": "Xu"
+      },
+      {
+        "given": "Jun",
+        "family": "Hou"
+      },
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Huayi",
+        "family": "Li"
+      },
+      {
+        "given": "Dhruvang",
+        "family": "Rathod"
+      },
+      {
+        "given": "Zhe",
+        "family": "Wang"
+      },
+      {
+        "given": "Zoran",
+        "family": "Filipi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1109/tte.2020.3019009",
+    "URL": "https://doi.org/10.1109/tte.2020.3019009",
+    "keyword": "reinforcement learning, warm start, supervisory control, hybrid vehicles, q-learning, policy initialization, learning time reduction, knowledge transfer, electric vehicles, energy management",
+    "container-title": "IEEE Transactions on Transportation Electrification",
+    "volume": "7",
+    "issue": "2",
+    "page": "626-635"
+  }
+]

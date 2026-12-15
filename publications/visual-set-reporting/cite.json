@@ -1,0 +1,37 @@
+[
+  {
+    "id": "shi2026visualsetreporting",
+    "citation-key": "shi2026visualsetreporting",
+    "type": "article",
+    "title": "From Seeing to Reporting: A Theory of Reliable Visual Set Generation in Vision-Language Models",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Yuan",
+        "family": "Gan"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2610.25503",
+    "URL": "https://arxiv.org/abs/2610.25503",
+    "keyword": "visual counting, vision-language models, object localization, set prediction, screen interaction, visual reasoning, ai reliability, model evaluation, visual set generation, screen grounding, list-first prompting, one-to-one matching, candidate selection, computer vision, graphical user interfaces",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "archive": "arXiv",
+    "archive_location": "2610.25503",
+    "version": "v1"
+  }
+]

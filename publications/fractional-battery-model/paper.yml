@@ -1,6 +1,6 @@
 id: fractional-battery-model
-title: Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries in Electric
-  Vehicles
+title: Nonlinear Fractional Dynamics Integrated Physics-Informed Neural Network Model for LiFePO4 Batteries
+  in Electric Vehicles
 authors:
 - given: Manashita
   family: Borah
@@ -27,11 +27,34 @@ topics:
 - physics-informed learning
 note:
   path: publications/fractional-battery-model/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: proceedings version
   question: What information about past current should a battery voltage model remember?
   summary: A battery’s voltage depends on its recent current history as well as the load it carries now.
-    The physical model tracks the effects of past current. A neural network learns to predict the part of
-    the voltage response that the physical model leaves unexplained. In the reported tests on lithium
-    iron phosphate cells, the combined model predicted voltage more accurately and required less
-    computation than the models used for comparison.
+    The physical model tracks the effects of past current. A neural network learns to predict the part
+    of the voltage response that the physical model leaves unexplained. In the reported tests on lithium
+    iron phosphate cells, the combined model predicted voltage more accurately and required less computation
+    than the models used for comparison.
+  citation_focus: The neural network uses the internal states of a physical model to predict how battery
+    voltage changes under load.
+search_aliases:
+- PINN
+- PINNs
+- FO-PINN
+- LFP
+- lithium iron phosphate
+- ML
+- physics informed neural network
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- control
+methods:
+- Physics-informed neural networks
+- Fractional-order modeling
+research_problems:
+- Terminal voltage prediction
+- Nonlinear system modeling
+application_domains:
+- Battery systems
+- Electric vehicles

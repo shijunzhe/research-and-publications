@@ -1,8 +1,8 @@
 # Revisiting A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger load prediction
 
-## 2026-12-14
+## 2026-12-15
 
-[Original record](https://doi.org/10.1016/j.est.2021.103749) · [Table 7 and Figure 25, route costs](https://arxiv.org/pdf/2010.15239v2#page=27) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1016/j.est.2021.103749) · [Source, page 24](https://arxiv.org/pdf/2010.15239v2#page=24) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,12 @@ A bus may need a burst of power after a busy stop. If the controller has already
 
 ### Lessons Learned
 
-The lowest cost at an intermediate stop can point to the wrong rule for the full trip. Figure 25 shows how the energy left in the supercapacitor affects later decisions on the noon route. A rule that spends less early in the trip can finish with a higher total cost. The remaining energy explains how that reversal can occur.
+I use the cost of the existing service to judge a proposed change in control. At noon the passenger forecast missed the observed load by [20% of the passengers on board](https://arxiv.org/pdf/2010.15239v2#page=24). The simulated trip cost 2.6869 US dollars with the forecast and 2.7973 US dollars under the fixed rule.
+
+The [minimum cost of 2.6861 US dollars](https://arxiv.org/pdf/2010.15239v2#page=27) tells me how close the controller came to the best plan for that trip. The planner knew the actual passenger loads in advance. It could therefore reserve energy for the stops where the bus would need it most.
 
 ### What I Would Do Differently Today
 
-To judge whether a better forecast is worth obtaining, the comparison could give the same planner a historical average, a forecast and the passenger loads observed on the trip. With the route and initial charge held fixed, the cost difference between the first two cases would measure the value of the forecast. The third would show how much room remains for improvement with perfect advance information.
+To measure the value of a better forecast, I would keep the planner, route and initial charge fixed. I would compare the cost of planning with a historical average, a forecast and the actual loads. The first change in a power command would show where the information affected the plan. Comparing costs over the full trip would tell me how much each source of information was worth.
 
 [Return to the guide](README.md#authors-retrospective)

@@ -1,34 +1,35 @@
 claims:
 - id: E1
   kind: documented method
-  statement: A cell-level inverter controls how individual cells contribute to pack output. The controller uses
-    estimates of charge and health to route energy subject to cell limits. The authors evaluated the rule with
-    two different mathematical descriptions of aging and a vehicle charge and discharge profile.
-  scope: The hardware must allow cell-level control, and the controller needs estimates of individual cell health
-    and charge.
-  source: https://doi.org/10.1109/tte.2026.3725087
-  version: Journal abstract, IEEE Transactions on Transportation Electrification (2026)
-  locator: Abstract, charging and discharging rules
+  statement: Charging and driving call for different allocation rules. While charging, the controller directs
+    more energy through healthier cells. During discharge, it favors the cells with more usable charge above
+    their lower limit. This lets the pack use energy that would otherwise remain in some cells when a weaker
+    cell reached its limit.
+  scope: The simulations compare the controller with balancing by state of charge. Each sensitivity case changes
+    the named assumption from the reference case.
+  source: https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=3
+  version: IEEE author manuscript with repository cover
+  locator: File pages 3 to 6, Control objectives, cell limits and allocation of current
 - id: E2
   kind: reported result
-  statement: In the reference simulations, health estimates had zero-mean noise with a standard deviation of two
-    percentage points. The reported lifetime gains were 13.0% for lithium iron phosphate and 8.9% for lithium
-    manganese oxide.
-  scope: The controller shares the load using estimates of charge and health. The researchers use the aging models
-    to estimate how those decisions affect battery life. The authors report that the controller maintained usable
-    energy in the reference case.
-  source: https://doi.org/10.1109/tte.2026.3725087
-  version: Journal abstract, IEEE Transactions on Transportation Electrification (2026)
-  locator: Abstract, reference case with health estimation noise
+  statement: Table I shows how the assumed aging process affects the benefit of balancing cell health. When
+    the model omits the acceleration of aging late in cell life, the simulated lifetime gains fall to 0.0%
+    for lithium iron phosphate and 1.6% for lithium manganese oxide.
+  scope: The simulations compare the controller with balancing by state of charge. Each sensitivity case changes
+    the named assumption from the reference case.
+  source: https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=12
+  version: IEEE author manuscript with repository cover
+  locator: File pages 12 to 13, Figure 8 and Table I
 - id: E3
-  kind: reported simulation
-  statement: The preprint reports 7% to 38% longer pack life than charge-only balancing across the parameter settings
-    it studied.
-  scope: Fourteen simulation settings in the April preprint.
-  source: https://arxiv.org/abs/2604.06681v1
-  version: arXiv 2604.06681v1
-  locator: Abstract and the long-term aging comparison
-
+  kind: reported result
+  statement: Relative to balancing cells by charge alone, the controller extended simulated pack life by 13.0%
+    for lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. The reference simulation used
+    health estimates with errors centered on zero and a standard deviation of two percentage points.
+  scope: The reference case in Table I compares pack life under the same operating profile and health estimation
+    noise.
+  source: https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf#page=13
+  version: IEEE author manuscript with repository cover
+  locator: File page 13, Table I, reference case and conclusion
 independent_validation:
   date: '2026-12-13'
   sources_checked: Primary record and the available OpenAlex citation record

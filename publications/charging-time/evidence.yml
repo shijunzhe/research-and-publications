@@ -1,24 +1,25 @@
 claims:
 - id: E1
   kind: documented method
-  statement: During constant-current charging, the algorithm updates its assessment of charger accuracy from incoming
-    observations. During constant-voltage charging, a radial basis function network combines responses centered
-    on similar operating points to estimate battery resistance and predict the current profile.
-  scope: The procedure needs aligned current observations, a target charge and a way to recognize which charging
-    stage is active.
-  source: https://arxiv.org/abs/2012.05352v1
-  version: arXiv 2012.05352v1
-  locator: Abstract, constant-current and constant-voltage methods
+  statement: While the requested current is steady, the estimator compares the current that reaches the battery
+    with the current the vehicle requests. It begins with a historical estimate of this ratio and gives the
+    current session more weight as the target approaches. Once voltage reaches its limit, the estimator uses
+    a model of battery resistance to predict how the current will fall as the battery fills.
+  scope: The constant-current and constant-voltage tests use separate charging traces. Errors measure predicted
+    minutes remaining against the recorded finish.
+  source: https://arxiv.org/pdf/2012.05352v1#page=5
+  version: arXiv manuscript v1
+  locator: File page 5, Equation 4 and the current prediction in Figures 15 to 17 on pages 12 and 13
 - id: E2
   kind: reported result
-  statement: The paper reports improvements in its remaining-time error rate of 73.6% in the constant-current stage
-    and 84.4% in the constant-voltage stage relative to the traditional method used in the study.
-  scope: The percentages measure reductions in the error of the predicted time remaining. Each stage uses the
-    error of the traditional method in that stage as its baseline.
-  source: https://arxiv.org/abs/2012.05352v1
-  version: arXiv 2012.05352v1
-  locator: Abstract, stage-specific error comparisons
-
+  statement: The conventional estimate had a larger root mean square error during the constant-voltage test
+    than during the constant-current test. In that test, predicting the falling current reduced the reported
+    error from 17.534 minutes to 2.735 minutes.
+  scope: The constant-current and constant-voltage tests use separate charging traces. Errors measure predicted
+    minutes remaining against the recorded finish.
+  source: https://arxiv.org/pdf/2012.05352v1#page=10
+  version: arXiv manuscript v1
+  locator: File pages 10 to 12, Equation 14, Figures 13 to 16 and the errors in minutes
 independent_validation:
   date: '2026-12-13'
   sources_checked: Study and references linked in the guide

@@ -1,6 +1,6 @@
 id: second-life-capacity
-title: Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via deep generative
-  transfer learning
+title: Immediate remaining capacity estimation of heterogeneous second-life lithium-ion batteries via
+  deep generative transfer learning
 authors:
 - given: Shengyu
   family: Tao
@@ -48,10 +48,36 @@ topics:
 - generative transfer learning
 note:
   path: publications/second-life-capacity/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: How can a buyer estimate a retired battery’s capacity from a short voltage response?
-  summary: A short pulse of current can help a buyer estimate the capacity of a used battery even when
-    its starting charge is unknown. The model learns from voltage responses in cylindrical cells. To
-    adapt it to cells in flexible pouches, the researchers use examples with measured capacities. It
-    estimates the initial charge before predicting how much capacity the cell retains.
+  summary: A short pulse of current can help a buyer estimate the capacity of a used battery even when its
+    starting charge is unknown. The model learns from voltage responses in cylindrical cells. To adapt it
+    to cells in flexible pouches, the researchers use examples with measured capacities. It estimates the
+    initial charge before predicting how much capacity the cell retains.
+  citation_focus: The study uses pulse measurements and transfer learning to estimate starting charge and
+    remaining capacity in retired pouch cells.
+search_aliases:
+- generative transfer learning
+- second life battery
+- deep learning
+- ML
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- estimation
+methods:
+- Transfer learning
+- Deep generative modeling
+- Data augmentation
+- Deep learning
+research_problems:
+- Battery capacity estimation
+- Learning with limited labels
+application_domains:
+- Battery systems
+- Battery reuse
+full_text:
+  version: Institutional manuscript
+  source: https://ira.lib.polyu.edu.hk/bitstream/10397/114771/1/Tao_Immediate_Remaining_Capacity.pdf
+  pages: 26

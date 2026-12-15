@@ -1,8 +1,8 @@
 # Revisiting A Study of Vehicle Driving Condition Recognition Using Supervised Learning Methods
 
-## 2026-12-14
+## 2026-12-15
 
-[Journal abstract, recognition and fuel economy](https://doi.org/10.1109/tte.2021.3127194) · [Evidence and scope](evidence.yml)
+[Publication record](https://doi.org/10.1109/tte.2021.3127194) · [Evidence and scope](evidence.yml)
 
 ### Original Motivation
 
@@ -10,10 +10,12 @@ A controller needs to recognize a change in driving conditions in time to choose
 
 ### Lessons Learned
 
-The fuel cost of a classification error depends on which power command the controller sends. Two labels can select the same power setting. A rarer confusion can switch the power source during acceleration. Following the label into the controller connects prediction accuracy to the cost of acting on a mistake.
+The choice of measure changed which method came out ahead. Voting classified the driving conditions most accurately, with 91.76% correct labels. In the simulation, weighted averaging delivered the highest fuel economy when each driving cycle was weighted by its duration. [Table 2 on page 7](https://doi.org/10.1109/tte.2021.3127194) reports 25.21 miles per gallon of gasoline equivalent for weighted averaging and 25.18 for voting.
+
+I pay particular attention to mistakes during acceleration. A label changes fuel use through the command that divides the work between the engine and the motor. Two labels can lead to the same command while the car coasts and different commands as it accelerates.
 
 ### What I Would Do Differently Today
 
-A useful evaluation would pair each mistaken label with the power decision it changed. Comparing fuel use under the predicted and reference labels at the same demand and battery charge would help identify which distinctions deserve more attention during training.
+I would replay the same speed trace from the same starting charge and mark the moments when the predicted and correct labels call for different amounts of motor torque. Following the resulting energy use through the rest of the drive would show which classification errors matter most for fuel economy.
 
 [Return to the guide](README.md#authors-retrospective)

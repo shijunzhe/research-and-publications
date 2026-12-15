@@ -10,15 +10,15 @@ Journal article · Applied Energy · 2025
 
 [Publication record](https://doi.org/10.1016/j.apenergy.2024.124448) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:3fE2CSJIrl8C)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json)
 
 ### Original Abstract
 
-The [original abstract](https://doi.org/10.1016/j.apenergy.2024.124448) appears in *Applied Energy*. The linked abstract is the source for the reported comparison.
+The [original abstract](https://doi.org/10.1016/j.apenergy.2024.124448) appears in *Applied Energy*.
 
 ### Author Summary
 
-The position of an automated vehicle in a line of human drivers can change how a speed disturbance travels through the group. The study rearranges the same vehicles and compares energy use and traffic flow under different driving conditions. The preferred order varies with the scenario, so a planner needs to specify the driving conditions and the outcome the formation should improve.
+Two lines of vehicles can contain the same share of automation and consume different amounts of energy. The study varies the order of human-driven and automated vehicles and measures both energy use and travel time. The largest differences in the author draft occur when the vehicle at the front can also change how the entire line accelerates.
 
 ### Research Questions
 
@@ -26,7 +26,15 @@ Which order best serves the whole group? Do energy use and traffic flow favor th
 
 ### Keywords
 
-Search terms include mixed traffic, vehicle platoons, energy efficiency and traffic efficiency.
+The study compares vehicle orders with the same mix of drivers and distinguishes a change in leader speed from a change in the order of followers.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Control Theory and Dynamical Systems](../../research/control.md) |
+| Methods | [Car-following models](../by-method.md#car-following-models) · [Dynamic system modeling](../by-method.md#dynamic-system-modeling) · [Formation analysis](../by-method.md#formation-analysis) |
+| Research problems | Vehicle platoon formation · Traffic efficiency · Energy efficiency |
+| Applications | [Intelligent transportation systems](../by-application.md#intelligent-transportation-systems) · [Vehicle dynamics](../by-application.md#vehicle-dynamics) |
+| Related terms | mixed traffic · vehicle platoons |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The study gives vehicle order a distinct role alongside group size and automatio
 
 ## Scientific Contributions
 
-![Same vehicles in different orders. Follow the speed change down the line. Compare energy and traffic outcomes.](figures/decision.svg)
+![The comparison changes the order of the same vehicles and follows each speed change through the group to measure travel and energy use.](figures/decision.svg)
 
 *Changing the order of the same vehicles can change how a speed disturbance travels through the line.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -60,9 +68,21 @@ Treat order as a decision variable while holding the composition of the group fi
 
 The study represents human and connected automated followers with different models. It compares arrangements under three driving modes using five representative vehicles and examines how the preferred formation changes with group size and the share of automation.
 
+The simulation keeps the group size and automated vehicle count fixed while changing the order. Each follower responds to the vehicle immediately ahead. In Case A either type of leader accelerates freely. In Case B an automated leader follows a planned speed curve while a human leader drives freely. In Case C both types of leader follow the same recorded trajectory.
+
 ### Key Findings
 
-The authors report that the effect of formation on energy efficiency ranged from 1.24% to 26.27% and the effect on traffic efficiency from 0.49% to 29.47% across the cases. The preferred ordering varied with the scenario.
+The journal article reports that the effect of formation on energy efficiency ranged from 1.24% to 26.27% and the effect on traffic efficiency from 0.49% to 29.47% across the cases. The preferred ordering varied with the scenario.
+
+In the July 2023 draft, changing the order had the largest effect on travel time in Case B, where changing the leader could also change the speed profile.
+
+Figures 23 to 25 in that draft give the following ranges across group sizes and automation shares. Each percentage measures the gap between the best and worst orders relative to the energy or travel time of the worst order.
+
+| Leader rule in the July 2023 simulations | Energy use gap between orders | Travel time gap between orders |
+| --- | --- | --- |
+| A, free acceleration | 1.22% to 7.47% | 0.61% to 3.63% |
+| B, leader type sets speed rule | 17.71% to 22.33% | 18.52% to 28.37% |
+| C, recorded trajectory | 1.14% to 7.64% | 0.49% to 1.94% |
 
 ### Supporting Evidence
 
@@ -70,6 +90,11 @@ The [evidence record](evidence.yml) lists the source version and the conditions 
 
 - [E1](https://doi.org/10.1016/j.apenergy.2024.124448) · Abstract, formation model and driving modes
 - [E2](https://doi.org/10.1016/j.apenergy.2024.124448) · Abstract and Highlights, efficiency ranges
+
+The page numbers refer to the July 2023 author draft. The links lead to the [publication record](https://doi.org/10.1016/j.apenergy.2024.124448).
+
+- [E3](https://doi.org/10.1016/j.apenergy.2024.124448) · File page 9, Section 5, leader behavior in Cases A, B and C
+- [E4](https://doi.org/10.1016/j.apenergy.2024.124448) · File pages 15 to 16, Equations 15 and 16 and Figures 23 to 25
 
 ## Understanding the Results
 
@@ -79,7 +104,7 @@ A speed change travels through the line one following response at a time. Moving
 
 ### Examples and Counterexamples
 
-Move an automated follower from the front of a group toward the back. The last vehicle might accelerate more smoothly while vehicles ahead brake more often. Comparing the energy use and traffic flow of the whole group captures both effects.
+In Figure 24, choose a group size on the horizontal axis and an automated vehicle count on the vertical axis. The green panel shows the gap in energy consumption and the blue panel shows the gap in travel time. Moving to the same position in Figure 25 fixes the leader’s trajectory and exposes the contribution of the following order.
 
 ### Assumptions
 
@@ -108,7 +133,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-Field experiments show that position in a line can affect fuel use. The formation study ranks entire groups. To compare those rankings, hold the mix of vehicles, driving mode and following rules fixed while changing the order of the vehicles.
+Michaelian and Browand measured how position and spacing affected fuel use in a line of vehicles. The formation study compares the energy use of the entire group. An independent test of the proposed rankings could change the order of the vehicles while keeping the fleet, the driving mode and the following rules fixed.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4402567898)
 
@@ -150,7 +175,7 @@ A dispatch rule can be evaluated by following a disturbance through the line and
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Journal abstract, vehicle order](https://doi.org/10.1016/j.apenergy.2024.124448)
+[Reading notes, 15 December 2026](retrospective.md) · [Publication record](https://doi.org/10.1016/j.apenergy.2024.124448)
 
 ### Original Motivation
 
@@ -158,11 +183,11 @@ The share of automated vehicles leaves their positions in the line unspecified. 
 
 ### Lessons Learned
 
-A vehicle’s position changes how a slowdown reaches the drivers behind it. A small change in speed at the front can prompt several responses along the line. The energy used by the group and the flow of traffic capture the combined effect of those responses.
+To isolate the effect of follower order, the leader must follow the same speed profile in each comparison. Moving a different vehicle to the front can change the slowdown that every follower experiences. I use the [leader rules on page 9 of the July 2023 draft](README.md#methodology) to interpret travel times in Cases A, B and C.
 
 ### What I Would Do Differently Today
 
-For a fixed set of vehicles, it would help to rank the formations separately by total energy use and traffic flow under each driving condition. A change in the preferred order would identify where the planner needs to decide which outcome matters more.
+I would rearrange the followers behind a leader that repeats a recorded speed profile. Then I would let each new leader choose its own speed and compare travel time and energy use for the whole group. The change in the ranking would show how much the preferred order depends on the leader’s behavior.
 
 ## Future Directions
 
@@ -190,15 +215,13 @@ The model uses representative vehicle types, driving modes and following rules. 
 
 ### Reproduction Instructions
 
-Select a group size, automation share and driving mode. Compare orderings within that case and record which measure determines the preferred order. Read the cross-case ranges separately.
+Use the car-following rules in Figure 4 and Table 2 to identify how each adjacent pair responds. Select a group size and an automation count common to Figures 23 to 25. Within each panel, compare the best and worst orders for the same outcome using Equations 15 and 16.
 
 ## Citation
 
 ### When to Cite
 
-Cite the [journal article](https://doi.org/10.1016/j.apenergy.2024.124448) for formation effects in modeled mixed platoons. The abstract and highlights give separate ranges for energy efficiency and traffic efficiency. A particular ordering also requires the group composition and driving scenario.
-
-Keep vehicle mix, group size and driving mode together when describing a result. In each scenario the comparison changes the positions of the vehicles. The two ranges describe sensitivity to formation for different performance measures.
+Cite the [journal article](https://doi.org/10.1016/j.apenergy.2024.124448) for the published ranges of energy and traffic efficiency. The case breakdown in this guide follows Figures 23 to 25 of the July 2023 author draft. For a specific formation, give the group size, the share of automated vehicles and the rule that determines the leader’s speed.
 
 ### BibTeX
 
@@ -214,6 +237,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [A unified adaptive control formulation for safe and high-performance ground vehicle lateral guidance](https://doi.org/10.1177/09544070251387214) (2026).
 
 ## Revision History
+
+On December 15, 2026, the guide added the leader rules and the case comparisons in the July 2023 draft. It also explains how to compare formation rankings with measurements on a line of vehicles.
 
 This guide was revised on December 14, 2026, using [Applied Energy, 2025](https://doi.org/10.1016/j.apenergy.2024.124448). The [research timeline](history.yml) records the dates of the underlying work.
 

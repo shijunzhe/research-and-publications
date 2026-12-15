@@ -1,6 +1,6 @@
 id: cell-throughput-control
-title: Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime Extension
-  via Cell-Level Inverters
+title: Degradation-Model-Agnostic Energy Throughput Control for EV Range Preservation and Battery Lifetime
+  Extension via Cell-Level Inverters
 authors:
 - given: Shida
   family: Jiang
@@ -38,12 +38,33 @@ topics:
 - usable capacity
 note:
   path: publications/cell-throughput-control/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Why let neighboring battery cells reach different charge levels?
-  summary: The first cell to reach its discharge limit can end a trip while other cells still hold
-    energy. The controller lets healthier cells supply more of the load while keeping usable energy
-    available for the trip. In the journal article’s reference simulations, battery life increased by
-    13.0% for lithium iron phosphate cells and 8.9% for lithium manganese oxide cells. These simulations
-    used health estimates with random errors centered on zero and a standard deviation of two percentage
-    points.
+  summary: The first cell to reach its discharge limit can end a trip while other cells still hold energy.
+    The controller lets healthier cells supply more of the load while keeping usable energy available for
+    the trip. In the journal article’s reference simulations, battery life increased by 13.0% for lithium
+    iron phosphate cells and 8.9% for lithium manganese oxide cells. These simulations used health estimates
+    with random errors centered on zero and a standard deviation of two percentage points.
+  citation_focus: The controller distributes energy use across cells according to their charge and health.
+search_aliases:
+- battery pack control
+- cell level power allocation
+- battery management
+primary_research_area: control
+research_areas:
+- control
+methods:
+- Cell-level control
+- Energy allocation
+research_problems:
+- Battery lifetime management
+- Range preservation
+application_domains:
+- Battery systems
+- Electric vehicles
+- Energy management
+full_text:
+  version: IEEE author manuscript with repository cover
+  source: https://research.chalmers.se/publication/553736/file/553736_Fulltext.pdf
+  pages: 14

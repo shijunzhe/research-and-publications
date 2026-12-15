@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
 <title id="title">An existing control rule gives the learner a starting estimate of the value of each action before training begins.</title>
-<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. An existing supervisory policy. Initialize action values and learn. Track iterations to the target.</desc>
+<desc id="desc">The green markers show the starting point, decision and outcome from top to bottom. An existing control policy supplies starting estimates of action values. The training curve shows when the learner reaches a specified fuel economy.</desc>
 <rect width="640" height="345" rx="12" fill="#f3f6f2"/>
 <path d="M32 55V285" stroke="#78aea2" stroke-width="3"/>
 <g font-family="Helvetica,Arial,sans-serif">

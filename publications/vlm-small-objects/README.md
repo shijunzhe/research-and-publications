@@ -4,7 +4,7 @@
 
 [Full paper](https://arxiv.org/html/2610.09313v3) · [Code and data](https://github.com/shijunzhe/vlm-small-objects) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:dhFuZR0502QC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Drawing and replies](example/README.md) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Drawing and replies](example/README.md) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Article PDF](../../fulltext/vlm-small-objects/article.pdf) · [Page text](../../fulltext/vlm-small-objects/article.jsonl)
 
 ## Overview
 
@@ -43,7 +43,15 @@ The decision starts with the outcome the reader needs. If a reviewer wants to fi
 
 ### Keywords
 
-The research connects **vision-language models**, **small-object detection**, **visual search**, **image tiling**, **symbol spotting in engineering drawings**, **recall guarantees** and **visual counting**.
+The study separates the effect of magnification from the amount of content a model searches in each view. On LegendSpot drawings it also compares tiling with candidate verification.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Vision-Language Models and Visual Reasoning](../../research/vision-and-language.md) · [Artificial Intelligence (AI) Reliability and Model Evaluation](../../research/model-evaluation.md) |
+| Methods | [Image tiling](../by-method.md#image-tiling) · [Scale-controlled comparisons](../by-method.md#scale-controlled-comparisons) · [Geometric coverage analysis](../by-method.md#geometric-coverage-analysis) |
+| Research problems | Small-object detection · Visual search · Recall guarantees · Visual counting |
+| Applications | [Engineering drawings](../by-application.md#engineering-drawings) · [Computer vision](../by-application.md#computer-vision) |
+| Related terms | symbol spotting in engineering drawings |
 
 ## Historical Context
 
@@ -100,9 +108,11 @@ A target that lies on the cut illustrates why the margin matters. For a 30 pixel
 
 *An overlap as wide as the symbol lets either view contain the symbol at the cut.* Teal bars show valid horizontal centre positions for a 30 pixel square, pale ends show the required margins, and the dashed line marks a possible centre 100 pixels from the left edge. The vertical calculation uses the target height.
 
+The model can also judge locations proposed by a program. In the verification experiment, template matching finds patches that resemble the reference symbol. The model accepts or rejects each candidate. The program keeps the location of each accepted candidate. This separates finding places to inspect from deciding what appears there.
+
 ### Key Findings
 
-The packed-view experiment isolates the cost of asking for more results at once. On 14 full drawing sheets, GPT-5.6 recall fell from 0.77 with separate tiles to 0.47 with eight tiles packed into one call at the same target scale. The paired difference before rounding was −0.31, with a 95% interval from −0.44 to −0.16.
+The [packed-view experiment in Table 9](https://arxiv.org/pdf/2610.09313v3#page=34) isolates the cost of asking for more results at once. On 14 full drawing sheets, GPT-5.6 recall fell from 0.77 with separate tiles to 0.47 with eight tiles packed into one call at the same target scale. The paired difference before rounding was −0.31, with a 95% interval from −0.44 to −0.16.
 
 The planned views raised matched recall significantly in five of the ten model and dataset comparisons. The largest gain came from Gemini 3.8 on LegendSpot. Its mean matched recall rose by 27.8 percentage points at 7.6 times the input cost measured in tokens.
 
@@ -123,6 +133,17 @@ The planned views raised matched recall significantly in five of the ten model a
 
 Each drawing has equal weight within its test set. Matched recall is the fraction of labeled targets paired with a prediction within the allowed distance, with each target and prediction used at most once. LegendSpot contains 34 test drawings. The floor plan test contains 60 mosaics, with points near block edges excluded as specified in Appendix C. The changes use unrounded means. Each interval comes from 4,000 paired resamples of drawings or source plans. An interval entirely above zero indicates a gain at this confidence level. The input ratio divides total billed input tokens for the planned views by those for the whole images, including instructions and reference images. The comparison retains duplicate reports from the initial views. [Table 2](https://arxiv.org/html/2610.09313v3#S6) and [released interval estimates](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/paper_v3/generated/tab1.json) supply the values.
 
+On the LegendSpot drawings, asking GPT-5.6 to verify candidates reduced misses per annotated symbol from 0.15 to 0.10 and raised spurious reports from 0.15 to 0.35. For Gemini 3.8 Flash the direction reversed. The relative cost of overlooking a symbol and checking an extra mark helps determine which workflow to use.
+
+[Table 11](https://arxiv.org/pdf/2610.09313v3#page=38) pools one run over the 34 LegendSpot test drawings. A miss is an annotated symbol left unmatched. A spurious report is an extra mark outside the regions used to identify duplicates and displaced points. Both columns count events per annotated symbol. The tiling workflow asks the model to locate symbols in cropped views. The verification workflow asks it to judge proposed locations.
+
+| Model on LegendSpot | How locations are obtained | Misses per symbol | Spurious reports per symbol |
+| --- | --- | --- | --- |
+| GPT-5.6 | Tiling | 0.15 | 0.15 |
+| GPT-5.6 | Verification | 0.10 | 0.35 |
+| Gemini 3.8 Flash | Tiling | 0.09 | 0.06 |
+| Gemini 3.8 Flash | Verification | 0.21 | 0.02 |
+
 ### Supporting Evidence
 
 Each claim below points to the evidence that lets a reader check it. The [evidence record](evidence.yml) gives the exact sources, versions and scope.
@@ -130,7 +151,7 @@ Each claim below points to the evidence that lets a reader check it. The [eviden
 | Question | Evidence | Where to check |
 | --- | --- | --- |
 | What sets the target scale and its cost? | E01 | [Section 4.1](https://arxiv.org/html/2610.09313v3#S4), Equation 1 and the area bound. |
-| Does work per call matter at fixed scale? | E02 | [Section 4.3](https://arxiv.org/html/2610.09313v3#S4) and the packed views on 14 sheets. |
+| Does work per call matter at fixed scale? | E02 | [Section 4.3](https://arxiv.org/html/2610.09313v3#S4) and [Table 9 on page 34](https://arxiv.org/pdf/2610.09313v3#page=34), with the same symbol size on 14 sheets. |
 | Which locations does the theorem protect? | E03 | [Section 5](https://arxiv.org/html/2610.09313v3#S5), Theorems 2 and 3 and Corollary 1. |
 | When do the assumptions hold in the tests? | E04 | [Sections 5.3 and 5.4](https://arxiv.org/html/2610.09313v3#S5) and Appendix F. |
 | What did the rule cost on real drawings? | E05 | [Section 6, Table 2](https://arxiv.org/html/2610.09313v3#S6) and the paired estimates above. |
@@ -138,6 +159,11 @@ Each claim below points to the evidence that lets a reader check it. The [eviden
 | Can recall rise while the count gets worse? | E08, E09 | [Saved responses](example/README.md) and the [archived analysis of 34 drawings](example/legendspot.csv). |
 | Where does the cost jump? | E10 | [Executable calculation](replay.py) using the released planner. |
 | What has another research group tested? | E11, E12 | [Later studies](#independent-validation) on photographs and visual questions. |
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2610.09313v3) (arXiv preprint v3).
+
+- [E13](https://arxiv.org/pdf/2610.09313v3#page=34) · File pages 34 to 35, Candidate verification and error definitions
+- [E14](https://arxiv.org/pdf/2610.09313v3#page=38) · File page 38, Table 11, LegendSpot test drawings
 
 ## Understanding the Results
 
@@ -218,13 +244,13 @@ The [dated source record](history.yml) keeps these revisions separate from the d
 
 ### Subsequent Developments
 
-A question about a single small detail can favor a different search strategy. On 17 November 2026, [Siddharth Vohra and Min Xu](https://arxiv.org/html/2611.22709v1) reported tests of printed codes and 601 questions about real photographs. Their two-step method first asks where to look, then examines that region. On Gemini, their two-step method used about 40% of the image tokens required by tiling. Their paper lists this work as reference 28. For a question about one sign, the model can stop once it finds the sign. For an inventory, every unvisited region can still contain another item.
+A question about a single small detail can favor a different search strategy. On 17 November 2026, [Siddharth Vohra and Min Xu](https://arxiv.org/html/2611.22709v1) reported tests of printed codes and 601 questions about real photographs. Their two-step method first asks where to look, then examines that region. On Gemini, their two-step method used about 40% of the image tokens required by tiling. In their discussion of [reference 28](https://arxiv.org/html/2611.22709v1), Vohra and Xu cite the link between the size of an object in the model’s input and the decision to enlarge or divide the image. For a question about one sign, the model can stop once it finds the sign. For an inventory, every unvisited region can still contain another item.
 
 ### Independent Validation
 
-Aidan Andrews independently tested how enlarging a crop affects visual question answering. In [Study 3 of *Why Looking Again Works*](https://arxiv.org/html/2612.08138v1), posted on 1 December 2026, Andrews held the interaction before the tool call fixed and changed the image returned to the model. Enlarging a crop while keeping its detail limited accounted for much of the gain across four combinations of model and budget. Andrews relates this result to the GPT-5.6 experiment on drawings.
+Aidan Andrews tested the effect of enlargement in a different task, answering questions about images. In [Study 3 of *Why Looking Again Works*](https://arxiv.org/html/2612.08138v1), posted on 1 December 2026, Andrews adapted the enlarged preview crop from the drawing study. Andrews kept the conversation up to the image request fixed and varied the crop the model received. Enlarging the crop while limiting its detail accounted for much of the improvement across four combinations of model and budget.
 
-[Appendix J](https://arxiv.org/html/2610.09313v3) separates enlargement from the additional detail in the original image. On 14 full sheets, enlarging the preview crop raised the F1 score for GPT-5.6 by 0.11 (95% interval 0.02 to 0.26). For Claude Sonnet 5.5, retrieving the original pixels after enlargement raised the score by 0.09 (95% interval 0.02 to 0.19).
+The original drawing experiment in [Appendix J](https://arxiv.org/html/2610.09313v3) separates enlargement from the detail available in the source pixels. On 14 full sheets, enlarging the preview crop raised the F1 score for GPT-5.6 by 0.11 (95% interval 0.02 to 0.26). For Claude Sonnet 5.5, retrieving the original pixels after enlargement raised the score by 0.09 (95% interval 0.02 to 0.19).
 
 [Sources reviewed on 12 December 2026](evidence.yml)
 
@@ -295,7 +321,7 @@ As of December 2026, an image tool can use these results to decide what to deleg
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Figure 1b, fixed target size](https://arxiv.org/html/2610.09313v3#S4)
+[Reading notes, 15 December 2026](retrospective.md) · [arXiv preprint v3](https://arxiv.org/pdf/2610.09313v3)
 
 ### Original Motivation
 
@@ -303,11 +329,13 @@ A person sending a large drawing to a model has to choose the views before knowi
 
 ### Lessons Learned
 
-Keeping symbol size fixed revealed the cost of asking the model to search more of a drawing at once. On 14 drawing sheets, recall for GPT-5.6 fell from 0.77 with separate requests to 0.47 when eight views were packed into each request. A caller can reduce the area searched per request while keeping the symbols at the same size.
+The cost of an error depends on how the estimator can find it. An extra mark gives the estimator a place to inspect. A missing symbol can send the estimator back through the entire drawing. I use [Table 11](https://arxiv.org/pdf/2610.09313v3#page=38) to compare how often each search strategy creates those two kinds of work.
+
+The area searched in each request matters even when the symbols stay the same size. On [14 drawing sheets in Table 9](https://arxiv.org/pdf/2610.09313v3#page=34), GPT-5.6 found a smaller fraction of the targets when it received eight views in a single request. That fraction, called recall, fell from 0.77 with separate requests to 0.47 with the views combined.
 
 ### What I Would Do Differently Today
 
-For a quantity estimate, a review screen could highlight the locations gained or lost when the view changed. On [drawing d029](example/README.md), both recovered symbols were beside a curved counter, while all nine extra marks came from another part of the drawing. On [drawing d020](example/legendspot.csv), three misses and three extra locations canceled in the total of 29. Highlighting the changed locations would give an estimator a reason to inspect a region even when the total looks right.
+I would let an estimator switch between the full drawing and the overlapping views while keeping the reported locations marked on the original sheet. On [drawing d029](example/README.md), both recovered symbols were beside a curved counter, while all nine extra marks came from another part of the drawing. On [drawing d020](example/legendspot.csv), three misses and three extra locations canceled in the total of 29. Highlighting the changes on the drawing would show the estimator where to look even when the total is correct.
 
 ## Future Directions
 
@@ -355,6 +383,8 @@ The output should give mean matched recall of 0.62300 and 0.90142, and mean abso
 
 For a direct check of a model response, open the [lower left input](figures/tile-0-1.png) and its [complete instructions and output](example/README.md#lower-left-view). Follow the coordinate conversion in [Examples and Counterexamples](#examples-and-counterexamples). The full study’s [reproduction instructions](https://github.com/shijunzhe/vlm-small-objects/blob/342a187a8651db87e9a3b73b5f57aa35dbd9a0b6/README.md#reproduce-the-papers-numbers-no-api-calls) cover the other models and datasets.
 
+To trace the verification comparison, follow the candidate selection on [page 34](https://arxiv.org/pdf/2610.09313v3#page=34) and read the adjacent rows for each model in [Table 11](https://arxiv.org/pdf/2610.09313v3#page=38). The middle columns separate repeated marks on an object from marks near a missed object.
+
 ## Citation
 
 Choose the source that supports the claim you are making. The paper establishes the guarantee and reports the experiments. The [saved drawing comparison](example/legendspot.csv) and the cost example illustrate how to apply those results to a particular decision.
@@ -367,6 +397,8 @@ If you reuse the count comparison, identify the saved Gemini 3.8 run, the 34 tes
 
 For an independent comparison of how cropping changes a model’s input, cite [Study 3 in Andrews](https://arxiv.org/html/2612.08138v1). For a complete list whose written counts disagree, cite [Figure 3 of the reporting study](https://arxiv.org/html/2610.25503v1#S7.F3).
 
+For the choice between locating symbols in tiles and verifying proposed locations, cite [Table 11](https://arxiv.org/pdf/2610.09313v3#page=38). Give the model name and report misses and spurious marks per annotated symbol together.
+
 ### BibTeX
 
 Junzhe Shi, Yuan Gan and Shida Jiang (2026). *Why VLMs Miss Small Objects, and When Zooming In Is Safe*. arXiv:2610.09313, version 3. [Persistent identifier](https://doi.org/10.48550/arXiv.2610.09313) · [Download the BibTeX citation](cite.bib) · [Structured publication record](paper.yml)
@@ -376,6 +408,8 @@ Junzhe Shi, Yuan Gan and Shida Jiang (2026). *Why VLMs Miss Small Objects, and W
 The [reference file](references.bib) contains the sources used for the comparisons. The historical discussion draws on [FloorPlanCAD](https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf), [Slicing Aided Hyper Inference](https://arxiv.org/abs/2202.06934), [guided visual search](https://arxiv.org/abs/2312.14135) and [background interference](https://arxiv.org/abs/2510.00054). The later comparisons draw on [*From Seeing to Reporting*](https://arxiv.org/abs/2610.25503v1), [*Know When to Zoom*](https://arxiv.org/abs/2611.22709v1) and [*Why Looking Again Works*](https://arxiv.org/abs/2612.08138v1).
 
 ## Revision History
+
+On December 15, 2026, the guide added the comparison of misses and spurious marks under tiling and verification. It also explains the link between the drawing experiment and the independent study of visual question answering.
 
 The guide dated 12 December 2026 used the 30 October preprint and the archived drawing examples. The 13 December revision connects the locations on d029 to the separate study of how a model reports a set of objects. The comparison of d020 and d029 uses the saved per-drawing records. The 14 December revision links the drawing evidence to the [comparison of search and reporting errors](../../perspectives/visual-counts.md) and separates the conditions for protecting recall from the evidence for a correct count.
 

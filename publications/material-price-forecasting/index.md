@@ -10,11 +10,11 @@ Journal article · Journal of Construction Engineering and Management · Publish
 
 [Publication record](https://doi.org/10.1061/jcemd4.coeng-18794) · [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fh8qFr4AAAAJ&citation_for_view=Fh8qFr4AAAAJ:aqlVkmm33-oC)
 
-[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib)
+[Summary](#author-summary) · [Results](#key-findings) · [Example](#examples-and-counterexamples) · [Evidence](#supporting-evidence) · [Resources](#resources) · [When to cite](#when-to-cite) · [BibTeX](cite.bib) · [Citation data](cite.json) · [Article PDF](../../fulltext/material-price-forecasting/article.pdf) · [Page text](../../fulltext/material-price-forecasting/article.jsonl)
 
 ### Original Abstract
 
-The [journal abstract](https://doi.org/10.1061/jcemd4.coeng-18794) gives the Division 06 results. The [second preprint version](https://arxiv.org/abs/2512.09360v2) provides an additional route to the study.
+The [journal abstract](https://doi.org/10.1061/jcemd4.coeng-18794) gives the Division 06 results. The [journal article on arXiv](https://arxiv.org/pdf/2512.09360v2#page=1) includes the original abstract and the online publication date.
 
 ### Author Summary
 
@@ -26,7 +26,15 @@ Do commodity and economic indicators help at the level of a material section? Do
 
 ### Keywords
 
-Search terms include construction cost estimation, material price forecasting, MasterFormat and time series.
+The study compares quarterly forecasts of construction material prices by specification and traces each prediction through the next data update.
+
+| Search by | Terms for this work |
+| --- | --- |
+| Research areas | [Machine Learning and Deep Learning](../../research/machine-learning.md) |
+| Methods | [Time series forecasting](../by-method.md#time-series-forecasting) · [Long short-term memory networks](../by-method.md#long-short-term-memory-networks) · [Econometric modeling](../by-method.md#econometric-modeling) |
+| Research problems | Material price forecasting · Forecast comparison |
+| Applications | [Construction and cost estimation](../by-application.md#construction-and-cost-estimation) |
+| Related terms | construction cost estimation · MasterFormat |
 
 ## Historical Context
 
@@ -48,7 +56,7 @@ The forecast is tied to a specification section, so an estimator can trace a mod
 
 ## Scientific Contributions
 
-![Section price history. Add indicators available at bid time. Forecast that material section.](figures/decision.svg)
+![The forecaster combines past prices for a material category with indicators available on the bid date to predict that category’s price.](figures/decision.svg)
 
 *The forecast for a material category combines its price history with economic indicators available when the bid is prepared.* The green markers show the starting point, decision and outcome from top to bottom.
 
@@ -60,18 +68,35 @@ Use the Construction Specifications Institute’s MasterFormat section as the li
 
 The authors compare five forecasting methods with material histories alone and with additional commodity and macroeconomic indicators. A long short-term memory network learns which past changes to retain. The statistical comparison includes a model that predicts changes from earlier values and earlier forecast errors.
 
+Figure 10 shows the order of operations for each forecast quarter. The model predicts a section’s price index from information available up to that point. Once the actual index arrives, it joins the history used to update the model for the next quarter. This sequence keeps the answer for the current quarter out of its own forecast.
+
 ### Key Findings
 
 The authors report the lowest errors in their comparison for the fine-tuned long short-term memory network. In Division 06 (Wood, Plastics and Composites), they measured each material category separately. The median of the category-level mean absolute percentage errors was 1.60%, and the average was 2.36%. For root mean squared error, which gives more weight to large misses, the median was 4.19 price index points and the average was 7.47.
 
 Each category contributes one percentage error to the comparison in [Table 2](https://arxiv.org/pdf/2512.09360v2#page=13). The authors first average the absolute differences between forecasts and observations as a percentage of the observed index across forecast dates. The median describes the middle of the resulting distribution across categories. The mean gives each category equal weight.
 
+Changing the inputs and tuning the same forecasting model lowered the typical error. Across Division 06 sections, the median of the section errors was 7.88% for the base model and 1.60% for the fine-tuned model that incorporated market indicators.
+
+The mean is more sensitive than the median to sections with unusually large errors. Table 2 reports both summaries of the section errors for Division 06.
+
+| Forecast specification | Median across sections | Mean across sections |
+| --- | --- | --- |
+| Long short-term memory network, base | 7.88% | 9.56% |
+| Long short-term memory network, fine-tuned | 1.60% | 2.36% |
+| Transformer, fine-tuned | 6.29% | 7.71% |
+
 ### Supporting Evidence
 
 The [evidence record](evidence.yml) lists the source version and the conditions for each claim.
 
-- [E1](https://doi.org/10.1061/jcemd4.coeng-18794) · Abstract, price series and forecasting designs
+- [E1](https://arxiv.org/pdf/2512.09360v2#page=13) · File page 13, Figure 10 and the model specifications in Table 2
 - [E2](https://arxiv.org/pdf/2512.09360v2#page=13) · Page 13, Table 2, Division 06, fine-tuned long short-term memory row, median and mean columns
+
+Page numbers below refer to the [source file](https://arxiv.org/pdf/2512.09360v2) (Journal article on arXiv v2).
+
+- [E3](https://arxiv.org/pdf/2512.09360v2#page=13) · File page 13, Figure 10 and the forecast evaluation sequence
+- [E4](https://arxiv.org/pdf/2512.09360v2#page=13) · File page 13, Table 2, Division 06
 
 ## Understanding the Results
 
@@ -81,7 +106,7 @@ A supplier quote belongs to a product, while a budget often groups many products
 
 ### Examples and Counterexamples
 
-Consider a wood specification with a monthly price history. The output is a forecast for that section. Substituting a division-wide forecast assigns the same movement to products that may have different supply chains.
+An estimator pricing section 060523 can follow that series in Figure 11(a). The chart places the predicted and observed price indexes on the same quarterly timeline. Forecasts run from the first quarter of 2023 through the second quarter of 2025. A purchasing decision for a particular quarter depends on the gap between the curves at that date, while the median in Table 2 describes the whole material group.
 
 ### Assumptions
 
@@ -114,7 +139,7 @@ The [version history](history.yml) lists the source for each date.
 
 ### Independent Validation
 
-Table 2 reports forecasts for observed price indices in Division 06. Wu and colleagues used simulated prices for sand and gravel. To compare methods on a bid, give each method the same price history and the indicators available on the forecast date.
+The authors used observed price indices to evaluate forecasts for wood, plastics and composites in Table 2. Wu and colleagues studied simulated sand and gravel prices. A contractor comparing the methods for a bid could give both models the same price history, limit the economic indicators to those available on the bid date and check each forecast against the next published prices.
 
 [Sources reviewed on 13 December 2026](evidence.yml) · [Sample of 5 citing records indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4417290348)
 
@@ -156,7 +181,7 @@ A cost model can attach a forecast to its specification code and preserve the bi
 
 ## Author's Retrospective
 
-[Reading notes, 14 December 2026](retrospective.md) · [Table 2, material categories](https://arxiv.org/pdf/2512.09360v2#page=13)
+[Reading notes, 15 December 2026](retrospective.md) · [Journal article on arXiv v2](https://arxiv.org/pdf/2512.09360v2)
 
 ### Original Motivation
 
@@ -164,11 +189,11 @@ A bid fixes a price before the contractor buys many of the materials. The study 
 
 ### Lessons Learned
 
-The category that matters most to a bid may be far from the middle of the error distribution. For Wood, Plastics and Composites, the mean across categories was 2.36%, compared with the median of 1.60%. An estimator can use the distribution to identify where to look next, then examine the forecast for the materials that account for the largest share of the bid.
+The [median error for wood, plastics and composites in Table 2](https://arxiv.org/pdf/2512.09360v2#page=13) helps me choose a forecasting method across a portfolio of materials. For a bid, I would start with the section that accounts for the most spending and inspect its forecast at the intended purchase date. A small miss on that item can matter more to the budget than a large one on a minor item.
 
 ### What I Would Do Differently Today
 
-For a contractor deciding when to seek a supplier quote, a useful comparison would pair the forecast available on the bid date with the purchase price for the same specification. Weighting each difference by the quantity in the estimate would show which forecasts had the greatest effect on the budget.
+I would evaluate forecasts at the dates when a buyer can still lock in a price. Combining the quoted quantity, purchase date and available price would let an estimator compare methods by the resulting budget error.
 
 ## Future Directions
 
@@ -196,13 +221,15 @@ The inputs include section-level prices, commodity indexes and macroeconomic tim
 
 ### Reproduction Instructions
 
-Open [Table 2](https://arxiv.org/pdf/2512.09360v2#page=13) and find the fine-tuned row for the long short-term memory network. Select a measure first, then read it across the median and mean columns. Figure 11 shows individual material sections. Figure 12 places each section alongside the group summaries. For another forecast horizon, compare categories using the same information date.
+Start with the material code in [Figure 11](https://arxiv.org/pdf/2512.09360v2#page=15). Follow the sequence in Figure 10 from prediction to observation to update. Use Table 2 to compare the base and fine-tuned versions of the same model. Figure 12 places individual sections alongside the group summaries.
 
 ## Citation
 
 ### When to Cite
 
 Cite the [journal article](https://doi.org/10.1061/jcemd4.coeng-18794) for section-level price forecasting. Use [Table 2](https://arxiv.org/pdf/2512.09360v2#page=13) for the median of 1.60% across categories in Division 06 and Figure 11 for forecasts of particular sections. The citation year is 2027. The article appeared online in November 2026.
+
+For a question about the evaluation design, [Figure 10](https://arxiv.org/pdf/2512.09360v2#page=13) gives the order in which forecasts and observations enter the model.
 
 ### BibTeX
 
@@ -218,6 +245,8 @@ The [reference file](references.bib) includes the works discussed in this guide.
 - [Electric fleet charging management considering battery degradation and nonlinear charging profile](https://doi.org/10.1016/j.energy.2023.129094) (2023).
 
 ## Revision History
+
+On December 15, 2026, the guide added the quarterly forecast sequence and the comparison between model specifications. It also explains how to compare price forecasts at the date of a bid.
 
 This guide was revised on December 14, 2026, using [Journal abstract, Journal of Construction Engineering and Management (2027)](https://doi.org/10.1061/jcemd4.coeng-18794). The [research timeline](history.yml) records the dates of the underlying work.
 

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+/fulltext/*/article.pdf binary
+/fulltext/*/article.jsonl -text
+/.fulltext-local export-ignore

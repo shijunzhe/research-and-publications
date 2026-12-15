@@ -1,0 +1,47 @@
+[
+  {
+    "id": "shi2026fisherinformationlfp",
+    "citation-key": "shi2026fisherinformationlfp",
+    "type": "article-journal",
+    "title": "An adaptive estimation approach based on fisher information to overcome the flat voltage plateau challenges of SOC estimation in LFP batteries",
+    "author": [
+      {
+        "given": "Junzhe",
+        "family": "Shi"
+      },
+      {
+        "given": "Shida",
+        "family": "Jiang"
+      },
+      {
+        "given": "Shengyu",
+        "family": "Tao"
+      },
+      {
+        "given": "Jaewong",
+        "family": "Lee"
+      },
+      {
+        "given": "Manashita",
+        "family": "Borah"
+      },
+      {
+        "given": "Scott",
+        "family": "Moura"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.egyai.2026.100693",
+    "URL": "https://doi.org/10.1016/j.egyai.2026.100693",
+    "keyword": "lithium iron phosphate, state of charge, fisher information, voltage hysteresis, adaptive sensor fusion, state of charge estimation, flat voltage plateaus, battery systems",
+    "container-title": "Energy and AI",
+    "volume": "24",
+    "page": "100693"
+  }
+]

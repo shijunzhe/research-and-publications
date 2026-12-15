@@ -1,15 +1,16 @@
 - id: vlm-small-objects
   question: When does zooming in find more symbols but give a worse count?
-  takeaway: On a drawing with three targets, splitting the sheet into overlapping views recovered both missing symbols. The combined list contained twelve locations. The nine extra marks came from a region with similar circles.
-  evidence: The paper gives conditions for protecting the expected number of targets found. The saved drawing shows why a count also depends on false reports.
+  takeaway: On drawing d029, overlapping views recovered both missing symbols and added nine extra marks. The model returned twelve locations for three targets.
+  evidence: The [coverage theorem](https://arxiv.org/html/2610.09313v3#S5) gives conditions under which the planned views preserve the expected number of detections. The drawing shows why an estimator also checks the extra marks before ordering.
+  follow_up: In [Study 3 of *Why Looking Again Works*](https://arxiv.org/html/2612.08138v1), Aidan Andrews adapted the enlarged crop used by Shi, Gan and Jiang to a visual question answering task. His comparison isolates the effect of magnification by holding image detail fixed.
   example: example/README.md
   label: Inspect the drawing and replies
   figure: figures/drawing-comparison.svg
   alt: The original view finds one symbol. The split finds all three and returns nine extra locations.
 - id: visual-set-reporting
   question: How can a model locate all 173 shapes and report 188?
-  takeaway: In a saved response, every shape had a matching location. The model’s written counts by class still added up to 188. Counting the existing records recovered the correct total without another model call.
-  evidence: The preprint separates the effect of reading the same reply differently from the effect of changing the instructions.
+  takeaway: On image 028, the model listed all 173 shapes correctly. Its written counts added up to 188. Counting the entries gave the correct quantity for each class.
+  evidence: The paper also proves [when removing detections reduces error](https://arxiv.org/html/2610.25503v1#S4.SS1). Give each miss and false report the same cost and match the remaining records to labeled objects again. Total error falls if and only if the number of matches lost is less than half the number of scored records removed.
   example: example/README.md
   label: Inspect image 028 and the full response
   figure: figures/shapes-028.png

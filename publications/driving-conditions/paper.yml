@@ -28,11 +28,32 @@ topics:
 - fuel economy
 note:
   path: publications/driving-conditions/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: Which mistakes in recognizing driving conditions actually cost fuel?
-  summary: A hybrid vehicle can use its recent speed history to recognize driving conditions and choose
-    how to supply power. The study compares classifiers individually and in combination. Letting the
-    models vote gave 91.76% recognition accuracy, compared with 90.26% for the strongest individual
-    method. A separate vehicle simulation evaluated fuel economy, giving engineers a way to judge the
-    decisions made with those labels.
+  summary: A driving label matters to a hybrid vehicle when it changes the work assigned to the engine and
+    the motor. The study compares classifiers on vehicle motion and then tests the resulting control decisions
+    in simulation. Voting recognized the largest share of driving conditions correctly at 91.76%. Weighted
+    averaging produced the highest fuel economy, a 5.82% improvement over the fixed reference.
+  citation_focus: The study compares recognition accuracy with the fuel economy of a hybrid vehicle that
+    uses the predicted driving class to select motor torque.
+search_aliases:
+- driving cycle classification
+- ensemble learning
+- downstream evaluation
+- ML
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- model-evaluation
+methods:
+- Supervised learning
+- Ensemble voting
+- Classifier comparison
+research_problems:
+- Driving condition recognition
+- Classification accuracy
+- Fuel economy evaluation
+application_domains:
+- Intelligent transportation systems
+- Energy management

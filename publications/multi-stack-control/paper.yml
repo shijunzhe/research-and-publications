@@ -38,12 +38,42 @@ topics:
 - energy scheduling
 note:
   path: publications/multi-stack-control/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: What does a hybrid system gain by controlling each fuel cell stack separately?
   summary: A hybrid power system can meet the same demand with different combinations of fuel cell stacks
-    and battery power. Each stack contains fuel cells that generate electricity from hydrogen. The
-    controller chooses which stacks run and how much power each supplies. In the reported comparison,
-    controlling the stacks separately reduced total cost by 64.68% and hydrogen use by 22% relative to
-    controlling them together. The cost calculation includes battery aging and the effects of idling and
-    changing stack loads.
+    and battery power. Each stack contains fuel cells that generate electricity from hydrogen. The controller
+    chooses which stacks run and how much power each supplies. In the reported comparison, controlling the
+    stacks separately reduced total cost by 64.68% and hydrogen use by 22% relative to controlling them
+    together. The cost calculation includes battery aging and the effects of idling and changing stack loads.
+  citation_focus: The study compares individual and collective control of fuel cell stacks, including the
+    costs of hydrogen and idling. Dynamic programming provides a separate benchmark.
+search_aliases:
+- MIQP
+- mixed integer optimization
+- fuel cell stack scheduling
+primary_research_area: optimization
+research_areas:
+- optimization
+- control
+methods:
+- Mixed-integer quadratic programming
+- Dynamic programming
+research_problems:
+- Fuel cell dispatch
+- Power allocation
+- Degradation-aware scheduling
+application_domains:
+- Fuel cell systems
+- Battery systems
+- Energy management
+full_text:
+  version: Journal article on arXiv v2
+  source: https://arxiv.org/pdf/2310.13208v2
+  pages: 14
+  license: https://creativecommons.org/licenses/by/4.0/
+  license_source: https://arxiv.org/pdf/2310.13208v2#page=1
+  pdf: fulltext/multi-stack-control/article.pdf
+  text: fulltext/multi-stack-control/article.jsonl
+  sha256: 542caca478c398b4ab9e9067c02c32d500bef4300f2b8897583fab17a0d2b255
+  text_sha256: 16c05e800db47a1f8999eee7c7cb62090f32fc7fd2e32b450730ff9dd4b2280b

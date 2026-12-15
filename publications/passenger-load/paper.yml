@@ -1,6 +1,6 @@
 id: passenger-load
-title: A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger load
-  prediction
+title: A cloud-based energy management strategy for hybrid electric city bus considering real-time passenger
+  load prediction
 authors:
 - given: Junzhe
   family: Shi
@@ -36,10 +36,41 @@ topics:
 - cloud computing
 note:
   path: publications/passenger-load/README.md
-  reviewed_on: '2026-12-14'
+  reviewed_on: '2026-12-15'
   paper_version: journal record
   question: What can a bus do differently if it knows how many passengers will board?
   summary: Predicting how many passengers will board a bus can change how much it costs to run the route.
-    The study uses the forecast to plan when the battery should supply power and when a supercapacitor, a
-    device that stores and releases energy quickly, should help. The bus follows a rule derived from the
+    The study uses the forecast to plan when the battery should supply power and when a supercapacitor,
+    a device that stores and releases energy quickly, should help. The bus follows a rule derived from the
     plan as it travels.
+  citation_focus: The study links passenger load forecast errors to the operating cost of sharing power
+    between a battery and a supercapacitor.
+search_aliases:
+- passenger demand
+- electric bus
+- decision tree ensembles
+- ML
+- gradient boosted decision trees
+- GBDT
+- passenger load forecasting
+primary_research_area: machine-learning
+research_areas:
+- machine-learning
+- optimization
+- control
+methods:
+- Decision trees
+- Gradient boosting
+- Dynamic programming
+- Rule extraction
+research_problems:
+- Passenger load prediction
+- Power allocation
+application_domains:
+- Intelligent transportation systems
+- Energy management
+- Electric vehicles
+full_text:
+  version: arXiv manuscript v2
+  source: https://arxiv.org/pdf/2010.15239v2
+  pages: 31
